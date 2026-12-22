@@ -1,24 +1,139 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="192.png?v=2"><link rel="apple-touch-icon" href="192.png?v=2"><title>BySP Aerospace OS · V1</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#101517;color:#eef2f3;font:15px system-ui}header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:16px 4%;border-bottom:1px solid #303638}strong{font-size:24px;letter-spacing:3px}strong i{color:#bcfa65}small,footer,span{color:#adb8bb;font-size:13px}main{max-width:1350px;margin:auto;padding:3% 4%}h1{font-size:clamp(25px,4vw,39px);letter-spacing:-1px;margin:0 0 20px}button,select,input{font:inherit;color:inherit;background:#202729;border:1px solid #3a4346;border-radius:8px;padding:10px;cursor:pointer}button:hover{border-color:#bcfa65}nav{justify-content:start;flex-wrap:wrap;margin-bottom:18px}nav button{font-size:14px}button.active{background:#293924;color:#c0fa77;border-color:#779651}article{display:grid;grid-template-columns:1fr 320px;gap:18px}section,aside{border:1px solid #343c40;border-radius:16px;background:#171e20}section{position:relative;overflow:hidden;background:radial-gradient(#52606466 1px,transparent 1px) center/19px 19px,radial-gradient(ellipse,#283435,#141b1d)}canvas{display:block;width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}section .row,footer{position:absolute;left:18px;right:18px;top:18px}footer{top:auto;bottom:18px;pointer-events:none}code{font-size:13px;color:#c2fc78}aside{padding:22px}h2{font-size:19px;margin:0}label{display:block;margin-top:16px}input[type=number]{width:86px;padding:6px}input[type=range],select,#export{width:100%;accent-color:#bafa66;margin:9px 0 0}#export{background:#bcfa65;color:#142113;font-weight:700;padding:13px}p{line-height:1.5;color:#abb8bb;font-size:13px}output{display:block;font-size:21px;margin:15px 0 3px} @media(max-width:760px){article{grid-template-columns:1fr}section{height:340px}main{padding-top:22px}nav{gap:5px}nav button{font-size:13px;padding:8px}header small{font-size:11px}}
-strong{display:flex;align-items:center;font-size:18px;letter-spacing:-.4px;gap:10px}
-#title{font-size:clamp(21px,3vw,32px);font-weight:600;background:transparent;border-color:transparent;border-bottom-color:#414d51;min-width:0;width:100%;padding-left:0}
-#projects{width:auto;max-width:48vw;margin:0}#tools,.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.toolbar{margin:14px 0 20px;justify-content:space-between}
-main{padding-top:18px}#stock{margin-top:20px;padding:18px;border:1px solid #394548;border-radius:14px}
-.item{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #374144;margin-top:12px}
-.item div{flex:1;min-width:150px}.item button{font-size:13px}#cost{color:#bcfa65}#total{color:#bcfa65}
-aside{padding:17px}label{margin-top:9px}#add{margin-top:8px;width:100%}
-#price{width:126px}#install[hidden]{display:none}#install{color:#bcfa65}
-@media(max-width:760px){strong{font-size:15px}button,select{padding:8px;font-size:13px}section{height:315px}header{flex-wrap:wrap}#status{font-size:11px}#tools{gap:5px}footer{flex-wrap:wrap}}
-</style>
-<header><strong><img src="192.png?v=2" width="38" alt="">BySP Aerospace OS <small>V1</small></strong><small id="status" role="status">Local</small><button hidden id="install">Instalar</button></header>
-<main><div class="toolbar"><div id="tools"><select id="projects" aria-label="Proyectos"></select><button id="new">+ Proyecto</button></div><div id="tools2"><button id="save">Exportar JSON</button> <button id="open">Importar</button><input type="file" id="file" accept=".json" hidden></div></div>
-<input id="title" aria-label="Nombre del proyecto" maxlength="60" placeholder="Nombre del proyecto"><p>DISEÑO &nbsp; / &nbsp; Piezas paramétricas</p><nav></nav><article>
-<section><canvas></canvas><div class="row"><code id="id"></code><button id="home">↺ Vista inicial</button></div><footer><span>Arrastra para girar</span><code id="size"></code></footer></section>
-<aside><div class="row"><h2>Geometría</h2><button id="reset">Restablecer</button></div><div id="controls"></div>
-<label>Material de referencia<select id="mat"><option value="1.24">PLA · 1,24 g/cm³</option><option value="1.27">PETG · 1,27 g/cm³</option><option value="1.2">TPU · 1,20 g/cm³</option></select></label>
-<label class="row">COP por kg<input type="number" min="1" max="99999999" id="price" value="80000"></label>
-<div class="row"><output></output><output id="cost"></output></div><div class="row"><small>Masa maciza</small><small>Material estimado</small></div><button id="export">↓ Descargar STL</button><button id="add">+ Añadir al inventario</button></aside></article>
-<p id="note"></p><div id="stock"><div class="row"><h2>Inventario del proyecto</h2><span id="total"></span></div><div id="list"></div></div><p>Precio inicial ilustrativo. Ajusta el valor por kilo al de tu proveedor. La estimación supone una pieza sólida y excluye soportes, energía y mano de obra. Exporta JSON para conservar una copia de este proyecto con sus piezas.</p><p>Prototipos de banco sin validación para vuelo. Medidas en mm. Verifica la escala, el ajuste y el consumo real en el laminador. Los cambios se guardan en este navegador.</p></main>
-<script src="app.js"></script></html>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b111b" />
+    <title>BySP Aerospace OS · Estudio de drones</title>
+    <link rel="manifest" href="app.webmanifest" />
+    <link rel="icon" href="192.png?v=2" />
+    <link rel="apple-touch-icon" href="192.png?v=2" />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="192.png?v=2" alt="" />BySP Aerospace <em>OS</em>
+      </div>
+      <a href="./taller.html">Taller V1 ↗</a
+      ><small id="saved" role="status"></small>
+    </header>
+    <main>
+      <div class="bar">
+        <select id="projects" aria-label="Proyectos"></select
+        ><button id="new">＋ Nuevo</button><button id="copy">Duplicar</button
+        ><button id="import">Importar</button
+        ><input hidden type="file" accept=".json" id="file" /><button id="json">
+          Guardar JSON</button
+        ><button id="zip" class="primary">↓ ZIP · STL + 3MF</button>
+      </div>
+      <div class="layout">
+        <div class="workspace">
+          <div class="viewport">
+            <div class="vhead">
+              <div class="modes" id="modes">
+                <button data-view="full">Montado</button
+                ><button data-view="split">Despiece</button
+                ><button data-view="frame">Chasis</button
+                ><button data-view="bed">Camas</button>
+              </div>
+              <div id="hint"></div>
+            </div>
+            <canvas aria-label="Vista 3D interactiva del proyecto"></canvas>
+            <div class="bottom">
+              <span id="scene"></span>
+              <div class="tools">
+                <button id="minus" title="Alejar">−</button
+                ><button id="plus" title="Acercar">+</button
+                ><button id="top" title="Vista superior">Planta</button
+                ><button id="home" title="Centrar modelo">↺</button>
+              </div>
+            </div>
+          </div>
+          <div class="stats">
+            <div>Entre motores<b id="spanStat"></b></div>
+            <div>Masa impresa<b id="mass"></b></div>
+            <div>Material por dron<b id="cost"></b></div>
+            <div>Piezas por dron<b id="count"></b></div>
+          </div>
+          <div id="status" role="status"></div>
+        </div>
+        <aside>
+          <div class="eyebrow">PROYECTO · V2</div>
+          <input id="title" aria-label="Nombre del proyecto" maxlength="64" />
+          <div class="tabs">
+            <button data-tab="design">Diseño</button
+            ><button data-tab="print">Impresión</button
+            ><button data-tab="bom">Comprar</button>
+          </div>
+          <section id="design">
+            <h3>Configuración</h3>
+            <div id="types"></div>
+            <div id="geometry"></div>
+            <details>
+              <summary>Montajes y tolerancias</summary>
+              <div id="fix"></div>
+            </details>
+          </section>
+          <section id="print" hidden>
+            <div id="printer"></div>
+            <div id="beds"></div>
+            <p>
+              La cama útil descuenta 5 mm por lado. Comprueba faldas, bordes,
+              soportes y consumo en el laminador. El ZIP incluye las camas de un
+              dron. Repite el juego por unidad.
+            </p>
+          </section>
+          <section id="bom" hidden>
+            <button id="csv">↓ Lista de materiales CSV</button>
+            <div id="hardware"></div>
+          </section>
+        </aside>
+      </div>
+      <div class="panel">
+        <div class="line">
+          <h2>Piezas imprimibles</h2>
+          <small id="total"></small>
+        </div>
+        <div id="pieces"></div>
+      </div>
+      <details class="panel">
+        <summary>Cómo preparar la impresión y verificar el montaje</summary>
+        <p>
+          1. Elige el número de rotores y confirma las medidas de tus
+          componentes reales. Las hélices, motores, batería y electrónica en la
+          vista 3D son representaciones de referencia. Los patrones de motor son
+          cuadrados y la torre usa M3. No se simula el cableado.
+        </p>
+        <p>
+          2. Ajusta el volumen útil de tu impresora, la holgura de los orificios
+          y el precio del material. Los valores de densidad son aproximados y el
+          precio inicial es ilustrativo. La masa y el costo suponen sólidos sin
+          soportes, electrónica, energía ni mano de obra.
+        </p>
+        <p>
+          3. Descarga el ZIP. Importa al 100 % en milímetros las camas completas
+          (3MF o STL) o los archivos individuales, sin duplicarlos. Prueba
+          primero un brazo y revisa el ajuste con la tornillería y el motor. El
+          ZIP incluye las instrucciones de presentación en banco.
+        </p>
+        <p>
+          4. Guarda una copia JSON para mover tu proyecto a otro dispositivo.
+          Los diseños se almacenan en este navegador. Los proyectos V1 siguen en
+          el taller anterior.
+        </p>
+      </details>
+      <p class="note">
+        Prototipo de banco · Las comprobaciones cubren holguras nominales y
+        volumen de impresión. No se han validado resistencia, cargas, propulsión
+        ni vuelo. Usa hélices y equipos eléctricos comerciales. Verifica el
+        conjunto sin energía y sin hélices.
+      </p>
+    </main>
+    <script src="earcut.min.js"></script>
+    <script src="model.js"></script>
+    <script src="export.js"></script>
+    <script src="view.js"></script>
+    <script src="studio.js"></script>
+  </body>
+</html>
