@@ -98,7 +98,9 @@ select(db.active)
 
 const concept=Family.active();
 $('#partFamily').textContent=concept[1]+' · '+Aero.finishes[Family.color()][0];
+if(Aero.isStudy(concept[0]))$('#toBalance').textContent='Comparar siluetas →';
 $('#toBalance').onclick=()=>{
+ if(Aero.isStudy(concept[0])){location.href="./#ingenieria/"+concept[0];return}
  const part={code:concept[0],name:parts[k][0]+" "+vals[k].join("×")+" mm",g:+(geometry(k,vals[k]).volume*Number($("#mat").value)/1000).toFixed(6)};
  try{sessionStorage.setItem("bysp.transfer",JSON.stringify(part));location.href="./#ingenieria/"+concept[0]}catch{$("#status").textContent="Almacenamiento no disponible. Introduce la masa manualmente."}
 };

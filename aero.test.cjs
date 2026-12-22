@@ -4,7 +4,7 @@ const Aero = require("./aero.js"),
   V = require("./flight-view.js");
 const fs = require("node:fs");
 (async () => {
-  assert.equal(new Set(Aero.catalog.map((c) => c[0])).size, 17);
+  assert.equal(new Set(Aero.catalog.map((c) => c[0])).size, 19);
   for (const [code] of Aero.catalog) {
     for (const i of [0, 1, 2, 3]) {
       const objects = Aero.geometry(code, i, i !== 3);
@@ -27,5 +27,5 @@ const fs = require("node:fs");
         fs.writeFileSync(process.env.BYSP_OUT + "/BySP-" + code + ".glb", buf);
     }
   }
-  console.log("17 conceptos · 4 acabados · 17 GLB verificados");
+  console.log("19 conceptos · 4 acabados · 19 GLB verificados");
 })();

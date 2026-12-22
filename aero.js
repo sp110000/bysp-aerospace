@@ -103,7 +103,20 @@ const Aero = (() => {
       "Multirrotor",
       "Ocho góndolas se distribuyen alrededor de una cubierta abombada.",
     ],
+    [
+      "D18",
+      "Delta D18",
+      "Estudios de forma",
+      "Una silueta triangular compacta con dos hélices laterales, cabina panorámica y acentos en las puntas.",
+    ],
+    [
+      "L19",
+      "Línea L19",
+      "Estudios de forma",
+      "Fuselaje largo de nariz redondeada, ventanillas en banda y alas en flecha. Una cola en V remata la silueta.",
+    ],
   ];
+  const isStudy = (code) => code === "D18" || code === "L19";
   const finishes = [
     ["Polar", "#eef5ff", "#1574fa", "#59ddff"],
     ["Grafito", "#465771", "#0ed9b5", "#bcfff5"],
@@ -419,7 +432,60 @@ const Aero = (() => {
       );
       prop(x, y, z + 10, r, 0, 3, phase);
     }
-    if (code === "O1") {
+    // Two free-form display sculptures in arbitrary scene coordinates.
+    if (code === "D18") {
+      cabin(99, 20, 16);
+      for (const s of [-1, 1]) {
+        wing(
+          s,
+          68,
+          (u) => [
+            -24 + 8 * u - 7 * sin(PI * u),
+            110 - 89 * u + 3 * sin(PI * u),
+            2 + 4 * u ** 4,
+            18 - 12 * u,
+          ],
+          (u, t) =>
+            u > 0.94 || t > 0.945
+              ? carbon
+              : t < 0.09 || u > 0.82 || Math.abs(t - 0.69 + 0.29 * u) < 0.032
+                ? red
+                : white,
+        );
+        body(s * 61, 3, 5, 10, 35, 10, suit);
+        prop(s * 61, -34, 5, 28, 1, 3, s * 0.73);
+        fin(s, 16, 46, 5, 19, 38, 12);
+      }
+      body(0, -86, -2, 9, 12, 8, glass);
+      body(0, -96, -2, 4, 3, 4, light);
+    } else if (code === "L19") {
+      body(0, 0, 0, 16, 147, 16, (u, v) =>
+        u < 0.128 ? red : u < 0.146 ? carbon : suit(u, v),
+      );
+      body(0, -90, 8, 12, 35, 10, (u, v) =>
+        u > 0.67 ? white : u > 0.63 ? red : glass,
+      );
+      for (const s of [-1, 1]) {
+        wing(s, 91, (u) => [
+          -20 + 64 * u - 8 * sin(PI * u),
+          67 - 49 * u,
+          1 + 6 * u ** 2 + 8 * u ** 14,
+          13 - 10 * u,
+        ]);
+        wing(
+          s,
+          37,
+          (u) => [97 + 29 * u, 36 - 26 * u, 2 + 17 * u, 8 - 6 * u],
+          (u, t) => (u > 0.9 ? carbon : u > 0.67 || t < 0.07 ? red : white),
+        );
+        for (let j = 0; j < 6; j++) {
+          const y = -55 + 11 * j,
+            r = Math.sqrt(1 - (y / 147) ** 2) * (1 - (0.29 * y) / 147);
+          body(s * 15.35 * r, y, 4, 1.2, 4.3, 3, glass);
+        }
+        body(s * 12, 8, -6, 3, 70, 3, red);
+      }
+    } else if (code === "O1") {
       cabin(124, 23, 17);
       for (const s of [-1, 1]) {
         // A closed, swept loop with a clear slot between the front and aft elements.
@@ -616,6 +682,6 @@ const Aero = (() => {
       metal: true,
     }));
   }
-  return { catalog, finishes, geometry };
+  return { catalog, finishes, geometry, isStudy };
 })();
 if (typeof module === "object") module.exports = Aero;

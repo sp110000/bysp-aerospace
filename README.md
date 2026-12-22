@@ -1,6 +1,10 @@
-# BySP Aerospace OS V12
+# BySP Aerospace OS V13
 
-[Explorar los 17 conceptos](https://aerospace.historiasclinicas.net/) · [Orbital O1](https://aerospace.historiasclinicas.net/#O1) · [Tailsitter](https://aerospace.historiasclinicas.net/#TS)
+[Explorar los 19 conceptos](https://aerospace.historiasclinicas.net/) · [Orbital O1](https://aerospace.historiasclinicas.net/#O1) · [Tailsitter](https://aerospace.historiasclinicas.net/#TS)
+
+## V13 · Estudios de forma
+
+[Delta D18](https://aerospace.historiasclinicas.net/#D18) y [Línea L19](https://aerospace.historiasclinicas.net/#L19) son esculturas digitales originales. En [comparación visual](https://aerospace.historiasclinicas.net/#ingenieria/D18) se puede descargar una lámina PNG de las dos siluetas con el acabado elegido. El recuento de vértices y triángulos corresponde a la malla de visualización seleccionada. Las vistas se encuadran individualmente. Estas dos propuestas carecen de escala física, chasis, ficha de masas y simulación de vuelo.
 
 ## V12 · Una familia de diseño
 
@@ -14,7 +18,7 @@ Ejecuta `node balance.test.cjs` para comprobar la escala, las masas, la validaci
 
 ## Colección y navegación
 
-El catálogo comparte un visor 3D con giro, zoom, vistas ortográficas, paletas y exportación GLB y PNG. El filtro agrupa por familia. Ver todos despliega los 17 modelos en la página. La URL identifica el modelo. La última selección y el acabado se guardan por navegador. Las flechas del teclado giran el modelo enfocado y la tecla Inicio restaura la cámara. La vista vertical de O1 y TS cambia la orientación de observación, sin simular maniobras.
+El catálogo comparte un visor 3D con giro, zoom, vistas ortográficas, paletas y exportación GLB y PNG. El filtro agrupa por familia. Ver todos despliega los 19 modelos en la página. La URL identifica el modelo. La última selección y el acabado se guardan por navegador. Las flechas del teclado giran el modelo enfocado y la tecla Inicio restaura la cámara. La vista vertical de O1 y TS cambia la orientación de observación, sin simular maniobras.
 
 Los GLB de visualización usan colores de vértice, material de doble cara y unidades conceptuales. Las superficies se solapan y no son sólidos mecánicos certificados. Los archivos STL y 3MF de las maquetas y el banco siguen siendo los diseños anteriores. Abrir un chasis de otra familia crea un proyecto nuevo para preservar las medidas actuales. El estudio mantiene el diseño mecánico y su ilustración de carcasa específica.
 
@@ -28,7 +32,7 @@ Los GLB de visualización usan colores de vértice, material de doble cara y uni
 
 ## Pruebas
 
-Ejecutar con Node 20 o posterior `node aero.test.cjs && node test.cjs && node verify.cjs && node trials.test.cjs && node operations.test.cjs`. Si se define BYSP_OUT con una carpeta existente, la prueba del catálogo exporta allí los 17 GLB Colombia. Para probar localmente, usar `python3 -m http.server 8080 --bind 127.0.0.1` y abrir http://127.0.0.1:8080/.
+Ejecutar con Node 20 o posterior `node aero.test.cjs && node test.cjs && node verify.cjs && node trials.test.cjs && node operations.test.cjs`. Si se define BYSP_OUT con una carpeta existente, la prueba del catálogo exporta allí los 19 GLB Colombia. Para probar localmente, usar `python3 -m http.server 8080 --bind 127.0.0.1` y abrir http://127.0.0.1:8080/.
 
 ## V10
 
