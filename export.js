@@ -57,7 +57,12 @@
       const options = [0, Math.PI / 2].map((a) => {
         let f = origin(move(piece.f, 0, 0, 0, a)),
           [w, h] = bounds(f).size;
-        return { w: Math.ceil(w - 1e-6), h: Math.ceil(h - 1e-6), f };
+        return {
+          w: Math.ceil(w - 1e-6),
+          h: Math.ceil(h - 1e-6),
+          quarter: a ? 1 : 0,
+          f,
+        };
       });
       for (let i = 0; i < piece.qty; i++) {
         for (let j = 0; j <= beds.length; j++) {
@@ -82,7 +87,15 @@
             }
           if (best) {
             const { x, y, w, h, f } = best;
-            bed.list.push({ id: piece.id, x, y, w, h, f: move(f, x, y, 0) });
+            bed.list.push({
+              id: piece.id,
+              quarter: best.quarter,
+              x,
+              y,
+              w,
+              h,
+              f: move(f, x, y, 0),
+            });
             occupy(bed, x, y, w + 5, h + 5);
             break;
           }

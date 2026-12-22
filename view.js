@@ -129,7 +129,13 @@ function viewer(canvas) {
               ]
             : null,
           nz > 0,
-          obj.ink ? [obj.ink.pixels, ...f.map(obj.ink.uv)] : null,
+          obj.ink
+            ? [
+                obj.ink.pixels,
+                ...f.map(obj.ink.uv),
+                obj.ink.tint ? Math.min(1.06, 0.62 + 0.46 * nl) : 0,
+              ]
+            : null,
           obj.alloy ? Math.abs(nx / norm) : null,
         ]);
       }
@@ -183,7 +189,16 @@ function viewer(canvas) {
               if (u >= 0 && u < 768 && v >= 0 && v < 768) {
                 const pixel = decal[0][Math.floor(u) + 768 * Math.floor(v)];
                 if (pixel >>> 24 > 126) {
-                  rgba[idx] = pixel | 0xff000000;
+                  const tint = decal[4];
+                  if (tint) {
+                    const channel = (k) =>
+                      Math.min(255, ((pixel >>> k) & 255) * tint) | 0;
+                    rgba[idx] =
+                      channel(0) |
+                      (channel(8) << 8) |
+                      (channel(16) << 16) |
+                      0xff000000;
+                  } else rgba[idx] = pixel | 0xff000000;
                   continue;
                 }
               }
@@ -294,6 +309,13 @@ function viewer(canvas) {
       if (preview && !plan) {
         yaw = -0.88;
         pitch = 0.52;
+        zoom = 1;
+        request();
+        return;
+      }
+      if (!plan && family === "display") {
+        yaw = -0.72;
+        pitch = 0.86;
         zoom = 1;
         request();
         return;

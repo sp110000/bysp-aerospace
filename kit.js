@@ -234,7 +234,7 @@
       kit.code === "CX"
         ? "En el coaxial coloca primero 08, luego 09 y repite 08 y 09 en la misma columna."
         : "Las piezas 08 y 09 forman adornos fijos. No giran.",
-      "https://aerospace.historiasclinicas.net/#montaje/" + kit.code,
+      "https://aerospace.historiasclinicas.net/#kit15/" + kit.code,
       ...stages.flatMap((s, i) => [
         "",
         i + 1 + " · " + s,

@@ -204,7 +204,7 @@
         null,
         "",
         (mounting
-          ? "#montaje/"
+          ? "#kit15/"
           : document.body.dataset.screen === "ingenieria"
             ? "#ingenieria/"
             : "#") + code,
@@ -226,7 +226,7 @@
         : "Ver Delta D18 →"
       : types[code]
         ? "Abrir chasis de banco →"
-        : "Abrir maqueta de exposición →";
+        : "Abrir camas de exposición →";
     for (const b of shelf.children) {
       const on = b.dataset.code === code;
       b.classList.toggle("picked", on);
@@ -340,7 +340,8 @@
   }
   $("next11").onclick = () => step(1);
   $("back11").onclick = () => step(-1);
-  $("openKit").onclick = () => (location.hash = "montaje/" + selected);
+  $("openKit").onclick = () => (location.href = "./maquetas.html#" + selected);
+  $("legacy15").onclick = () => (location.hash = "kit15/" + selected);
   $("metrics12").onclick = () => {
     location.hash = "ingenieria/" + selected;
   };
@@ -456,7 +457,12 @@
     document.body.classList.toggle("collection", isFleet);
     Family.page(isFleet && hash !== "ingenieria" ? "coleccion" : hash);
     $("metrics12").hidden = hash === "ingenieria";
-    mounting = hash === "montaje";
+    if (hash === "montaje" && byCode.has(id)) {
+      location.replace("./maquetas.html#" + id);
+      return;
+    }
+    mounting = hash === "kit15";
+    $("legacy15").hidden = mounting;
     $("sky").hidden = mounting;
     $("assembly").hidden = !mounting;
     $("openKit").hidden = mounting;

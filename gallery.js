@@ -1,7 +1,9 @@
 "use strict";
 const $ = (q) => document.querySelector(q),
   view = viewer($("canvas")),
-  codes = Object.keys(Mini.catalog);
+  codes = [...Object.keys(Solid.catalog), "LAB"];
+let source,
+  epoch = 0;
 let code,
   mode = "full",
   p,
@@ -15,7 +17,14 @@ function download(name, data) {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 function bundle() {
-  if (!$("#controls").checkValidity() || !beds.length) return;
+  if (!d || !$("#controls").checkValidity() || !beds.length) return;
+  if (code !== "LAB") {
+    download(
+      "BySP-" + code + "-V16-" + p.scale + ".zip",
+      Output.zip(Solid.files(p, d, beds)),
+    );
+    return;
+  }
   const files = {
     "inventario.csv": Output.csv(p, d),
     "maqueta.json": JSON.stringify(p, null, 2),
@@ -48,13 +57,25 @@ function bundle() {
   download("BySP-" + code + "-" + p.scale + ".zip", Output.zip(files));
 }
 function scene(reset = false) {
+  if (!d) return;
   if (!beds.length && mode === "bed") mode = "full";
   const bed = mode === "bed";
   $("#bedSelect").hidden = !bed;
   document
     .querySelectorAll("[data-mode]")
     .forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
-  $("#scene").textContent = "BySP / " + code;
+  $("#scene").textContent =
+    code +
+    " · " +
+    (bed
+      ? "Cama " + (Number($("#bedSelect").value) + 1)
+      : mode === "split"
+        ? "Despiece"
+        : mode === "design"
+          ? "V16"
+          : mode === "concept"
+            ? "Pintura"
+            : "Montaje");
   const list = bed
     ? beds[+$("#bedSelect").value].list.map((t) => ({
         ...t,
@@ -62,33 +83,60 @@ function scene(reset = false) {
         explode: 0,
       }))
     : d.items;
+  if (bed) {
+    // Reference only. No bed guide is included in the exported triangles.
+    const guide = [];
+    function stripe(x, y, w, h) {
+      const a = [x, y, -0.35],
+        b = [x + w, y, -0.35],
+        c = [x + w, y + h, -0.35],
+        e = [x, y + h, -0.35];
+      guide.push([a, b, c], [a, c, e]);
+    }
+    for (let i = 0; i < p.bed; i += 20) {
+      stripe(i, 0, 0.28, p.bed);
+      stripe(0, i, p.bed, 0.28);
+    }
+    stripe(p.bed - 0.5, 0, 0.5, p.bed);
+    stripe(0, p.bed - 0.5, p.bed, 0.5);
+    list.push({ f: guide, explode: 0, color: "#bfd2e4" });
+  }
   const concept = mode === "concept" && code !== "LAB";
   $("#identity").hidden = !concept;
   $('[data-mode="concept"]').hidden = code === "LAB";
   $('[data-mode="design"]').hidden = code === "LAB";
-  if (mode === "design" && code !== "LAB") view.concept(code, Family.color());
-  else
+  if (mode === "design" && code !== "LAB")
+    view.set(Solid.finish(d, Aero.finishes[Family.color()][2]));
+  else if (concept) view.set(Solid.finish(d, p.accent));
+  else if (mode === "split" && code !== "LAB")
     view.set(
-      concept ? Colombia.decorate(d, p) : list,
-      mode === "split" ? 7 : 0,
+      d.items.map((o, i) => ({
+        ...o,
+        f: BSP.move(o.f, (i ? -1 : 1) * d.size[0] * 0.14, 0, 0),
+      })),
     );
-  if (reset) view.home(bed, ["O1", "TS", "CX"].includes(code) ? "portrait" : 0);
+  else view.set(list, mode === "split" ? 7 : 0);
+  if (reset) view.home(bed, code === "LAB" ? 0 : "display");
 }
 function update() {
-  const valid = $("#controls").checkValidity();
+  const valid = $("#controls").checkValidity() && (code === "LAB" || source);
   $("#topZip").disabled = $("#download").disabled = true;
   $("#list").replaceChildren();
   if (!valid) {
+    beds = [];
+    $('[data-mode="bed"]').disabled = true;
     $("#status").textContent = "Revisa las medidas indicadas en los campos.";
     $("#status").classList.add("bad");
     return;
   }
-  p = { code, qty: 1, price: 0 };
+  p = { code, qty: 1, price: 0, rev: 16 };
   for (const input of $("#controls").querySelectorAll("input,select"))
     p[input.id] =
       input.tagName === "SELECT" ? input.value : input.valueAsNumber;
   p.depth = p.bed;
-  d = Mini.sculpture(p);
+  d = code === "LAB" ? Mini.sculpture(p) : Solid.build(p, source);
+  if (d.parts.length === 1 && mode === "split") mode = "full";
+  $('[data-mode="split"]').disabled = d.parts.length === 1;
   beds = Output.pack(p, d);
   $("#ratio").textContent = p.scale + " %";
   $("#miniTitle").textContent = d.title;
@@ -130,7 +178,7 @@ function update() {
     $("#list").append(b);
   }
   scene();
-  lab.refresh(p, d, beds, "gallery");
+  lab.refresh(p, d, beds, code === "LAB" ? "gallery" : "gallery16");
   try {
     localStorage.setItem("bysp.mini." + code, JSON.stringify(p));
     $("#saved").textContent = "✓ Guardado local";
@@ -138,17 +186,54 @@ function update() {
     $("#saved").textContent = "Sin guardar";
   }
 }
-function select(key) {
+async function select(key) {
+  const request = ++epoch;
   const last = Family.active()[0];
   code = codes.includes(key) ? key : codes.includes(last) ? last : "O1";
   if (key) Family.remember(code);
   $("#choose").value = code;
+  d = null;
+  source = null;
+  beds = [];
+  $("#topZip").disabled = $("#download").disabled = true;
+  $("#list").replaceChildren();
+  $("#controls").hidden = true;
+  $("#workshopGuide").hidden = true;
+  $("canvas").style.visibility = "hidden";
+  $("#miniTitle").textContent = Solid.catalog[code] || Mini.catalog.LAB[0];
+  $("#status").textContent = "Cargando " + code + "…";
+  $("#status").classList.remove("bad");
+  $("#origin16").hidden = code === "LAB";
+  $("#origin16").href = "./#" + code;
+  $("#base").closest("label").hidden = code !== "LAB";
+  $("#desc").textContent = "";
+  $("#identity").hidden = true;
+  $("#bedSelect").hidden = true;
+  for (const id of ["w", "y", "z", "count"]) $("#" + id).textContent = "—";
+  if (code !== "LAB") {
+    try {
+      const res = await fetch("./models16/" + code + ".bin");
+      if (!res.ok) throw Error();
+      const buffer = await res.arrayBuffer();
+      if (request !== epoch) return;
+      source = Solid.parse(buffer);
+    } catch {
+      if (request !== epoch) return;
+      $("#status").textContent =
+        "No se pudo cargar la malla " + code + ". Vuelve a cargar la página.";
+      $("#status").classList.add("bad");
+      return;
+    }
+  }
+  $("#controls").hidden = false;
+  $("canvas").style.visibility = "visible";
   document
     .querySelectorAll("[data-code]")
     .forEach((b) => b.classList.toggle("active", b.dataset.code === code));
   $("#controls").reset();
   try {
     const saved = JSON.parse(localStorage.getItem("bysp.mini." + code));
+    if (code !== "LAB" && saved?.rev !== 16 && saved) delete saved.accent;
     for (const el of $("#controls").querySelectorAll("input,select"))
       if (saved?.[el.id] !== undefined) el.value = saved[el.id];
     if (
@@ -163,13 +248,13 @@ function select(key) {
   scene(true);
 }
 for (const key of codes) {
-  const name = Mini.catalog[key][0];
+  const name = Solid.catalog[key] || Mini.catalog.LAB[0];
   $("#choose").add(new Option(name, key));
   const b = document.createElement("button");
   b.dataset.code = key;
   const id = document.createElement("b");
   id.textContent = key;
-  b.append(id, key === "O1" ? "Orbital O1 Concept" : name);
+  b.append(id, name);
   b.onclick = () => {
     location.hash = key;
     if (innerWidth <= 760) $("main").scrollIntoView();
@@ -179,7 +264,7 @@ for (const key of codes) {
 $("#choose").onchange = (e) => (location.hash = e.target.value);
 window.onhashchange = () => select(location.hash.slice(1));
 $("#controls").oninput = (e) => {
-  if (e.target.id === "accent") mode = "full";
+  if (e.target.id === "accent") mode = code === "LAB" ? "full" : "concept";
   update();
 };
 $("#controls").onsubmit = (e) => e.preventDefault();
