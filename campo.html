@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>C19 · BySP Aerospace</title
+  ><link rel="icon" href="bysp-delta.svg" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f1f5fa;
+      font: 15px/1.55 system-ui;
+      color: #102039;
+    }
+    main,
+    header {
+      max-width: 1120px;
+      margin: auto;
+      padding: 20px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    a {
+      color: #164b91;
+    }
+    header a {
+      text-decoration: none;
+      font-weight: 650;
+    }
+    header b:before {
+      content: "";
+      display: inline-block;
+      width: 25px;
+      height: 17px;
+      background: linear-gradient(#ffd100 50%, #003893 50% 75%, #ce1126 75%);
+      margin-right: 9px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    section {
+      background: white;
+      padding: clamp(18px, 3vw, 34px);
+      border-radius: 18px;
+      border: 1px solid #dbe2ee;
+    }
+    h1,
+    h2 {
+      letter-spacing: -0.045em;
+      line-height: 1.1;
+      margin: 10px 0 20px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 57px);
+    }
+    small {
+      color: #24528b;
+      font: 600 12px monospace;
+      letter-spacing: 0.1em;
+    }
+    label {
+      display: block;
+      margin: 12px 0;
+      font-weight: 600;
+    }
+    input,
+    textarea,
+    button,
+    select {
+      font: inherit;
+      display: block;
+      padding: 10px 12px;
+      width: 100%;
+      border: 1px solid #cbd8e9;
+      border-radius: 9px;
+      background: white;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      color: white;
+      background: #102039;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    button:disabled {
+      opacity: 0.45;
+    }
+    .hero {
+      border-top: 5px solid #d41132;
+      background: linear-gradient(125deg, #fff 58%, #c9d3de 82%, #acbaca);
+      margin-bottom: 18px;
+    }
+    .hero p {
+      max-width: 650px;
+    }
+    #target {
+      width: 160px;
+      aspect-ratio: 1;
+      margin: 28px auto;
+      background: conic-gradient(
+        #192633 25%,
+        white 0 50%,
+        #192633 0 75%,
+        white 0
+      );
+      box-shadow: 0 10px 30px #14264428;
+      transform: rotate(8deg);
+    }
+    canvas {
+      width: 100%;
+      background: #eef2f8;
+      cursor: crosshair;
+    }
+    li {
+      overflow-wrap: anywhere;
+    }
+    p {
+      color: #44556c;
+    }
+    @media (max-width: 730px) {
+      article {
+        grid-template-columns: 1fr;
+      }
+      header {
+        font-size: 13px;
+      }
+    }
+  </style>
+  <header><a href="./#coleccion">◀ BySP Aerospace</a><b>Colombia</b></header>
+  <main>
+    <section class="hero">
+      <small>C19 / OPERACIÓN CIVIL</small>
+      <h1>Cartografía e inspección</h1>
+      <p>
+        Plataforma propuesta · DJI Mavic 3E de fábrica. La cámara de 20 MP con
+        obturador mecánico permite adquirir imágenes para cartografía. La
+        integración y las pruebas de campo están pendientes.
+      </p>
+      <a href="https://enterprise.dji.com/mavic-3-enterprise/specs"
+        >Ficha del fabricante ↗</a
+      >
+    </section>
+    <article>
+      <section>
+        <small>01 / EQUIPO DE TIERRA</small>
+        <h2>Diana modular</h2>
+        <div id="target"></div>
+        <p>
+          Cuatro paneles y cuatro puentes. Imprime en blanco y grafito mate.
+          Compra ocho conjuntos de tornillo M4 × 14 mm, arandelas y tuerca.
+        </p>
+        <label
+          >Lado de cada panel en mm<input
+            type="number"
+            min="80"
+            max="200"
+            required
+            id="side"
+            value="140"
+        /></label>
+        <p id="measure"></p>
+        <button id="zip">Descargar STL, 3MF y montaje</button>
+        <p>
+          El 3MF muestra el ensamble. Verifica la planitud, mide el centro por
+          separado y comprueba su visibilidad en una foto de prueba. Uso
+          exclusivo en tierra.
+        </p>
+      </section>
+      <section>
+        <small>02 / REVISIÓN LOCAL</small>
+        <h2>Hallazgos de inspección</h2>
+        <label
+          >Fotografía<input
+            id="file"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+        /></label>
+        <p>
+          Marca un punto en la foto. Las coordenadas se guardan en píxeles desde
+          la esquina superior izquierda.
+        </p>
+        <canvas id="photo" width="640" height="220"></canvas>
+        <p role="status" id="status"></p>
+        <label
+          >Activo o código de diana<input id="asset" maxlength="80" /></label
+        ><label
+          >Observación<textarea id="note" maxlength="500"></textarea></label
+        ><button id="add" disabled>Registrar punto</button>
+        <ol id="rows"></ol>
+        <button id="save" disabled>Descargar informe JSON</button>
+        <p>
+          Las fotos permanecen en el dispositivo. Exporta antes de cerrar. El
+          informe guarda referencias a los originales y no incluye las imágenes.
+        </p>
+      </section>
+    </article>
+  </main>
+  <script src="earcut.min.js?v=800"></script>
+  <script src="model.js?v=900"></script>
+  <script src="export.js?v=2000"></script>
+  <script src="campo.js"></script>
+  <script>
+    const q = (id) => document.getElementById(id),
+      side = q("side"),
+      canvas = q("photo"),
+      ctx = canvas.getContext("2d"),
+      rows = [];
+    function save(name, blob) {
+      const a = document.createElement("a");
+      a.download = name;
+      a.href = URL.createObjectURL(blob);
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    }
+    side.oninput = () => {
+      q("zip").disabled = !side.checkValidity();
+      q("measure").textContent = q("zip").disabled
+        ? "Usa un entero de 80 a 200."
+        : "Lado ensamblado de " +
+          2 * side.value +
+          " mm. Deja margen adicional en la cama.";
+    };
+    side.oninput();
+    q("zip").onclick = () =>
+      save("BySP-C19-Tierra.zip", Output.zip(groundKit(+side.value)));
+    let img,
+      point,
+      name,
+      epoch = 0;
+    function draw() {
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      if (point) {
+        ctx.strokeStyle = "#e5173e";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(
+          ((point.x + 0.5) * canvas.width) / img.width,
+          ((point.y + 0.5) * canvas.height) / img.height,
+          15,
+          0,
+          7,
+        );
+        ctx.stroke();
+      }
+    }
+    q("file").onchange = async (e) => {
+      const f = e.target.files[0],
+        token = ++epoch;
+      img?.close();
+      img = point = null;
+      q("add").disabled = true;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!f) return;
+      try {
+        const decoded = await createImageBitmap(f);
+        if (token !== epoch) {
+          decoded.close();
+          return;
+        }
+        img = decoded;
+        name = f.name;
+        canvas.width = Math.min(1600, img.width);
+        canvas.height = Math.max(
+          1,
+          Math.round((canvas.width * img.height) / img.width),
+        );
+        draw();
+        q("status").textContent = img.width + " × " + img.height + " px";
+      } catch {
+        q("status").textContent = "No se pudo leer la fotografía.";
+      }
+    };
+    canvas.onclick = (e) => {
+      if (!img) return;
+      point = {
+        x: Math.min(
+          img.width - 1,
+          Math.floor((e.offsetX * img.width) / canvas.clientWidth),
+        ),
+        y: Math.min(
+          img.height - 1,
+          Math.floor((e.offsetY * img.height) / canvas.clientHeight),
+        ),
+      };
+      draw();
+      q("status").textContent = point.x + ", " + point.y + " px";
+      q("add").disabled = false;
+    };
+    q("add").onclick = () => {
+      const asset = q("asset").value.trim(),
+        note = q("note").value.trim();
+      if (!asset || !note) {
+        q("status").textContent = "Completa el activo y la observación.";
+        return;
+      }
+      rows.push({
+        name,
+        asset,
+        note,
+        width: img.width,
+        height: img.height,
+        ...point,
+      });
+      const li = document.createElement("li");
+      li.textContent = asset + " · " + name + " · " + note;
+      q("rows").append(li);
+      q("save").disabled = false;
+      q("note").value = "";
+      point = null;
+      draw();
+      q("add").disabled = true;
+    };
+    q("save").onclick = () =>
+      save(
+        "C19-inspeccion.json",
+        new Blob([JSON.stringify(rows, null, 2)], { type: "application/json" }),
+      );
+  </script>
+</html>
