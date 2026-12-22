@@ -346,6 +346,7 @@ function update() {
   $("#count").textContent = d.parts.reduce((s, t) => s + t.qty, 0);
   $("#dimension").textContent = d.dimension;
   $("#family").textContent = d.title;
+  $("#deltaLink")?.classList.toggle("selected", !!d.display);
   $("#fix").parentElement.hidden = !!d.display;
   $("#lab").hidden = !d.display;
   document
@@ -524,7 +525,8 @@ $("#home").onclick = () => view.home(false, p.n);
 $("#top").onclick = () => view.home(true);
 function openDelta() {
   if (location.hash !== "#delta-d1") return false;
-  const i = db.projects.findIndex((q) => q.n === 0);
+  const i =
+    db.projects[db.i]?.n === 0 ? db.i : db.projects.findIndex((q) => q.n === 0);
   if (i >= 0) select(i);
   else
     add({ ...fresh(), n: 0, span: BSP.presets[0][0], name: "BySP Delta D1" });
@@ -535,5 +537,5 @@ if (!openDelta()) select(db.i);
 window.addEventListener("hashchange", openDelta);
 if ("serviceWorker" in navigator)
   navigator.serviceWorker
-    .register("./sw.js")
+    .register("./sw.js", { updateViaCache: "none" })
     .catch(() => ($("#saved").textContent = "Sin caché offline"));

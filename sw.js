@@ -1,15 +1,15 @@
-const id = "bysp-aero-v3.1.0",
+const id = "bysp-aero-v3.1.1",
   files = [
     "./",
     "./index.html",
     "./app.js",
     "./taller.html",
-    "./studio.js",
-    "./studio.css",
-    "./model.js",
-    "./view.js",
-    "./export.js",
-    "./earcut.min.js",
+    "./studio.js?v=311",
+    "./studio.css?v=311",
+    "./model.js?v=311",
+    "./view.js?v=311",
+    "./export.js?v=311",
+    "./earcut.min.js?v=311",
     "./app.webmanifest",
     "./192.png?v=2",
     "./512.png?v=2",
@@ -18,7 +18,16 @@ self.oninstall = (e) =>
   e.waitUntil(
     caches
       .open(id)
-      .then((c) => c.addAll(files))
+      .then((c) =>
+        c.addAll(
+          files.map(
+            (path) =>
+              new Request(new URL(path, self.registration.scope), {
+                cache: "reload",
+              }),
+          ),
+        ),
+      )
       .then(() => self.skipWaiting()),
   );
 self.onactivate = (e) =>
@@ -35,6 +44,23 @@ self.onactivate = (e) =>
       .then(() => self.clients.claim()),
   );
 self.onfetch = (e) => {
+  const url = new URL(e.request.url);
+  const base = new URL(self.registration.scope);
+  if (
+    e.request.mode === "navigate" &&
+    url.origin === base.origin &&
+    [base.pathname, base.pathname + "index.html"].includes(url.pathname)
+  ) {
+    e.respondWith(
+      fetch(e.request, { cache: "no-store" })
+        .then((r) => {
+          if (!r.ok) throw Error("Sin conexión");
+          return r;
+        })
+        .catch(async () => (await caches.open(id)).match(base.href)),
+    );
+    return;
+  }
   if (
     e.request.method === "GET" &&
     files.some(

@@ -464,3 +464,28 @@ p {
     font-size: 10px;
   }
 }
+#deltaLink {
+  padding: 8px 12px;
+  border: 1px solid #398eed;
+  background: #15365e;
+  color: #cce9ff;
+  border-radius: 9px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+#deltaLink.selected,
+#deltaLink:hover {
+  background: #379fff;
+  color: #061422;
+}
+@media (max-width: 540px) {
+  header {
+    gap: 8px;
+  }
+  #deltaLink {
+    margin-left: auto;
+  }
+  .brand {
+    letter-spacing: -0.6px;
+  }
+}
