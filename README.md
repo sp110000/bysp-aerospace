@@ -1,24 +1,14 @@
-# BySP Aerospace OS V16
+# BySP Aerospace OS V17
 
 [Explorar los 19 conceptos](https://aerospace.historiasclinicas.net/) · [Orbital O1](https://aerospace.historiasclinicas.net/#O1) · [Tailsitter](https://aerospace.historiasclinicas.net/#TS)
 
-## V16 · Maquetas derivadas de la colección
+## V17 · Estudio de componentes
 
-[Orbital O1](https://aerospace.historiasclinicas.net/maquetas.html#O1) y [Tailsitter](https://aerospace.historiasclinicas.net/maquetas.html#TS) ilustran el flujo de los 19 modelos. En Maquetas la vista Concepto muestra la miniatura cerrada con pintura proyectada. Acabado permite variar el acento. Montada y Despiece identifican las dos mitades. Camas aplica los giros y traslaciones que usan los archivos STL y 3MF. La cuadrícula de 20 mm es una guía del visor. Los archivos no contienen texturas ni soportes.
+[Estudio](https://aerospace.historiasclinicas.net/#estudio/TS) reúne los 19 códigos. Selecciona una pieza para aislarla y descargar su STL. Interior muestra la bandeja y los tres volúmenes de electrónica. Propulsión muestra dos muestras externas compartidas. Los rotores fijos de la envolvente se listan aparte cuando se han podido separar. El ZIP incluye inventario, STL individuales y las mismas piezas en camas STL y 3MF. Verificar espesor, contacto, holguras y soportes en el laminador. Sin validación física.
 
-La escala 100 % corresponde a 120 mm en la dimensión mayor. Las dos caras de unión se orientan hacia la cama. Comprueba voladizos, soportes, espesor mínimo y espacio para el borde de adhesión en tu laminador. Los cálculos de material suponen relleno macizo. No se han impreso ni validado físicamente. El material y la escala son de exposición.
+La envolvente discretizada de V16 se recompone antes de segmentar. Las juntas seccionadas requieren ajuste y no incluyen herrajes. Algunos detalles permanecen unidos. El conjunto estático y sus volúmenes inertes no definen medidas de hardware ni un sistema de vuelo. Los siete proyectos de banco tienen dimensiones independientes. Sus descargas base no incluyen cambios guardados en el editor.
 
-La fuente es Aero.geometry en aero.js. build_display.py muestrea la envolvente de cada escena, une detalles aislados, rellena huecos, simplifica y divide el sólido por un plano longitudinal. La discretización engrosa bordes y fusiona componentes. No es una reproducción dimensional exacta del GLB. Para regenerar los archivos de models16 se requiere Node, Python, numpy, scipy, scikit-image, trimesh, fast-simplification y manifold3d. Ejecutar python build_display.py y node solid.test.cjs. Verificar las dos mitades de cada modelo antes de publicar.
-
-Las maquetas V16 sustituyen a las esculturas anteriores del catálogo. LAB conserva su muestrario. El kit didáctico V15 y el Estudio de banco son independientes.
-
-## V15 · Montaje de exposición
-
-Los 19 códigos tienen una [vista de montaje](https://aerospace.historiasclinicas.net/#kit15/X4). Cada modelo incluye una silueta simplificada, piezas decorativas de electrónica y distintivos fijos. La barra recorre seis etapas. El ZIP de maqueta contiene diez STL en mm, cantidades, colores y una guía de pegado. Se conservan las marcas de impresión por navegador y modelo. Para CX se alternan los adornos 08 y 09. Los colores sirven de guía de acabado y no van embebidos en STL.
-
-Los modelos H1, AF, Y3, X4, VTOL, X6 y X8 enlazan además a proyectos de banco independientes y permiten exportar un registro de compras. Solo X4, X6 y X8 cuentan con formularios de ensayo. Las maquetas estáticas no se convierten en chasis de vuelo. No se han realizado impresiones, pruebas de encaje, validación eléctrica ni ensayos de vuelo de estos kits.
-
-Pruebas de las miniaturas con `node kit.test.cjs`. Verificar cada pieza en el laminador antes de imprimir. La malla cerrada no garantiza tolerancias físicas.
+Regeneración desde models16 y display_origins.json con numpy, trimesh y manifold3d mediante `python build_modules.py`. Las comprobaciones de piezas y camas a 100 % en 220 mm se ejecutan con `node modules.test.cjs`. Los enlaces antiguos de exposición redirigen a Estudio. Las secciones siguientes son el registro histórico de versiones.
 
 ## V14 · Carenados opacos
 

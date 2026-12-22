@@ -1,0 +1,164 @@
+#fleet #assembly {
+  padding: 24px 4% 50px;
+  background: var(--paper);
+  min-height: 90vh;
+}
+#fleet #openKit {
+  margin: 0 4% 12px;
+}
+#fleet
+  :is(#openKit, #partZip, #partSave, #partTabs button[aria-pressed="true"]) {
+  background: #10233e;
+  color: white;
+}
+#fleet #assembly button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.partLine {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.partLine > :first-child:not(button, label) {
+  margin-right: auto;
+}
+#fleet #partTitle {
+  font-size: clamp(24px, 3vw, 40px);
+  letter-spacing: -0.05em;
+  margin: 5px 0;
+}
+#partGrid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(325px, 31%);
+  gap: 18px;
+  align-items: start;
+}
+#partStage,
+#partPaper {
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  background: white;
+  padding: 16px;
+  min-width: 0;
+}
+#partStage {
+  background: var(--sky);
+  position: relative;
+  padding: 10px;
+  scroll-margin-top: 10px;
+}
+#partCanvas {
+  display: block;
+  touch-action: none;
+  width: 100%;
+  height: clamp(330px, 55svh, 640px);
+  cursor: grab;
+  margin-top: 45px;
+}
+#partTabs {
+  position: absolute;
+  top: 12px;
+  left: 10px;
+  right: 10px;
+  gap: 4px;
+}
+#fleet #partTabs button {
+  font-size: 12px;
+  padding: 9px;
+}
+#partTools {
+  justify-content: flex-end;
+  gap: 4px;
+}
+#partCaption {
+  margin-top: 12px;
+  min-height: 40px;
+}
+#assembly p,
+#assembly label,
+#assembly small {
+  font:
+    13px/1.55 Inter,
+    Arial,
+    sans-serif;
+  color: #52657f;
+}
+#assembly label input {
+  display: block;
+  width: 92px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 8px;
+}
+#partRows {
+  max-height: clamp(480px, 69svh, 820px);
+  overflow: auto;
+}
+#partRows h3 {
+  font: 600 11px monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 15px 0 6px;
+}
+#fleet #partRows button {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 5px;
+  padding: 9px;
+}
+#partRows span {
+  flex: 1;
+}
+#partRows i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+#partRows small {
+  display: block;
+  font-size: 11px;
+}
+#fleet #partRows button[aria-pressed="true"] {
+  background: #e7f1ff;
+  border-color: var(--accent);
+}
+#fleet #partModel {
+  max-width: 100%;
+}
+@media (max-width: 799px) {
+  #partGrid {
+    grid-template-columns: 100%;
+  }
+  #partRows {
+    max-height: none;
+  }
+  #partCanvas {
+    height: 43svh;
+    margin-top: 80px;
+  }
+  #fleet #assembly {
+    padding: 16px 3%;
+  }
+  #fleet #partTabs button {
+    font-size: 11px;
+    padding: 8px 6px;
+  }
+  #assembly > .partLine > div {
+    width: 100%;
+  }
+}
+#partPrototype {
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+}
