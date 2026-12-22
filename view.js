@@ -1,6 +1,11 @@
 function viewer(canvas) {
   const ctx = canvas.getContext("2d"),
     cache = new Map();
+  let slice = 100,
+    rough = 0.46,
+    target = 0,
+    start = 0,
+    from = 0;
   let yaw = -0.28,
     pitch = 0.72,
     zoom = 1,
@@ -15,6 +20,11 @@ function viewer(canvas) {
   }
   function render() {
     scheduled = false;
+    if (dist !== target) {
+      const t = Math.min(1, (performance.now() - start) / 440);
+      dist = t >= 1 ? target : from + (target - from) * t * t * (3 - 2 * t);
+      if (t < 1) request();
+    }
     if (!list.length || !canvas.clientWidth) return;
     const res = Math.min(2, devicePixelRatio, 1500 / canvas.clientWidth);
     const w = (canvas.width = Math.round(canvas.clientWidth * res)),
@@ -26,7 +36,9 @@ function viewer(canvas) {
       ca = Math.cos(yaw),
       sb = Math.sin(pitch),
       cb = Math.cos(pitch);
-    let lo = Infinity,
+    let near = -Infinity,
+      far = Infinity,
+      lo = Infinity,
       hi = -Infinity,
       bottom = Infinity,
       top = -Infinity,
@@ -45,31 +57,41 @@ function viewer(canvas) {
           return [u, -(v * sb + q * cb), -v * cb + q * sb];
         });
         const [nx, ny, nz] = BSP.normal(t);
-        if (nz >= -1e-9) continue;
-        for (let [x, y] of t) {
+        if (Math.abs(nz) < 1e-9 || (slice === 100 && nz >= 0)) continue;
+        for (let [x, y, z] of t) {
+          near = Math.max(near, z);
+          far = Math.min(far, z);
           lo = Math.min(lo, x);
           hi = Math.max(hi, x);
           bottom = Math.min(bottom, y);
           top = Math.max(top, y);
         }
-        const light =
-          0.52 +
-          0.58 *
-            Math.max(
-              0,
-              (nx * 0.36 + ny * 0.46 - nz * 0.81) / Math.hypot(nx, ny, nz),
-            );
         const norm = Math.hypot(nx, ny, nz);
-        const shine = obj.metal
-          ? 75 *
-              Math.pow(
-                Math.max(0, (nx * 0.25 + ny * 0.22 - nz * 0.94) / norm),
-                20,
-              ) +
-            25 * Math.pow(1 + nz / norm, 3)
-          : 0;
-        const shade = (k) =>
-          Math.min(255, ((color >> k) & 255) * light + shine) | 0;
+        // Direct illumination with a GGX normal distribution and Schlick Fresnel.
+        const nv = Math.max(0.001, -nz / norm),
+          nl = Math.max(0, (nx * 0.36 + ny * 0.46 - nz * 0.81) / norm);
+        const nh = Math.min(
+          1,
+          Math.max(0, (nx * 0.36 + ny * 0.46 - nz * 1.81) / (1.9019 * norm)),
+        );
+        const alpha2 = rough ** 4,
+          g = (rough + 1) ** 2 / 8;
+        const spec =
+          alpha2 /
+          (Math.PI * (nh * nh * (alpha2 - 1) + 1) ** 2) /
+          (4 * (nv * (1 - g) + g) * (nl * (1 - g) + g));
+        const metal = obj.metal ? 0.45 : 0.06;
+        const shade = (k) => {
+          const channel = ((color >> k) & 255) / 255,
+            linear = channel ** 2.2;
+          const f0 = 0.04 * (1 - metal) + linear * metal;
+          const fr = f0 + (1 - f0) * (1 - 0.951) ** 5;
+          const radiance =
+            linear * (0.25 + 0.95 * nl * (1 - metal)) +
+            0.62 * nl * fr * spec +
+            0.06 * (1 - nv) ** 4;
+          return Math.min(255, 255 * radiance ** (1 / 2.2)) | 0;
+        };
         triangles.push([
           t,
           shade(16) | (shade(8) << 8) | (shade(0) << 16) | 0xff000000,
@@ -83,6 +105,7 @@ function viewer(canvas) {
                   0xff000000,
               ]
             : null,
+          nz > 0,
         ]);
       }
     }
@@ -90,14 +113,19 @@ function viewer(canvas) {
       Math.min((w * 0.89) / (hi - lo), (h * 0.79) / (top - bottom)) * zoom;
     let ox = w / 2 - (s * (hi + lo)) / 2,
       oy = h / 2 - (s * (top + bottom)) / 2;
-    for (const [tri, color, mark] of triangles) {
+    const cut = slice === 100 ? Infinity : far + ((near - far) * slice) / 100;
+    for (const [tri, color, mark, inside] of triangles) {
       const [[x, y, z], [a, b, c], [d, e, f]] = tri.map(([u, v, t]) => [
         s * u + ox,
         s * v + oy,
         t,
       ]);
       const x0 = Math.max(0, Math.floor(Math.min(x, a, d))),
-        x1 = Math.min(w - 1, Math.ceil(Math.max(x, a, d))),
+        x1 = Math.min(
+          w - 1,
+
+          Math.ceil(Math.max(x, a, d)),
+        ),
         y0 = Math.max(0, Math.floor(Math.min(y, b, e))),
         y1 = Math.min(h - 1, Math.ceil(Math.max(y, b, e)));
       const den = (b - e) * (x - d) + (d - a) * (y - e);
@@ -109,8 +137,13 @@ function viewer(canvas) {
           if (t < -1e-6 || r + t > 1.000001) continue;
           let idx = i + j * w,
             k = r * z + t * c + (1 - r - t) * f;
+          if (k > cut) continue;
           if (k > depth[idx]) {
             depth[idx] = k;
+            if (inside) {
+              rgba[idx] = (i + j) % 10 < 2 ? 0xffbd7433 : 0xffefb459;
+              continue;
+            }
             rgba[idx] = color;
             if (mark) {
               const margin =
@@ -162,9 +195,23 @@ function viewer(canvas) {
   };
   new ResizeObserver(request).observe(canvas);
   return {
+    surface(c, r) {
+      slice = c;
+      rough = r;
+      request();
+    },
     set(objects, explode = 0) {
       list = objects;
-      dist = explode;
+      if (explode !== target) {
+        from = dist;
+        target = explode;
+        start = performance.now();
+        if (
+          !target ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          dist = target;
+      }
       request();
     },
     zoom: (v) => scale(zoom * v),

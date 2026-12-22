@@ -645,3 +645,111 @@ p {
     font-size: 11px;
   }
 }
+.workbench {
+  margin: 10px 0;
+  background: #0d1826;
+  border-radius: 12px;
+  border: 1px solid #27374c;
+  padding: 11px 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.surfaces,
+.toolrow,
+.qaRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.workbench .surfaces label {
+  margin: 0;
+  flex: 1;
+  min-width: 122px;
+  font-size: 12px;
+}
+.workbench .surfaces input {
+  margin: 0;
+  width: 100%;
+  min-width: 45px;
+}
+.workbench details {
+  border: 0;
+  margin: 9px 0 0;
+  padding: 9px 0 0;
+  border-top: 1px solid #26374d;
+}
+.workbench summary {
+  font-weight: 600;
+  font-size: 14px;
+  color: #dceeff;
+}
+#signal {
+  float: right;
+  color: #80c7ff;
+  font-size: 12px;
+}
+.workbench button {
+  font-size: 12px;
+  padding: 7px 10px;
+}
+.toolrow {
+  margin: 14px 0;
+}
+.qaRow {
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid #27384b;
+  font-size: 13px;
+}
+.qaRow small {
+  display: block;
+  margin-top: 5px;
+}
+.workbench form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 9px;
+}
+.workbench form label {
+  margin: 0;
+}
+.workbench form label > * {
+  width: 48%;
+  min-width: 0;
+}
+#estimate {
+  color: #78daca;
+}
+#labMsg:empty {
+  display: none;
+}
+#report7 {
+  margin-top: 10px;
+}
+.workbench .surfaces label {
+  display: grid;
+  grid-template-columns: auto minmax(38px, 1fr);
+  white-space: nowrap;
+}
+.workbench .surfaces input {
+  min-width: 0;
+}
+.gallery #collection [data-code="LAB"] {
+  grid-column: 1/-1;
+  grid-row: 6;
+}
+@media (max-width: 480px) {
+  .workbench .surfaces label {
+    flex-basis: 100%;
+  }
+  .workbench #undoView {
+    margin-left: auto;
+  }
+  .workbench summary {
+    font-size: 12px;
+  }
+  .workbench #signal {
+    font-size: 11px;
+  }
+}

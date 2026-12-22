@@ -424,6 +424,7 @@ function update() {
     }),
   );
   scene();
+  lab.refresh(p, d, beds, db.i);
   save();
 }
 function select(i) {
@@ -623,6 +624,13 @@ $("#clean").onclick = () => {
     cleanRecords(true);
 };
 
+const lab = workbench(view, download, (snapshot) => {
+  const q = { ...p, ...snapshot };
+  if (!valid(q)) return false;
+  Object.assign(p, snapshot);
+  select(db.i);
+  return true;
+});
 select(db.i);
 if ("serviceWorker" in navigator)
   navigator.serviceWorker

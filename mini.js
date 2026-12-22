@@ -16,6 +16,10 @@
     ],
     AE: ["Aerostático", "Dirigible de sobremesa con envolvente oval."],
     OR: ["Ornitóptero", "Alas de ave desplegadas y plumaje en relieve."],
+    LAB: [
+      "Taller · Componentes",
+      "Muestrario de sobremesa. Motor, batería y placa representados por bloques macizos de color, sin cableado, alojamiento ni piezas eléctricas.",
+    ],
     TA: ["Tándem", "Dos discos fijos alineados sobre un cuerpo alargado."],
   };
   const { disk, extrude, rect, bounds, move, vol } = B;
@@ -102,7 +106,17 @@
     const pair = (fn) => [-1, 1].forEach(fn);
     coin("Peana", black, p.base / 2, 5, 0, 0, 0);
     coin("Franja", blue, p.base / 2 - 2, 2, 0, 0, 5);
-    if (p.code === "O1") {
+    if (p.code === "LAB") {
+      coin("Motor simulado · cuerpo", white, 12, 14, -13, 0, 7);
+      coin("Banda decorativa", blue, 12, 3, -13, 0, 21);
+      coin("Cubierta ciega", black, 12, 4, -13, 0, 24);
+      coin("Distintivo", blue, 6, 2, -13, 0, 28);
+      plate("Batería simulada", black, rect(17, 26, 0, 0, 3), 12, 12, 0, 7);
+      plate("Etiqueta", white, rect(11, 18, 0, 0, 2), 2, 12, 0, 19);
+      plate("Placa simulada", white, rect(24, 9, 0, 0, 1), 3, 0, -20, 7);
+      plate("Chip decorativo", black, rect(7, 6), 2, 0, -20, 10);
+      pair((s) => plate("Indicador", blue, rect(3, 4), 2, 8 * s, -20, 10));
+    } else if (p.code === "O1") {
       coin("Torre central", white, 13, 66, 0, 0, 7);
       coin("Cinturón", black, 13, 7, 0, 0, 73);
       coin("Anillo azul", blue, 13, 4, 0, 0, 80);

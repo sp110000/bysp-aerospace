@@ -1,4 +1,4 @@
-# BySP Aerospace OS V6
+# BySP Aerospace OS V7
 
 Estudio web de chasis modulares X4, X6, X8, Y3, H1, ala fija y VTOL para prototipos de banco. El visor incluye componentes de referencia. No se han realizado pruebas físicas ni de vuelo. El taller V1 permanece en taller.html y conserva los proyectos en bsp.v1.
 
@@ -35,3 +35,13 @@ El visor V5 presenta siete carrocerías virtuales. El acabado se recuerda en est
 
 ## Maquetas 3D · V6
 En maquetas.html se pueden elegir diez esculturas estáticas de exposición. Cada modelo recuerda escala, peana, acento y parámetros de impresión en este navegador. El ZIP contiene STL individuales y por cama, 3MF por cama, parámetros JSON, inventario y guía. Los colores son sugeridos. Los modelos son decorativos, sin carga ni sistemas de vuelo. La validación digital de las mallas no sustituye la impresión de prueba.
+
+## V7 · Estudio y taller de exposición
+
+Los siete prototipos de banco, las diez maquetas incluida Orbital O1 y el muestrario de componentes comparten el panel de ingeniería. La vista de sección recorta por profundidad desde la cámara. Las superficies usan una aproximación de iluminación directa con distribución GGX. La animación de despiece respeta la preferencia de movimiento reducido.
+
+En Ingeniería y calidad se pueden consultar las comprobaciones de malla, restaurar las últimas 30 revisiones del modelo y registrar inspecciones con un identificador de ejemplar. La ficha digital es manual. El informe JSON incluye mediciones, ajustes, estado y presupuesto. Se guarda por navegador y por proyecto de estudio o modelo de galería. La exportación del proyecto de diseño es independiente del informe.
+
+La estimación de gastos por unidad combina filamento, merma, energía, mantenimiento y otros costos en COP. Un consumo del laminador reemplaza la estimación maciza. Las densidades nominales son orientativas y se puede registrar una ficha del proveedor. Los controles de malla no certifican uso físico ni aptitud de vuelo.
+
+El taller en maquetas.html#LAB ofrece un muestrario decorativo de 12 piezas macizas. Las partes eléctricas son representaciones sin función. El taller paramétrico anterior continúa en taller.html.

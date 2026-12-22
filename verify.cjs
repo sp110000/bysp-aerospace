@@ -98,4 +98,4 @@ for (const code in M.catalog)
     for (const part of d.parts) check({ ...part, volume: part.grams });
     assert.equal(pack(p, d).flatMap((b) => b.list).length, d.parts.length);
   }
-console.log("10 maquetas verificadas en 3 escalas");
+console.log("10 maquetas y taller verificados en 3 escalas");

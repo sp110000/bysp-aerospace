@@ -30,7 +30,7 @@ function bundle() {
       d.size.map((n) => n.toFixed(1)).join(" × "),
     "En el laminador importa las camas 3MF o las camas STL o las piezas individuales. Usa milímetros al 100 %. No dupliques las piezas.",
     "Confirma la primera capa, las zonas excluidas y los soportes en la vista previa del laminador. Elige el color de cada pieza por separado.",
-    "Monta en orden sobre la peana con adhesivo para maquetas compatible. El origen es el centro inferior de la peana. X hacia la derecha, Y hacia atrás y Z hacia arriba. Posición de cada pieza según el visor, en mm.",
+    "Monta en orden sobre la peana. Usa adhesivo compatible solo para una exposición permanente. El origen es el centro inferior de la peana. X hacia la derecha, Y hacia atrás y Z hacia arriba. Posición de cada pieza según el visor, en mm.",
     "Pieza · nombre · color · X · Y · Z de la base",
     ...d.steps,
   ];
@@ -83,6 +83,7 @@ function update() {
   beds = Output.pack(p, d);
   $("#ratio").textContent = p.scale + " %";
   $("h1").textContent = d.title;
+  $("#workshopGuide").hidden = code !== "LAB";
   $("#desc").textContent =
     d.notice + " Arrastra para girar y usa dos dedos para ampliar.";
   $("#count").textContent = d.parts.length;
@@ -120,6 +121,7 @@ function update() {
     $("#list").append(b);
   }
   scene();
+  lab.refresh(p, d, beds, "gallery");
   try {
     localStorage.setItem("bysp.mini." + code, JSON.stringify(p));
     $("#saved").textContent = "✓ Guardado local";
@@ -180,6 +182,20 @@ $("#plan").onclick = () => view.home(true);
 $("#reset").onclick = () => scene(true);
 $("#plus").onclick = () => view.zoom(1.2);
 $("#minus").onclick = () => view.zoom(0.8);
+const lab = workbench(view, download, (snapshot) => {
+  const form = $("#controls"),
+    old = { ...p };
+  function fill(o) {
+    for (const e of form.querySelectorAll("input,select")) e.value = o[e.id];
+  }
+  fill(snapshot);
+  if (!form.checkValidity() || !$("#material").value || !$("#accent").value) {
+    fill(old);
+    return false;
+  }
+  update();
+  return true;
+});
 select(location.hash.slice(1));
 if ("serviceWorker" in navigator)
   navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
