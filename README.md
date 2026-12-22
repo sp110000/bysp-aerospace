@@ -1,4 +1,8 @@
-# BySP Aerospace OS V9
+# BySP Aerospace OS V9.1
+
+[Guía de banco, fabricación y comparación de ensayos](BANCO.md)
+
+V9.1 añade historial por proyecto, comparación de muestras con un patrón, presupuesto de cobre por lote, CSV y JSON V6 con lectura V2–V6. Para ejecutar todas las pruebas usa `node test.cjs && node verify.cjs && node trials.test.cjs`.
 
 Estudio web de chasis modulares X4, X6, X8, Y3, H1, ala fija y VTOL para prototipos de banco. El visor incluye componentes de referencia. No se han realizado pruebas físicas ni de vuelo. El taller V1 permanece en taller.html y conserva los proyectos en bsp.v1.
 

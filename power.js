@@ -4,6 +4,8 @@
   const groups = {
     "01 · Propulsión y alimentación": [
       ["ref", "Motor, hélice, batería y fuente del ensayo"],
+      ["protocol", "Código del protocolo y condiciones"],
+      ["seconds", "Duración del punto · s"],
       ["mass", "Masa total medida · g"],
       ["thrust", "Empuje sostenido por motor · gf"],
       ["amps", "Corriente DC por canal en ese punto · A"],
@@ -28,6 +30,8 @@
       ["ab", "R AB medida a 20 °C · mΩ"],
       ["bc", "R BC medida a 20 °C · mΩ"],
       ["ca", "R CA medida a 20 °C · mΩ"],
+      ["reserve", "Reserva adicional de cobre · % (opcional)"],
+      ["copperPrice", "Cobre · COP/kg (opcional)"],
     ],
     "03 · Evidencias de banco": [
       ["fit", "Encaje, fijaciones y aislamiento"],
@@ -41,14 +45,22 @@
   function ok([k, , integer], v) {
     if (
       k === "ref" ||
+      k === "protocol" ||
       k === "lot" ||
       groups["03 · Evidencias de banco"].some((a) => a[0] === k)
     )
       return typeof v === "string" && v.length <= 160;
     return (
       Number.isFinite(v) &&
-      v <= (integer ? 10000 : 1000000) &&
-      v >= (["aux", "tails"].includes(k) ? 0 : 0.0001) &&
+      v <=
+        (integer
+          ? 10000
+          : k === "reserve"
+            ? 100
+            : k === "copperPrice"
+              ? 100000000
+              : 1000000) &&
+      v >= (["aux", "tails", "reserve"].includes(k) ? 0 : 0.0001) &&
       (!integer || Number.isInteger(v))
     );
   }
@@ -124,6 +136,22 @@
       const r = (17.241 * m) / area;
       show("Hilo para tres fases sin merma", 3 * m * x.parallel, "m");
       show("Cobre teórico por motor", 3 * m * area * 8.96, "g");
+      const count = p.n * p.qty;
+      const multiplier = count * (1 + (x.reserve ?? 0) / 100);
+      const kg = (3 * m * area * 8.96 * multiplier) / 1000;
+      if (count > 0) {
+        out.push(
+          "Lote de " + count + " motores · reserva " + (x.reserve ?? 0) + " %",
+        );
+        show("Hilo del lote", 3 * m * x.parallel * multiplier, "m");
+        show("Cobre del lote", kg, "kg");
+        if (x.copperPrice)
+          out.push(
+            "Costo teórico del cobre · " +
+              Math.ceil(kg * x.copperPrice).toLocaleString("es-CO") +
+              " COP",
+          );
+      }
       show("R por fase a 20 °C", r, "mΩ");
       show("Entre líneas en estrella", 2 * r, "mΩ");
       show("Entre líneas en triángulo", (2 * r) / 3, "mΩ");
@@ -138,7 +166,11 @@
       );
     }
     for (const [group, rows] of Object.entries(groups)) {
-      const missing = rows.filter(([k]) => x[k] == null || x[k] === "").length;
+      const missing = rows.filter(
+        ([k]) =>
+          !["reserve", "copperPrice"].includes(k) &&
+          (x[k] == null || x[k] === ""),
+      ).length;
       if (missing)
         issues.push(
           group.split(" · ")[1] + " · " + missing + " campos pendientes",

@@ -64,6 +64,7 @@ const fresh = (i = 1) => ({
   ...BSP.defaults,
   kit: false,
   power: {},
+  trials: [],
   records: [],
   name: "Proyecto " + i,
 });
@@ -71,6 +72,7 @@ function valid(p) {
   return (
     p &&
     Power.valid(p.power) &&
+    Trials.valid(p.trials) &&
     (p.kit === undefined || typeof p.kit === "boolean") &&
     Number.isInteger(p.n) &&
     Object.hasOwn(BSP.families, p.n) &&
@@ -128,6 +130,7 @@ function save() {
   try {
     localStorage.setItem("bsp.drones.2", JSON.stringify(db));
     $("#saved").textContent = "✓ Guardado local";
+    return true;
   } catch {
     $("#saved").textContent = "Sin guardar · exporta JSON";
   }
@@ -332,7 +335,7 @@ function download(name, b) {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 function project() {
-  return JSON.stringify({ version: 5, drone: p }, null, 2);
+  return JSON.stringify({ version: 6, drone: p }, null, 2);
 }
 function update() {
   d = BSP.design(p);
@@ -435,6 +438,7 @@ function update() {
   save();
 }
 function select(i) {
+  $("#roleRun").selectedIndex = 0;
   db.i = i;
   p = db.projects[i];
   p.reach ??= 84;
@@ -477,7 +481,10 @@ $("#zip").onclick = () => {
   if (!d.errors.length)
     download(
       "BySP-" + d.code + "-" + p.span + "mm.zip",
-      Output.bundle(p, d, beds, project(), Power.files(p)),
+      Output.bundle(p, d, beds, project(), {
+        ...Power.files(p),
+        ...Trials.files(p),
+      }),
     );
 };
 $("#import").onclick = () => $("#file").click();
@@ -485,9 +492,9 @@ $("#file").onchange = async (e) => {
   let f = e.target.files[0];
   if (!f) return;
   try {
-    if (f.size > 100000) throw Error();
+    if (f.size > 3000000) throw Error();
     let o = JSON.parse(await f.text());
-    if (![2, 3, 4, 5].includes(o.version) || !valid(o.drone)) throw Error();
+    if (![2, 3, 4, 5, 6].includes(o.version) || !valid(o.drone)) throw Error();
     add(
       Object.fromEntries(
         Object.keys(fresh()).map((k) => [k, o.drone[k] ?? fresh()[k]]),
@@ -495,7 +502,7 @@ $("#file").onchange = async (e) => {
     );
   } catch {
     alert(
-      "Se requiere un proyecto JSON de drones V2, V3, V4 o V5. Para piezas V1 abre el taller anterior.",
+      "Se requiere un proyecto JSON de drones V2, V3, V4, V5 o V6. Para piezas V1 abre el taller anterior.",
     );
   } finally {
     e.target.value = "";
@@ -673,6 +680,9 @@ for (const [title, rows] of Object.entries(Power.groups)) {
       const accept = input.value !== "" && Power.ok(field, v);
       if (accept) p.power[k] = v;
       else delete p.power[k];
+      input.setCustomValidity(
+        !accept && input.value ? "Dato fuera de rango" : "",
+      );
       input.style.outline = accept || !input.value ? "" : "2px solid orange";
       $("#driveReport").textContent = Power.report(p);
       save();
@@ -682,12 +692,92 @@ for (const [title, rows] of Object.entries(Power.groups)) {
   }
   $("#driveFields").append(block);
 }
+for (const role of Trials.roles) $("#roleRun").add(new Option(role, role));
+function compareRuns() {
+  const rows = p.trials || [];
+  const pick = (id) => ($(id).value === "" ? null : rows[Number($(id).value)]);
+  $("#deltaRun").textContent = Trials.compare(
+    pick("#refRun"),
+    pick("#testRun"),
+  );
+}
+$("#refRun").onchange = $("#testRun").onchange = compareRuns;
+function historyRuns() {
+  const rows = p.trials || [];
+  $("#runStatus").textContent = "";
+  $("#detailRun").textContent = "";
+  $("#runCount").textContent = rows.length + " / " + Trials.limit;
+  $("#exportRuns").disabled = !rows.length;
+  $("#recordRun").disabled = Power.stale(p);
+  $("#runData").hidden = !rows.length;
+  const body = $("#rowsRun");
+  body.replaceChildren();
+  $("#refRun").replaceChildren();
+  $("#testRun").replaceChildren();
+  const signature = Power.signature(p);
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const r = rows[i],
+      x = r.data,
+      m = Trials.metrics(r),
+      current = x.geometry === signature;
+    const tr = body.insertRow();
+    const detail = btn("#" + (i + 1), () => {
+      $("#detailRun").textContent = [
+        "#" + (i + 1) + " · " + r.role,
+        "Diseño · " + x.geometry,
+        ...Power.fields
+          .filter(([k]) => x[k] != null)
+          .map(([k, label]) => label + " — " + x[k]),
+      ].join("\n");
+    });
+    tr.insertCell().append(detail);
+    for (const v of [
+      r.role,
+      x.protocol,
+      x.thrust,
+      x.volts,
+      x.amps,
+      +m.watts.toPrecision(6),
+      +m.yield.toPrecision(5),
+      current ? "Actual" : "Anterior",
+      r.at,
+    ])
+      tr.insertCell().textContent = v;
+    if (current)
+      $(r.role === Trials.roles[0] ? "#refRun" : "#testRun").add(
+        new Option("#" + (i + 1) + " · " + x.protocol, String(i)),
+      );
+  }
+  compareRuns();
+}
+$("#recordRun").onclick = () => {
+  try {
+    if (document.querySelector("#driveFields input:invalid"))
+      throw Error("Corrige los campos marcados antes de guardar.");
+    const row = Trials.capture(p, $("#roleRun").value);
+    (p.trials ??= []).push(row);
+    const stored = save();
+    historyRuns();
+    $("#runStatus").textContent = stored
+      ? "Punto guardado. Pulsa su número para ver la ficha."
+      : "Punto en memoria. Exporta JSON antes de cerrar.";
+  } catch (e) {
+    $("#runStatus").textContent = e.message;
+  }
+};
+$("#exportRuns").onclick = () =>
+  download(
+    "BySP-" + d.code + "-ensayos.csv",
+    new Blob([Trials.csv(p)], { type: "text/csv;charset=utf-8" }),
+  );
+
 function renderDrive() {
   $("#driveBody").hidden = !Power.supported(p);
   if (!Power.supported(p)) return;
-  $("#resetDrive").hidden = !Power.stale(p);
+  historyRuns();
   for (const [k] of Power.fields) {
     const el = $("#drive-" + k);
+    el.setCustomValidity("");
     el.disabled = Power.stale(p);
     el.value = p.power?.[k] ?? "";
     el.style.outline = "";

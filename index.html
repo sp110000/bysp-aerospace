@@ -28,14 +28,14 @@
         ><button id="zip" class="primary">↓ ZIP · STL + 3MF</button>
       </div>
       <details class="panel" id="drive">
-        <summary>Propulsión, electrónica y bobinado · V9</summary>
+        <summary>Propulsión, electrónica y bobinado · V9.1</summary>
         <p>
           Estudio de banco X4, X6 y X8. El perfil crea otro proyecto y conserva
           el original.
         </p>
         <button id="kit" class="primary">＋ X4 · banco 6S</button>
         <div id="driveBody">
-          <button hidden id="resetDrive">Duplicar con ficha vacía</button>
+          <button id="resetDrive">Duplicar con ficha vacía</button>
           <p id="driveNote"></p>
           <div
             id="driveFields"
@@ -53,6 +53,65 @@
             role="status"
             style="white-space: pre-wrap; color: #ffc97c; line-height: 1.6"
           ></pre>
+          <section id="runs">
+            <h3>Historial de ensayos · <span id="runCount"></span></h3>
+            <p>
+              Usa un código distinto al cambiar hélice, batería, ESC,
+              instrumentación o condiciones ambientales. Registra solo
+              mediciones del mismo punto sostenido.
+            </p>
+            <div class="line">
+              <select id="roleRun" aria-label="Tipo de muestra"></select>
+              <button class="primary" id="recordRun">Guardar punto</button>
+              <button id="exportRuns">↓ CSV de ensayos</button>
+            </div>
+            <p role="status" id="runStatus" style="color: #ffc97c"></p>
+            <div id="runData" hidden>
+              <div class="line">
+                <label
+                  >Patrón<select id="refRun" style="width: 140px"></select
+                ></label>
+                <label
+                  >Propio<select id="testRun" style="width: 140px"></select
+                ></label>
+              </div>
+              <p id="deltaRun" role="status"></p>
+              <div
+                style="max-height: 320px; overflow: auto"
+                tabindex="0"
+                aria-label="Historial desplazable"
+              >
+                <table
+                  style="
+                    width: 100%;
+                    text-align: left;
+                    border-spacing: 12px 8px;
+                    white-space: nowrap;
+                  "
+                >
+                  <thead>
+                    <tr>
+                      <th>N.º</th>
+                      <th>Muestra</th>
+                      <th>Protocolo</th>
+                      <th>gf</th>
+                      <th>V</th>
+                      <th>A</th>
+                      <th>W</th>
+                      <th>gf/W</th>
+                      <th>Diseño</th>
+                      <th>Guardado UTC</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rowsRun"></tbody>
+                </table>
+              </div>
+              <pre
+                id="detailRun"
+                style="white-space: pre-wrap; overflow-wrap: anywhere"
+              ></pre>
+            </div>
+          </section>
           <details>
             <summary>Conexiones funcionales y útiles locales</summary>
             <pre id="driveMap" style="white-space: pre-wrap"></pre>
@@ -118,7 +177,7 @@
           <div id="status" role="status"></div>
         </div>
         <aside>
-          <div class="eyebrow">PROYECTO · V9.0.0</div>
+          <div class="eyebrow">PROYECTO · V9.1.0</div>
           <input id="title" aria-label="Nombre del proyecto" maxlength="64" />
           <div class="tabs">
             <button data-tab="design">Diseño</button
@@ -278,7 +337,8 @@
     <script src="livery.js?v=800"></script>
     <script src="lab.js?v=800"></script>
     <script src="view.js?v=800"></script>
-    <script src="power.js?v=900"></script>
-    <script src="studio.js?v=900"></script>
+    <script src="power.js?v=910"></script>
+    <script src="trials.js?v=910"></script>
+    <script src="studio.js?v=910"></script>
   </body>
 </html>
