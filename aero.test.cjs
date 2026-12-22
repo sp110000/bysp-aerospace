@@ -10,6 +10,15 @@ const fs = require("node:fs");
       const objects = Aero.geometry(code, i, i !== 3);
       assert(objects.some((o) => o.color === Aero.finishes[i][1]));
       if (i === 3) assert(objects.some((o) => o.color === "#ffce02"));
+      assert(!objects.some((o) => o.color === "#0b2139"), code);
+      assert(
+        objects.some((o) => o.color === "#a4afba"),
+        code,
+      );
+      assert(
+        objects.some((o) => o.color === Aero.finishes[i][2]),
+        code,
+      );
       const model = V.mesh(objects);
       for (const arr of [model.pos, model.norm, model.col])
         assert(arr.every(Number.isFinite));

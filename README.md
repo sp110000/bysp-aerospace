@@ -1,6 +1,10 @@
-# BySP Aerospace OS V13
+# BySP Aerospace OS V14
 
 [Explorar los 19 conceptos](https://aerospace.historiasclinicas.net/) · [Orbital O1](https://aerospace.historiasclinicas.net/#O1) · [Tailsitter](https://aerospace.historiasclinicas.net/#TS)
+
+## V14 · Carenados opacos
+
+Los 19 conceptos comparten una envolvente cerrada sin acristalamiento. La paleta Colombia combina morro blanco, paneles plateados, gráficos rojos y bandera. El acabado se aplica a miniaturas, visor y exportación GLB. La vista vertical está disponible en toda la colección. Las medidas de los chasis y los sólidos de las maquetas se conservan. Las fichas existentes guardan sus datos y recalculan la caja visual con la nueva malla.
 
 ## V13 · Estudios de forma
 
@@ -18,7 +22,7 @@ Ejecuta `node balance.test.cjs` para comprobar la escala, las masas, la validaci
 
 ## Colección y navegación
 
-El catálogo comparte un visor 3D con giro, zoom, vistas ortográficas, paletas y exportación GLB y PNG. El filtro agrupa por familia. Ver todos despliega los 19 modelos en la página. La URL identifica el modelo. La última selección y el acabado se guardan por navegador. Las flechas del teclado giran el modelo enfocado y la tecla Inicio restaura la cámara. La vista vertical de O1 y TS cambia la orientación de observación, sin simular maniobras.
+El catálogo comparte un visor 3D con giro, zoom, vistas ortográficas, paletas y exportación GLB y PNG. El filtro agrupa por familia. Ver todos despliega los 19 modelos en la página. La URL identifica el modelo. La última selección y el acabado se guardan por navegador. Las flechas del teclado giran el modelo enfocado y la tecla Inicio restaura la cámara. La vista vertical cambia la orientación de observación, sin simular maniobras.
 
 Los GLB de visualización usan colores de vértice, material de doble cara y unidades conceptuales. Las superficies se solapan y no son sólidos mecánicos certificados. Los archivos STL y 3MF de las maquetas y el banco siguen siendo los diseños anteriores. Abrir un chasis de otra familia crea un proyecto nuevo para preservar las medidas actuales. El estudio mantiene el diseño mecánico y su ilustración de carcasa específica.
 

@@ -151,7 +151,7 @@ const Colombia = (() => {
       } else if (i === 2) {
         color = "#8794a6";
         alloy = true;
-      } else if (label === "Cabina") {
+      } else if (label === "Carenado") {
         ink = top("badge", 0, -5 * k, 16 * k, 29 * k);
       } else if (label === "Globo oval") {
         alloy = true;
