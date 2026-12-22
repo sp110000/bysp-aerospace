@@ -33,6 +33,10 @@ function viewer(canvas) {
       triangles = [];
     for (let obj of list) {
       const color = parseInt(obj.color.slice(1), 16);
+      const stripe = obj.stripe && parseInt(obj.stripe.slice(1), 16);
+      const coord = ([x, y]) =>
+        obj.wing ? Math.abs(x) + y * 0.22 : Math.hypot(x, y);
+      const edge = stripe ? Math.max(...obj.f.flat().map(coord)) : 0;
       for (const f of obj.f) {
         const t = f.map(([x, y, z]) => {
           const u = x * ca - y * sa,
@@ -55,10 +59,30 @@ function viewer(canvas) {
               0,
               (nx * 0.36 + ny * 0.46 - nz * 0.81) / Math.hypot(nx, ny, nz),
             );
-        const shade = (k) => Math.min(255, ((color >> k) & 255) * light) | 0;
+        const norm = Math.hypot(nx, ny, nz);
+        const shine = obj.metal
+          ? 75 *
+              Math.pow(
+                Math.max(0, (nx * 0.25 + ny * 0.22 - nz * 0.94) / norm),
+                20,
+              ) +
+            25 * Math.pow(1 + nz / norm, 3)
+          : 0;
+        const shade = (k) =>
+          Math.min(255, ((color >> k) & 255) * light + shine) | 0;
         triangles.push([
           t,
           shade(16) | (shade(8) << 8) | (shade(0) << 16) | 0xff000000,
+          stripe
+            ? [
+                ...f.map(coord),
+                edge,
+                (stripe >> 16) |
+                  (stripe & 0xff00) |
+                  ((stripe & 255) << 16) |
+                  0xff000000,
+              ]
+            : null,
         ]);
       }
     }
@@ -66,7 +90,7 @@ function viewer(canvas) {
       Math.min((w * 0.89) / (hi - lo), (h * 0.79) / (top - bottom)) * zoom;
     let ox = w / 2 - (s * (hi + lo)) / 2,
       oy = h / 2 - (s * (top + bottom)) / 2;
-    for (const [tri, color] of triangles) {
+    for (const [tri, color, mark] of triangles) {
       const [[x, y, z], [a, b, c], [d, e, f]] = tri.map(([u, v, t]) => [
         s * u + ox,
         s * v + oy,
@@ -88,6 +112,12 @@ function viewer(canvas) {
           if (k > depth[idx]) {
             depth[idx] = k;
             rgba[idx] = color;
+            if (mark) {
+              const margin =
+                mark[3] - r * mark[0] - t * mark[1] - (1 - r - t) * mark[2];
+              if ((margin > 19 && margin < 28) || (margin > 31 && margin < 33))
+                rgba[idx] = mark[4];
+            }
           }
         }
     }

@@ -1,4 +1,4 @@
-# BySP Aerospace OS V4
+# BySP Aerospace OS V5
 
 Estudio web de chasis modulares X4, X6, X8, Y3, H1, ala fija y VTOL para prototipos de banco. El visor incluye componentes de referencia. No se han realizado pruebas físicas ni de vuelo. El taller V1 permanece en taller.html y conserva los proyectos en bsp.v1.
 
@@ -29,3 +29,6 @@ El ZIP contiene STL, 3MF, inventario, proyecto JSON V4 e instrucciones. Se sigue
 El registro de banco de los modelos civiles permite anotar masas y observaciones por proyecto. Las estimaciones de material suponen piezas macizas. Estos datos no certifican carga ni vuelo.
 
 La ruta #limpiar permite buscar y limpiar nombres y registros locales en este navegador. Cierra las demás pestañas del estudio y del taller para que no sobrescriban los cambios. Las copias exportadas son independientes.
+
+## Vista Concepto
+El visor V5 presenta siete carrocerías virtuales. El acabado se recuerda en este navegador y se aplica solo a Concepto. Montado y Despiece muestran los componentes del proyecto. La ilustración no forma parte de las medidas, inventario, masa ni archivos de impresión.

@@ -97,7 +97,7 @@ let db = { projects: [fresh()], i: 0 },
   p,
   d,
   beds,
-  mode = "full",
+  mode = "concept",
   idx = 0;
 try {
   let tmp = JSON.parse(localStorage.getItem("bsp.drones.2"));
@@ -196,7 +196,7 @@ for (let n of [1, 3, 4, 6, 8, 2, 5]) {
     p.n = n;
     [p.span, p.prop] = BSP.presets[n];
     controls();
-    mode = "full";
+    mode = "concept";
     view.home(false, p.n);
     update();
   });
@@ -233,10 +233,27 @@ for (let n of [1, 3, 4, 6, 8, 2, 5]) {
   b.setAttribute("aria-label", b.title);
   $("#types").append(b);
 }
+const finish = $("#finish");
+try {
+  const choice = localStorage.getItem("bsp.visual");
+  if (["0", "1", "2"].includes(choice)) finish.value = choice;
+} catch {}
+finish.onchange = () => {
+  try {
+    localStorage.setItem("bsp.visual", finish.value);
+  } catch {}
+  if (mode === "concept") scene();
+  else setMode("concept");
+};
 function scene() {
+  $(".viewport").classList.toggle("concept", mode === "concept");
+  $("#artNote").hidden = mode !== "concept";
   $("#hint").textContent = "Arrastra para girar · Pellizca para ampliar";
   let label = d.code + " / " + p.span + " mm";
-  if (mode === "bed" && beds[idx]) {
+  if (mode === "concept") {
+    view.set(conceptScene(d, p.n, +finish.value));
+    label = "BySP  /  " + d.code;
+  } else if (mode === "bed" && beds[idx]) {
     const list = beds[idx].list.map((t) => ({
       ...d.parts.find((o) => o.id === t.id),
       f: t.f,
@@ -417,7 +434,7 @@ function select(i) {
     ...db.projects.map((v, i) => new Option(v.name || "Sin título", i)),
   );
   $("#projects").value = i;
-  mode = "full";
+  mode = "concept";
   view.home(false, p.n);
   tab("design");
   controls();
