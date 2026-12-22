@@ -1,0 +1,573 @@
+#flightNav,
+#fleet {
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  color: #102039;
+  color-scheme: light;
+}
+#flightNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4%;
+  height: 72px;
+  background: #fff;
+  border-bottom: 1px solid #dde4ed;
+}
+#flightNav a {
+  text-decoration: none;
+  color: inherit;
+}
+#flightNav .wordmark {
+  display: flex;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -1px;
+  gap: 5px;
+}
+.wordmark svg {
+  margin-right: 4px;
+}
+.wordmark span {
+  font-weight: 400;
+}
+.navlinks {
+  display: flex;
+  height: 100%;
+  align-items: stretch;
+  gap: 30px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#flightNav .navlinks a {
+  display: flex;
+  align-items: center;
+  color: #617086;
+  border-bottom: 3px solid transparent;
+  padding: 3px 2px 0;
+}
+#flightNav .navlinks a[aria-current],
+#flightNav .navlinks a:hover {
+  color: #123f80;
+  border-color: #1d64dd;
+}
+.country {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.country i {
+  display: block;
+  width: 22px;
+  height: 15px;
+  background: linear-gradient(#ffcd00 50%, #003893 50% 75%, #ce1126 75%);
+  border-radius: 2px;
+}
+body.collection {
+  background: white;
+}
+.collection > header,
+.collection > main,
+body:not(.collection) > #fleet {
+  display: none;
+}
+#fleet [hidden] {
+  display: none !important;
+}
+#fleet button,
+#fleet select {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  background: white;
+  border: 1px solid #d6deea;
+  color: #152a46;
+  border-radius: 10px;
+  box-shadow: none;
+  cursor: pointer;
+  padding: 10px 13px;
+}
+#fleet button:hover,
+#fleet select:hover {
+  border-color: #518ae1;
+  color: #104eb0;
+}
+#sky {
+  position: relative;
+  isolation: isolate;
+  height: clamp(470px, calc(100svh - 325px), 810px);
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 54% 32%,
+    #fff 5%,
+    #eef3f9 57%,
+    #e4eaf3
+  );
+}
+#sky:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(#4d709929 0.8px, transparent 0.9px) 0 0/22px 22px;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 45%,
+    #000 70%,
+    transparent
+  );
+}
+#skyInfo {
+  position: absolute;
+  top: 12%;
+  left: 4%;
+  width: 22%;
+  z-index: 1;
+}
+#fleet .kicker {
+  font:
+    700 11px ui-monospace,
+    monospace;
+  letter-spacing: 1.55px;
+  text-transform: uppercase;
+  color: #536582;
+}
+#fleet #modelCategory {
+  color: #205dc1;
+}
+#fleet #modelName {
+  font-size: clamp(31px, 3.65vw, 76px);
+  font-weight: 650;
+  letter-spacing: -0.063em;
+  line-height: 1;
+  margin: 17px 0;
+  overflow-wrap: normal;
+}
+#fleet #modelText {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #52637c;
+  max-width: 260px;
+}
+#fleet .actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 22px;
+}
+#fleet #saveModel,
+#fleet #views .picked {
+  background: #10233e;
+  color: white;
+  border-color: #10233e;
+}
+#fleet #saveShot {
+  display: flex;
+  align-items: center;
+}
+#fleet #hangar {
+  position: absolute;
+  left: 24%;
+  right: 11%;
+  top: 1%;
+  bottom: 13%;
+}
+#hangar:before {
+  content: "";
+  position: absolute;
+  inset: 73% 17% -2% 16%;
+  background: radial-gradient(ellipse, #2b42673d, transparent 68%);
+  transform: rotate(-6deg);
+  z-index: -1;
+}
+#fleet #aircraft {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  background: none;
+  outline-offset: -4px;
+}
+#fleet #aircraft:active {
+  cursor: grabbing;
+}
+#finishes {
+  position: absolute;
+  right: 4%;
+  top: 12%;
+  text-align: right;
+}
+#swatches {
+  display: flex;
+  gap: 11px;
+  margin: 15px 0 10px;
+}
+#fleet #swatches button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #b9c5d5;
+  outline-offset: 3px;
+}
+#fleet #swatches .picked {
+  outline: 2px solid #225fc6;
+}
+#colorName {
+  font-size: 13px;
+  font-weight: 600;
+}
+#views,
+#tools3d {
+  display: flex;
+  gap: 3px;
+  background: #ffffffdd;
+  border: 1px solid #dae1eb;
+  position: absolute;
+  bottom: 5%;
+  border-radius: 14px;
+  padding: 4px;
+}
+#views {
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+#tools3d {
+  right: 4%;
+}
+#fleet #views button,
+#fleet #tools3d button {
+  border: none;
+  background: transparent;
+}
+#fleet #tools3d button {
+  font-size: 21px;
+  padding: 5px 11px;
+}
+#fleet #tunnel {
+  display: grid;
+  justify-items: center;
+  height: 100%;
+  align-content: center;
+  text-align: center;
+}
+#fleet #airflow {
+  width: min(95%, 75vh);
+  height: auto;
+  max-height: 55vh;
+  border-radius: 14px;
+  touch-action: auto;
+}
+#fleet #tunnel label {
+  color: #153558;
+  margin: 7px 0;
+  width: 76%;
+}
+#fleet #tunnel small {
+  color: #475f7a;
+}
+#library11 {
+  padding: 20px 4% 16px;
+}
+.shelfHead,
+.shelfFoot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#fleet .shelfHead h2 {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+  margin: 0 10px 0 0;
+}
+.shelfHead h2 span {
+  color: #64748c;
+  font-weight: 500;
+  font-size: 15px;
+  margin-left: 3px;
+}
+#fleet #all11 {
+  margin-left: auto;
+}
+#fleet #back11,
+#fleet #next11 {
+  font-size: 18px;
+  padding: 6px 10px;
+}
+#shelf {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd6e4 transparent;
+  padding: 12px 1px 8px;
+}
+#fleet #shelf button {
+  flex: 0 0 max(147px, calc((100% - 84px) / 8));
+  background: #f4f7fb;
+  padding: 5px 6px 11px;
+  overflow: hidden;
+  border-radius: 13px;
+  text-align: left;
+  position: relative;
+  border: 1px solid #e0e6ef;
+}
+#fleet #shelf button.picked {
+  outline: 2px solid #2465dd;
+  outline-offset: -2px;
+  background: #edf4ff;
+}
+#fleet #shelf button:hover {
+  background: #e9eff8;
+}
+#fleet #shelf canvas {
+  width: 100%;
+  height: 81px;
+  cursor: pointer;
+  touch-action: auto;
+  object-fit: contain;
+}
+#fleet #shelf b {
+  padding-left: 7px;
+  font-size: 13px;
+}
+#shelf.expanded {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(143px, 1fr));
+}
+.shelfFoot {
+  justify-content: space-between;
+  color: #68778b;
+  font-size: 12px;
+}
+#fleet #work11 {
+  color: #205dc1;
+  border: 0;
+  background: none;
+  padding-right: 0;
+}
+@media (max-width: 980px) {
+  #skyInfo {
+    top: 6%;
+    width: 26%;
+  }
+  #fleet #modelText {
+    font-size: 13px;
+  }
+  #finishes {
+    top: 7%;
+  }
+  #fleet #hangar {
+    top: 9%;
+    left: 23%;
+    right: 5%;
+  }
+  .navlinks {
+    gap: 16px;
+  }
+  #flightNav .wordmark {
+    font-size: 19px;
+  }
+  #fleet #modelName {
+    font-size: 34px;
+  }
+  #fleet #airflow {
+    max-width: 84%;
+    margin-top: 28px;
+  }
+}
+@media (max-width: 740px) {
+  #flightNav {
+    height: 92px;
+    flex-wrap: wrap;
+    padding-top: 6px;
+  }
+  .navlinks {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    height: 40px;
+    font-size: 13px;
+    gap: 0;
+  }
+  #flightNav .wordmark {
+    font-size: 20px;
+  }
+  #sky {
+    height: clamp(490px, 67svh, 700px);
+  }
+  #skyInfo {
+    top: 23px;
+    left: 5%;
+    width: 58%;
+    pointer-events: none;
+  }
+  #fleet #modelName {
+    font-size: clamp(23px, 6.8vw, 37px);
+    margin: 9px 0;
+  }
+  #fleet .kicker {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  #fleet #modelText {
+    display: none;
+  }
+  #finishes {
+    top: 23px;
+    right: 5%;
+  }
+  #swatches {
+    gap: 10px;
+    margin: 12px 0;
+  }
+  #colorName {
+    font-size: 11px;
+  }
+  #fleet #swatches button {
+    width: 21px;
+    height: 21px;
+    min-height: 0;
+  }
+  #fleet #hangar {
+    left: 0;
+    right: 0;
+    top: 19%;
+    bottom: 25%;
+  }
+  #fleet .actions {
+    position: absolute;
+    top: calc(clamp(490px, 67svh, 700px) - 151px);
+    margin: 0;
+    pointer-events: auto;
+    gap: 6px;
+  }
+  #fleet #tools3d {
+    bottom: 86px;
+  }
+  #fleet #views {
+    bottom: 20px;
+  }
+  #fleet #views button {
+    font-size: 12px;
+    padding: 10px 11px;
+  }
+  #fleet #saveModel,
+  #fleet #saveShot {
+    padding: 9px;
+  }
+  #fleet #saveModel {
+    font-size: 12px;
+  }
+  #fleet #airflow {
+    max-width: 98%;
+    margin: 0;
+    width: auto;
+    max-height: calc(100% - 2px);
+    width: 96%;
+  }
+  #fleet #tunnel {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+  #fleet #tunnel small {
+    max-width: 94%;
+  }
+  #fleet .shelfHead h2 {
+    font-size: 17px;
+    margin: 0;
+  }
+  #fleet #group11 {
+    max-width: 37vw;
+    font-size: 11px;
+    padding: 8px;
+  }
+  #fleet #back11,
+  #fleet #next11 {
+    display: none;
+  }
+  #fleet #all11 {
+    font-size: 12px;
+    padding: 8px;
+  }
+  #fleet #shelf button {
+    flex-basis: 132px;
+  }
+  #library11 {
+    padding-top: 15px;
+  }
+  .shelfFoot {
+    font-size: 11px;
+  }
+  #fleet #work11 {
+    font-size: 12px;
+  }
+}
+#fleet #compare11 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+#fleet #sweep11 {
+  font-size: 12px;
+  padding: 6px 9px;
+}
+#fleet #tunnel {
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  padding: 15px 0;
+}
+#fleet #airflow {
+  max-height: 100%;
+  object-fit: contain;
+  background: #0d2036;
+}
+#fleet #hangar:has(#tunnel:not([hidden])) {
+  top: 2%;
+  left: 26%;
+  right: 17%;
+}
+@media (max-width: 980px) {
+  #fleet #hangar:has(#tunnel:not([hidden])) {
+    top: 14%;
+    left: 24%;
+    right: 3%;
+    bottom: 15%;
+  }
+  #fleet #airflow {
+    margin: 0;
+  }
+}
+@media (max-width: 740px) {
+  #fleet #hangar:has(#tunnel:not([hidden])) {
+    left: 0;
+    right: 0;
+    top: 18%;
+    bottom: 24%;
+  }
+  #fleet #compare11 {
+    font-size: 11px;
+    gap: 5px;
+  }
+  #fleet #sweep11 {
+    font-size: 10px;
+  }
+  #fleet #tunnel {
+    padding: 0;
+  }
+  #fleet #tunnel label {
+    margin: 2px;
+  }
+  #fleet #tunnel small {
+    font-size: 10px;
+  }
+  #fleet #views button {
+    padding: 9px 8px;
+  }
+}

@@ -9,8 +9,114 @@
     <link rel="icon" href="192.png?v=2" />
     <link rel="apple-touch-icon" href="192.png?v=2" />
     <link rel="stylesheet" href="studio.css?v=800" />
+    <link rel="stylesheet" href="fleet.css?v=1100" />
   </head>
-  <body>
+  <body class="collection">
+    <nav id="flightNav" aria-label="Secciones">
+      <a class="wordmark" href="#coleccion"
+        ><svg width="38" height="35" viewBox="0 0 40 36" aria-hidden="true">
+          <path fill="currentColor" d="M0 32 20 2 40 32 20 24Z" />
+          <path fill="#f7f9fc" d="M9 26 20 12 30 26 20 20Z" /></svg
+        >BySP <span>Aerospace</span></a
+      >
+      <div class="navlinks">
+        <a href="#coleccion">Colección</a><a href="#estudio">Estudio</a
+        ><a href="#banco">Banco</a><a href="#inventario">Operaciones</a>
+      </div>
+      <div class="country"><i></i> Colombia</div>
+    </nav>
+    <section id="fleet" aria-label="Colección 3D">
+      <div id="sky">
+        <div id="skyInfo">
+          <div class="kicker" id="modelCategory"></div>
+          <h1 id="modelName"></h1>
+          <p id="modelText"></p>
+          <div class="actions">
+            <button id="saveModel">↓ &nbsp; Modelo 3D</button
+            ><button
+              id="saveShot"
+              title="Guardar imagen PNG"
+              aria-label="Guardar imagen PNG"
+            >
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <path d="M3 7h4l2-3h6l2 3h4v13H3Z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="hangar">
+          <canvas
+            id="aircraft"
+            aria-label="Modelo 3D. Arrastra para girar y usa dos dedos para acercar."
+            tabindex="0"
+          ></canvas>
+          <div id="tunnel" hidden>
+            <canvas id="airflow"></canvas
+            ><label
+              >Incidencia
+              <input
+                id="incidence"
+                type="range"
+                min="-15"
+                max="15"
+                value="0"
+              /><output id="angle">0°</output></label
+            >
+            <div id="compare11">
+              <span id="area11"></span>
+              <button id="sweep11">Buscar mínimo</button>
+            </div>
+            <small
+              >Flujo potencial 2D · Sin viscosidad ni estela de rotores. El área
+              frontal no equivale a resistencia.</small
+            >
+          </div>
+        </div>
+        <div id="finishes">
+          <div class="kicker">Acabado</div>
+          <div id="swatches"></div>
+          <span id="colorName"></span>
+        </div>
+        <div id="views">
+          <button data-angle="3d">3D</button
+          ><button data-angle="plan">Planta</button
+          ><button data-angle="side">Perfil</button
+          ><button data-angle="up">Vertical</button
+          ><button data-angle="flow">Flujo 2D</button>
+        </div>
+        <div id="tools3d">
+          <button id="nearer" aria-label="Acercar">+</button
+          ><button id="farther" aria-label="Alejar">−</button
+          ><button id="recenter" aria-label="Restablecer vista">↺</button>
+        </div>
+      </div>
+      <div id="library11">
+        <div class="shelfHead">
+          <h2>Modelos <span>17</span></h2>
+          <select id="group11" aria-label="Filtrar modelos">
+            <option value="">Familias</option></select
+          ><button id="all11">Ver todos</button
+          ><button id="back11" aria-label="Modelo anterior">←</button
+          ><button id="next11" aria-label="Modelo siguiente">→</button>
+        </div>
+        <div id="shelf"></div>
+        <div class="shelfFoot">
+          <span
+            >Conceptos 3D · Los STL de banco y exposición son diseños
+            distintos</span
+          ><button id="work11"></button>
+        </div>
+      </div>
+    </section>
+
     <header>
       <div class="brand">
         <img src="192.png?v=2" alt="" />BySP Aerospace <em>OS</em>
@@ -319,7 +425,7 @@
           <div class="viewport">
             <div class="vhead">
               <div class="modes" id="modes">
-                <button data-view="concept">Concepto</button
+                <button data-view="concept">Carrocería</button
                 ><button data-view="full">Montado</button
                 ><button data-view="split">Despiece</button
                 ><button data-view="frame">Chasis</button
@@ -348,7 +454,7 @@
               </select></label
             >
             <span id="artNote"
-              >Carrocería virtual · no incluida en STL ni 3MF</span
+              >Vista del chasis de banco · La carrocería no se imprime</span
             >
           </div>
           <div id="identity" hidden>
@@ -368,7 +474,7 @@
           <div id="status" role="status"></div>
         </div>
         <aside>
-          <div class="eyebrow">PROYECTO · V10.0.0</div>
+          <div class="eyebrow">PROYECTO · V11.0.0</div>
           <input id="title" aria-label="Nombre del proyecto" maxlength="64" />
           <div class="tabs">
             <button data-tab="design">Diseño</button
@@ -378,7 +484,7 @@
           <section id="design">
             <h3 id="family">Configuración</h3>
             <div id="types"></div>
-            <a class="galleryLink" href="./maquetas.html#TS"
+            <a class="galleryLink" href="#coleccion"
               >Ver los demás conceptos 3D →</a
             >
             <p id="notice" hidden></p>
@@ -532,6 +638,10 @@
     <script src="trials.js?v=910"></script>
     <script src="operations.js?v=1000"></script>
     <script src="ops-ui.js?v=1000"></script>
-    <script src="studio.js?v=1000"></script>
+    <script src="aero.js?v=1100"></script>
+    <script src="flight-view.js?v=1100"></script>
+    <script src="flow.js?v=1100"></script>
+    <script src="studio.js?v=1100"></script>
+    <script src="fleet.js?v=1100"></script>
   </body>
 </html>
