@@ -13,6 +13,8 @@
   thumbs.height = 162;
   const drawThumb = FlightView.renderer(thumbs);
   const types = { H1: 1, AF: 2, Y3: 3, X4: 4, VTOL: 5, X6: 6, X8: 8 };
+  const openAssembly = displayAssembly();
+  let mounting = false;
   let selected = "O1",
     color = +window.document.getElementById("finish").value,
     model,
@@ -201,8 +203,11 @@
       history.replaceState(
         null,
         "",
-        (document.body.dataset.screen === "ingenieria" ? "#ingenieria/" : "#") +
-          code,
+        (mounting
+          ? "#montaje/"
+          : document.body.dataset.screen === "ingenieria"
+            ? "#ingenieria/"
+            : "#") + code,
       );
     const [, title, category, description] = byCode.get(code);
     $("modelName").textContent = title;
@@ -233,6 +238,7 @@
           (shelf.clientWidth - b.clientWidth) / 2;
     }
     applyColor();
+    if (mounting) openAssembly(code, color, types[code]);
     if (document.body.dataset.screen === "ingenieria")
       study ? studySheet() : openEngineering(code, model);
     setAngle("3d");
@@ -334,6 +340,7 @@
   }
   $("next11").onclick = () => step(1);
   $("back11").onclick = () => step(-1);
+  $("openKit").onclick = () => (location.hash = "montaje/" + selected);
   $("metrics12").onclick = () => {
     location.hash = "ingenieria/" + selected;
   };
@@ -449,7 +456,12 @@
     document.body.classList.toggle("collection", isFleet);
     Family.page(isFleet && hash !== "ingenieria" ? "coleccion" : hash);
     $("metrics12").hidden = hash === "ingenieria";
-    if (hash === "ingenieria" && byCode.has(id)) {
+    mounting = hash === "montaje";
+    $("sky").hidden = mounting;
+    $("assembly").hidden = !mounting;
+    $("openKit").hidden = mounting;
+    if (mounting) document.title = "Montaje · BySP Aerospace";
+    if ((mounting || hash === "ingenieria") && byCode.has(id)) {
       selected = id;
       group.value = "";
     }
