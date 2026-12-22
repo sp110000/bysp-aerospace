@@ -1,6 +1,10 @@
-# BySP Aerospace OS V19
+# BySP Aerospace OS V20
 
 [Explorar los 19 conceptos](https://aerospace.historiasclinicas.net/) · [Orbital O1](https://aerospace.historiasclinicas.net/#O1) · [Tailsitter](https://aerospace.historiasclinicas.net/#TS)
+
+## V20 · Ajuste digital parcial
+
+[Comparación de los 19 modelos](AJUSTE20.md). El carenado hueco C1 cambia la lista de piezas de las siete familias de banco. Presentarlo sin energía y retirarlo antes de cualquier prueba. Las otras doce familias permiten transformar la envolvente por ejes y modificar la holgura de la bandeja interior con apoyos de tapa. Son conjuntos inertes. En los ZIP, Referencia/Ensamble.3mf muestra posiciones montadas de piezas impresas. Usar las camas para laminar. Ningún conjunto está liberado para fabricación en serie o vuelo.
 
 ## V19 · Proyecto activo
 

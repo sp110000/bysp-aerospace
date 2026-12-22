@@ -84,19 +84,35 @@ function partsWorkspace() {
     camera.set(list.map((p) => ({ ...p, explode: 0 })));
     camera.home(choice === "Camas", "display");
   }
+  const shapeFields = ["AxisX", "AxisY", "AxisZ", "Gap"];
+  el("Default").onclick = () => {
+    shapeFields.forEach((v, i) => (el(v).value = i === 3 ? 0.2 : 100));
+    refresh();
+  };
   function refresh() {
-    const controls = ["Scale", "Width", "Height"].map(el);
+    const controls = ["Scale", "Width", "Height", ...shapeFields].map(el);
     const valid = controls.every((t) => t.value && t.validity.valid);
     el("Zip").disabled = true;
     el("Save").disabled = !valid;
     if (!valid) {
       el("Check").textContent =
-        "Revisa escala (50–200 %), cama (60–600 mm) y altura (20–600 mm).";
+        "Revisa escala (50–200 %), cama (60–600 mm) altura (20–600 mm), ejes (80–120 %) y holgura (0,1–0,35 mm).";
       return;
     }
     const [scale, width, height] = controls.map((t) => +t.value);
     Master.configure(code, [scale, width, height]);
-    model = Master.staticModel(code);
+    Master.shape(
+      code,
+      controls.slice(3).map((t) => +t.value),
+    );
+    model = Master.parametric(code);
+    el("Dims").textContent =
+      "Conjunto · " +
+      BSP.bounds(model.items.flatMap((t) => t.f))
+        .size.map((x) => x.toFixed(2))
+        .join(" × ") +
+      " mm";
+
     for (const part of model.parts)
       Object.assign(part, Master.paint(part, Aero.finishes[Family.color()]));
     el("Tabs").children[2].disabled = !model.parts.some(
@@ -167,7 +183,7 @@ function partsWorkspace() {
       "BySP-" + code + "-Estudio.zip",
       Output.zip(Modules.files(model, beds)),
     );
-  for (const name of ["Scale", "Width", "Height"])
+  for (const name of ["Scale", "Width", "Height", ...shapeFields])
     el(name).oninput = () => {
       if (source) refresh();
     };
@@ -184,7 +200,7 @@ function partsWorkspace() {
     delete supply.dataset.project;
     sourcing18(id);
     document.getElementById("staticNotice").textContent =
-      "Estudio estático · Sin chasis de banco ni ensayos físicos asociados a " +
+      "Ajuste paramétrico de forma y bandeja · Ensamble inerte sin validación física para " +
       id +
       ".";
     el("Status").textContent = "Cargando piezas…";
@@ -192,6 +208,7 @@ function partsWorkspace() {
       await Master.load(id);
       if (current !== key) return;
       source = true;
+      Master.shape(id).forEach((v, i) => (el(shapeFields[i]).value = v));
       Master.config(id).forEach(
         (v, i) => (el(["Scale", "Width", "Height"][i]).value = v),
       );

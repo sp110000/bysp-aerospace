@@ -23,11 +23,75 @@
       activeDesign(id).items.map((t) => Master.paint(t, finishes[color])),
     );
   }
-  $("artBtn19").onclick = () => {
+  document.body.append($("art19"));
+  $("artBtn19").onclick = () => compare20(selected, color, model);
+  $("compareBench").onclick = () =>
+    compare20(d.code, +$("finish").value, FlightView.mesh(d.items));
+  $("compareParts").onclick = async () => {
+    const id = $("partModel").value;
+    await Master.load(id);
+    if (id === $("partModel").value && !$("partGrid").hidden)
+      compare20(id, Family.color(), mesh19(id));
+  };
+  function compare20(selected, color, model) {
     const dialog = $("art19");
     $("artTitle19").textContent =
       byCode.get(selected)[1] + " · Referencia visual";
+    if (!model) return;
     dialog.showModal();
+    const ref = FlightView.mesh(Aero.geometry(selected, color));
+    $("match20").replaceChildren();
+    function mask(m, axis) {
+      const c = document.createElement("canvas");
+      c.width = c.height = 360;
+      const ctx = c.getContext("2d"),
+        b = m.bounds;
+      const k = 340 / Math.max(...b.slice(0, 3).map((v, i) => b[i + 3] - v));
+      const pt = (i, a) => 180 + (m.pos[i * 3 + a] - (b[a] + b[a + 3]) / 2) * k;
+      for (let i = 0; i < m.idx.length; i += 3) {
+        ctx.beginPath();
+        for (let j = 0; j < 3; j++) {
+          const h = m.idx[i + j];
+          ctx.lineTo(pt(h, axis ? 1 : 0), 360 - pt(h, axis ? 2 : 1));
+        }
+        ctx.fill();
+      }
+      return ctx.getImageData(0, 0, 360, 360);
+    }
+    for (const axis of [0, 1]) {
+      const a = mask(ref, axis),
+        b = mask(model, axis);
+      let common = 0,
+        union = 0;
+      for (let i = 0; i < a.data.length; i += 4) {
+        const x = a.data[i + 3] > 100,
+          y = b.data[i + 3] > 100;
+        if (x || y) union++;
+        if (x && y) common++;
+        a.data.set(
+          x && y
+            ? [25, 46, 71, 255]
+            : x
+              ? [210, 30, 59, 255]
+              : y
+                ? [0, 155, 147, 255]
+                : [0, 0, 0, 0],
+          i,
+        );
+      }
+      const div = document.createElement("div"),
+        c = document.createElement("canvas");
+      c.width = c.height = 360;
+      c.getContext("2d").putImageData(a, 0, 0);
+      div.append(
+        (axis ? "Perfil" : "Planta") +
+          " · " +
+          ((100 * common) / union).toFixed(1) +
+          " %",
+        c,
+      );
+      $("match20").append(div);
+    }
     illustrate ??= FlightView.renderer(dialog.querySelector("canvas"));
     illustrate(
       FlightView.mesh(Aero.geometry(selected, color)),
@@ -35,7 +99,7 @@
       0.52,
       0.97,
     );
-  };
+  }
   const openAssembly = partsWorkspace();
   let mounting = false;
   let selected = "O1",
@@ -170,7 +234,7 @@
         " piezas impresas · " +
         active.parts.length +
         " tipos"
-      : "Estudio estático · " +
+      : "Forma paramétrica · " +
         Master.count(active) +
         " piezas · " +
         Master.config(selected)[0] +
