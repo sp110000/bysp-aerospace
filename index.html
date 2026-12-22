@@ -8,18 +8,14 @@
     <link rel="manifest" href="app.webmanifest" />
     <link rel="icon" href="192.png?v=2" />
     <link rel="apple-touch-icon" href="192.png?v=2" />
-    <link rel="stylesheet" href="studio.css?v=700" />
+    <link rel="stylesheet" href="studio.css?v=800" />
   </head>
   <body>
     <header>
       <div class="brand">
         <img src="192.png?v=2" alt="" />BySP Aerospace <em>OS</em>
       </div>
-      <a class="galleryLink" href="./maquetas.html"
-        >◈ Maquetas 3D · Orbital O1</a
-      >
-      <a href="./maquetas.html#LAB">Taller V7</a
-      ><a href="./taller.html">Piezas V1 ↗</a
+      <a href="./taller.html">Piezas V1 ↗</a
       ><small id="saved" role="status"></small>
     </header>
     <main>
@@ -58,6 +54,7 @@
           <div class="finishBar">
             <label
               >Acabado visual<select id="finish">
+                <option value="3" selected>Colombia · BySP</option>
                 <option value="0">Polar · Azul</option>
                 <option value="1">Grafito · Jade</option>
                 <option value="2">Titanio · Cobre</option>
@@ -66,6 +63,12 @@
             <span id="artNote"
               >Carrocería virtual · no incluida en STL ni 3MF</span
             >
+          </div>
+          <div id="identity" hidden>
+            <strong
+              ><i role="img" aria-label="Bandera de Colombia"></i>BySP
+              Aerospace</strong
+            ><span>COLOMBIA · 01</span><button id="poster">↓ PNG</button>
           </div>
           <div class="stats">
             <div>
@@ -78,7 +81,7 @@
           <div id="status" role="status"></div>
         </div>
         <aside>
-          <div class="eyebrow">PROYECTO · V7.0.0</div>
+          <div class="eyebrow">PROYECTO · V8.0.0</div>
           <input id="title" aria-label="Nombre del proyecto" maxlength="64" />
           <div class="tabs">
             <button data-tab="design">Diseño</button
@@ -88,6 +91,9 @@
           <section id="design">
             <h3 id="family">Configuración</h3>
             <div id="types"></div>
+            <a class="galleryLink" href="./maquetas.html#TS"
+              >Ver los demás conceptos 3D →</a
+            >
             <p id="notice" hidden></p>
             <div id="geometry"></div>
             <details id="bench">
@@ -228,12 +234,13 @@
         conjunto sin energía y sin hélices.
       </p>
     </main>
-    <script src="earcut.min.js?v=700"></script>
-    <script src="model.js?v=700"></script>
-    <script src="export.js?v=700"></script>
-    <script src="concept.js?v=700"></script>
-    <script src="lab.js?v=700"></script>
-    <script src="view.js?v=700"></script>
-    <script src="studio.js?v=700"></script>
+    <script src="earcut.min.js?v=800"></script>
+    <script src="model.js?v=800"></script>
+    <script src="export.js?v=800"></script>
+    <script src="concept.js?v=800"></script>
+    <script src="livery.js?v=800"></script>
+    <script src="lab.js?v=800"></script>
+    <script src="view.js?v=800"></script>
+    <script src="studio.js?v=800"></script>
   </body>
 </html>

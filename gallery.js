@@ -62,7 +62,10 @@ function scene(reset = false) {
         explode: 0,
       }))
     : d.items;
-  view.set(list, mode === "split" ? 7 : 0);
+  const concept = mode === "concept" && code !== "LAB";
+  $("#identity").hidden = !concept;
+  $('[data-mode="concept"]').hidden = code === "LAB";
+  view.set(concept ? Colombia.decorate(d, p) : list, mode === "split" ? 7 : 0);
   if (reset) view.home(bed, ["O1", "TS", "CX"].includes(code) ? "portrait" : 0);
 }
 function update() {
@@ -130,7 +133,7 @@ function update() {
   }
 }
 function select(key) {
-  code = codes.includes(key) ? key : "O1";
+  code = codes.includes(key) ? key : "TS";
   $("#choose").value = code;
   document
     .querySelectorAll("[data-code]")
@@ -147,7 +150,7 @@ function select(key) {
     )
       $("#controls").reset();
   } catch {}
-  mode = "full";
+  mode = code === "LAB" ? "full" : "concept";
   update();
   scene(true);
 }
@@ -167,7 +170,10 @@ for (const key of codes) {
 }
 $("#choose").onchange = (e) => (location.hash = e.target.value);
 window.onhashchange = () => select(location.hash.slice(1));
-$("#controls").oninput = update;
+$("#controls").oninput = (e) => {
+  if (e.target.id === "accent") mode = "full";
+  update();
+};
 $("#controls").onsubmit = (e) => e.preventDefault();
 $("#download").onclick = $("#topZip").onclick = bundle;
 document.querySelectorAll("[data-mode]").forEach(
@@ -199,3 +205,6 @@ const lab = workbench(view, download, (snapshot) => {
 select(location.hash.slice(1));
 if ("serviceWorker" in navigator)
   navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+
+$("#poster").onclick = () =>
+  requestAnimationFrame(() => Colombia.poster($("canvas"), d.code, d.title));

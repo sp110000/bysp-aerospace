@@ -753,3 +753,46 @@ p {
     font-size: 11px;
   }
 }
+#identity:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid #324053;
+  border-radius: 9px;
+  background: linear-gradient(100deg, #17283b, #0d1623);
+  margin: 10px 0;
+}
+#identity strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font:
+    italic 800 16px Arial,
+    sans-serif;
+}
+#identity span {
+  color: #a4bad1;
+  font: 11px monospace;
+  letter-spacing: 2px;
+}
+#identity i {
+  width: 24px;
+  height: 16px;
+  background: linear-gradient(#ffcd00 50%, #003893 50% 75%, #ce1126 75%);
+}
+#poster {
+  margin-left: auto;
+  font-size: 12px;
+}
+#design .galleryLink {
+  display: block;
+  text-align: center;
+  margin: 9px 0;
+  font-size: 13px;
+}
+@media (max-width: 960px) {
+  #identity span {
+    display: none;
+  }
+}

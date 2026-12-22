@@ -235,18 +235,19 @@ for (let n of [1, 3, 4, 6, 8, 2, 5]) {
 }
 const finish = $("#finish");
 try {
-  const choice = localStorage.getItem("bsp.visual");
-  if (["0", "1", "2"].includes(choice)) finish.value = choice;
+  const choice = localStorage.getItem("bsp.visual.v8");
+  if (["0", "1", "2", "3"].includes(choice)) finish.value = choice;
 } catch {}
 finish.onchange = () => {
   try {
-    localStorage.setItem("bsp.visual", finish.value);
+    localStorage.setItem("bsp.visual.v8", finish.value);
   } catch {}
   if (mode === "concept") scene();
   else setMode("concept");
 };
 function scene() {
   $(".viewport").classList.toggle("concept", mode === "concept");
+  $("#identity").hidden = mode !== "concept" || finish.value !== "3";
   $("#artNote").hidden = mode !== "concept";
   $("#hint").textContent = "Arrastra para girar · Pellizca para ampliar";
   let label = d.code + " / " + p.span + " mm";
@@ -644,3 +645,6 @@ function showCleanup() {
 }
 showCleanup();
 window.addEventListener("hashchange", showCleanup);
+
+$("#poster").onclick = () =>
+  requestAnimationFrame(() => Colombia.poster($("canvas"), d.code, d.title));

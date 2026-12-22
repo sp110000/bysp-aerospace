@@ -4,7 +4,9 @@ function conceptScene(design, family, finish) {
     ["#dce6f2", "#207df4", "#65efff"],
     ["#53647a", "#19d7c8", "#b1fff2"],
     ["#ced1d7", "#f36527", "#ffd491"],
+    ["#f4f7fb", "#d41429", "#8ba7bc"],
   ][finish];
+  const co = finish === 3;
   const dark = "#384a62",
     glass = "#132940",
     wing = family === 2 || family === 5,
@@ -34,7 +36,20 @@ function conceptScene(design, family, finish) {
       const stripe = wing
         ? ["02", "03"].includes(obj.id)
         : !heli && obj.id === "02";
-      return { ...obj, color, metal: true, stripe: stripe ? trim : null, wing };
+      return {
+        ...obj,
+        color,
+        alloy: co && (stripe || obj.id === "04"),
+        ink:
+          co && wing && stripe
+            ? Colombia.wing(obj.id === "02" ? -1 : 1)
+            : co && stripe
+              ? Colombia.arm(obj)
+              : null,
+        metal: true,
+        stripe: stripe ? trim : null,
+        wing,
+      };
     });
   // Interpolated facets for the illustration in the concept view.
   const [width, length, base, high, sides] = {
@@ -100,6 +115,9 @@ function conceptScene(design, family, finish) {
       if (i >= 4 && side > 0.95) c = i === 5 ? glow : dark;
       if (i >= 4 && side < 0.32 && up > 0.4) c = trim;
       if (i === 7 && up > 0.2) c = dark;
+      if (co && i >= 4 && up > 0.25) c = shell;
+      if (co && i >= 4 && side > 0.6 && up < 0.65) c = trim;
+      if (co && heli && i >= 4 && side > 0.6 && up >= -0.1) c = "#dae0ea";
       surface(c, [A[j], B[j], B[k]], [A[j], B[k], A[k]]);
     }
   }
@@ -109,6 +127,18 @@ function conceptScene(design, family, finish) {
     surface(glass, [A[0], A[j], A[j + 1]], [B[0], B[j + 1], B[j]]);
   }
   for (const [color, f] of groups)
-    objects.push({ color, f, explode: 0, metal: true });
+    objects.push({
+      color,
+      f,
+      explode: 0,
+      metal: true,
+      ink:
+        co && heli && color === "#dae0ea"
+          ? Colombia.side()
+          : co && !heli && color === shell
+            ? Colombia.core(width, length)
+            : null,
+      alloy: co && color === dark,
+    });
   return objects;
 }

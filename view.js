@@ -26,7 +26,11 @@ function viewer(canvas) {
       if (t < 1) request();
     }
     if (!list.length || !canvas.clientWidth) return;
-    const res = Math.min(2, devicePixelRatio, 1500 / canvas.clientWidth);
+    const res = Math.min(
+      2,
+      Math.max(list.some((t) => t.ink) ? 1.65 : 1, devicePixelRatio),
+      1850 / canvas.clientWidth,
+    );
     const w = (canvas.width = Math.round(canvas.clientWidth * res)),
       h = (canvas.height = Math.round(canvas.clientHeight * res));
     const img = ctx.createImageData(w, h),
@@ -106,6 +110,8 @@ function viewer(canvas) {
               ]
             : null,
           nz > 0,
+          obj.ink ? [obj.ink.pixels, ...f.map(obj.ink.uv)] : null,
+          obj.alloy ? Math.abs(nx / norm) : null,
         ]);
       }
     }
@@ -114,7 +120,7 @@ function viewer(canvas) {
     let ox = w / 2 - (s * (hi + lo)) / 2,
       oy = h / 2 - (s * (top + bottom)) / 2;
     const cut = slice === 100 ? Infinity : far + ((near - far) * slice) / 100;
-    for (const [tri, color, mark, inside] of triangles) {
+    for (const [tri, color, mark, inside, decal, alloy] of triangles) {
       const [[x, y, z], [a, b, c], [d, e, f]] = tri.map(([u, v, t]) => [
         s * u + ox,
         s * v + oy,
@@ -144,7 +150,36 @@ function viewer(canvas) {
               rgba[idx] = (i + j) % 10 < 2 ? 0xffbd7433 : 0xffefb459;
               continue;
             }
-            rgba[idx] = color;
+            if (decal) {
+              const u =
+                (r * decal[1][0] +
+                  t * decal[2][0] +
+                  (1 - r - t) * decal[3][0]) *
+                768;
+              const v =
+                (r * decal[1][1] +
+                  t * decal[2][1] +
+                  (1 - r - t) * decal[3][1]) *
+                768;
+              if (u >= 0 && u < 768 && v >= 0 && v < 768) {
+                const pixel = decal[0][Math.floor(u) + 768 * Math.floor(v)];
+                if (pixel >>> 24 > 126) {
+                  rgba[idx] = pixel | 0xff000000;
+                  continue;
+                }
+              }
+            }
+            if (alloy !== null) {
+              const phase = alloy * 8 + ((i + 0.38 * j) / w) * 16;
+              const tone = Math.round(
+                145 +
+                  54 * Math.cos(phase) +
+                  25 * Math.cos(phase * 2.3) +
+                  10 * Math.sin(j * 0.9),
+              );
+              rgba[idx] =
+                tone | ((tone + 7) << 8) | ((tone + 17) << 16) | 0xff000000;
+            } else rgba[idx] = color;
             if (mark) {
               const margin =
                 mark[3] - r * mark[0] - t * mark[1] - (1 - r - t) * mark[2];

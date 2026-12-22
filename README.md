@@ -1,4 +1,4 @@
-# BySP Aerospace OS V7
+# BySP Aerospace OS V8
 
 Estudio web de chasis modulares X4, X6, X8, Y3, H1, ala fija y VTOL para prototipos de banco. El visor incluye componentes de referencia. No se han realizado pruebas físicas ni de vuelo. El taller V1 permanece en taller.html y conserva los proyectos en bsp.v1.
 
@@ -45,3 +45,6 @@ En Ingeniería y calidad se pueden consultar las comprobaciones de malla, restau
 La estimación de gastos por unidad combina filamento, merma, energía, mantenimiento y otros costos en COP. Un consumo del laminador reemplaza la estimación maciza. Las densidades nominales son orientativas y se puede registrar una ficha del proveedor. Los controles de malla no certifican uso físico ni aptitud de vuelo.
 
 El taller en maquetas.html#LAB ofrece un muestrario decorativo de 12 piezas macizas. Las partes eléctricas son representaciones sin función. El taller paramétrico anterior continúa en taller.html.
+
+## V8 · Colección Colombia
+La vista Concepto aplica gráficos de BySP Aerospace y la bandera colombiana a las siete familias del estudio y las diez maquetas de exposición. El botón PNG guarda la imagen actual del visor con la firma. Los acabados gráficos son virtuales y no cambian los modelos de fabricación. La galería se abre desde el panel de diseño y conserva Orbital O1 en su selector.
