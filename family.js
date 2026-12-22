@@ -9,7 +9,6 @@ const Family = (() => {
     ["ingenieria", "Ingeniería"],
     ["estudio", "Estudio"],
     ["taller", "Taller"],
-    ["maquetas", "Maquetas"],
     ["banco", "Banco"],
     ["inventario", "Operaciones"],
   ];
@@ -38,7 +37,7 @@ const Family = (() => {
   for (const [key, title] of links) {
     const el = document.createElement("a");
     el.href =
-      key === "taller" || key === "maquetas"
+      key === "taller"
         ? "./" + key + ".html"
         : (home ? "" : "./") + "#" + key;
     el.dataset.section = key;
@@ -71,6 +70,6 @@ const Family = (() => {
         }[key] || title;
   }
   if (!home)
-    page(document.body.classList.contains("gallery") ? "maquetas" : "taller");
+    page("taller");
   return { page, active, remember, color };
 })();

@@ -13,7 +13,7 @@
   thumbs.height = 162;
   const drawThumb = FlightView.renderer(thumbs);
   const types = { H1: 1, AF: 2, Y3: 3, X4: 4, VTOL: 5, X6: 6, X8: 8 };
-  const openAssembly = displayAssembly();
+  const openAssembly = partsWorkspace();
   let mounting = false;
   let selected = "O1",
     color = +window.document.getElementById("finish").value,
@@ -204,7 +204,7 @@
         null,
         "",
         (mounting
-          ? "#kit15/"
+          ? "#estudio/"
           : document.body.dataset.screen === "ingenieria"
             ? "#ingenieria/"
             : "#") + code,
@@ -220,13 +220,7 @@
     $("metrics12").textContent = study
       ? "Comparar siluetas →"
       : "Ficha de ingeniería →";
-    $("work11").textContent = study
-      ? code === "D18"
-        ? "Ver Línea L19 →"
-        : "Ver Delta D18 →"
-      : types[code]
-        ? "Abrir chasis de banco →"
-        : "Abrir camas de exposición →";
+    $("work11").textContent = "Ver piezas en Estudio →";
     for (const b of shelf.children) {
       const on = b.dataset.code === code;
       b.classList.toggle("picked", on);
@@ -238,7 +232,7 @@
           (shelf.clientWidth - b.clientWidth) / 2;
     }
     applyColor();
-    if (mounting) openAssembly(code, color, types[code]);
+
     if (document.body.dataset.screen === "ingenieria")
       study ? studySheet() : openEngineering(code, model);
     setAngle("3d");
@@ -340,17 +334,11 @@
   }
   $("next11").onclick = () => step(1);
   $("back11").onclick = () => step(-1);
-  $("openKit").onclick = () => (location.href = "./maquetas.html#" + selected);
-  $("legacy15").onclick = () => (location.hash = "kit15/" + selected);
-  $("metrics12").onclick = () => {
-    location.hash = "ingenieria/" + selected;
-  };
-  $("work11").onclick = () => {
-    if (Aero.isStudy(selected)) {
-      activate(selected === "D18" ? "L19" : "D18");
-      window.scrollTo(0, 0);
-      return;
-    }
+  $("openKit").onclick = $("work11").onclick = () =>
+    (location.hash = "estudio/" + selected);
+  $("returnParts").onclick = () => (location.hash = "estudio/" + d.code);
+  $("metrics12").onclick = () => (location.hash = "ingenieria/" + selected);
+  $("partBench").onclick = () => {
     if (types[selected]) {
       if (p.n !== types[selected]) {
         add({
@@ -362,8 +350,8 @@
         });
       }
       setMode("full");
-      location.hash = "estudio";
-    } else location.href = "./maquetas.html#" + selected;
+      location.hash = "chasis";
+    }
   };
   for (const b of document.querySelectorAll("#views button"))
     b.onclick = () => setAngle(b.dataset.angle);
@@ -451,22 +439,31 @@
   };
   function route() {
     const [hash, id] = location.hash.slice(1).split("/");
-    const isFleet = !["estudio", "inventario", "banco", "limpiar"].includes(
+    mounting = ["estudio", "montaje", "kit15"].includes(hash);
+    const isFleet = !["chasis", "inventario", "banco", "limpiar"].includes(
       hash,
     );
     document.body.classList.toggle("collection", isFleet);
-    Family.page(isFleet && hash !== "ingenieria" ? "coleccion" : hash);
+    Family.page(
+      mounting || hash === "chasis"
+        ? "estudio"
+        : isFleet && hash !== "ingenieria"
+          ? "coleccion"
+          : hash,
+    );
     $("metrics12").hidden = hash === "ingenieria";
-    if (hash === "montaje" && byCode.has(id)) {
-      location.replace("./maquetas.html#" + id);
+    for (const el of ["sky", "library11", "openKit"]) $(el).hidden = mounting;
+    $("assembly").hidden = !mounting;
+    if (mounting) {
+      cancelSweep();
+      epoch++;
+      selected = byCode.has(id) ? id : Family.active()[0];
+      Family.remember(selected);
+      history.replaceState(null, "", "#estudio/" + selected);
+      openAssembly(selected, types[selected]);
+      window.scrollTo(0, 0);
       return;
     }
-    mounting = hash === "kit15";
-    $("legacy15").hidden = mounting;
-    $("sky").hidden = mounting;
-    $("assembly").hidden = !mounting;
-    $("openKit").hidden = mounting;
-    if (mounting) document.title = "Montaje · BySP Aerospace";
     if ((mounting || hash === "ingenieria") && byCode.has(id)) {
       selected = id;
       group.value = "";
