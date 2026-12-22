@@ -107,10 +107,15 @@ try {
     const archived = tmp.projects.filter((x) => !valid(x));
     if (projects.length)
       db = { projects, i: Math.max(0, projects.indexOf(selected)) };
-    db.archived = [
+    const retained = [
       ...(Array.isArray(tmp.archived) ? tmp.archived : []),
       ...archived,
-    ];
+    ].filter((item) => item?.n !== 0 && item?.n !== 9);
+    if (retained.length) db.archived = retained;
+    for (const project of db.projects) {
+      for (const key of ["finish", "accent", "badge", "pedestal", "plinth"])
+        delete project[key];
+    }
   }
 } catch {}
 function save() {
