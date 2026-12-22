@@ -252,18 +252,20 @@ finish.onchange = () => {
   try {
     localStorage.setItem("bsp.visual.v8", finish.value);
   } catch {}
-  if (mode === "concept") scene();
+  if (mode === "concept" || mode === "shell") scene();
   else setMode("concept");
 };
 function scene() {
   $(".viewport").classList.toggle("concept", mode === "concept");
   $("#identity").hidden = mode !== "concept" || finish.value !== "3";
-  $("#artNote").hidden = mode !== "concept";
+  $("#artNote").hidden = !["concept", "shell"].includes(mode);
   $("#hint").textContent = "Arrastra para girar · Pellizca para ampliar";
   let label = d.code + " / " + p.span + " mm";
   if (mode === "concept") {
-    view.set(conceptScene(d, p.n, +finish.value));
+    view.concept(d.code, +finish.value);
     label = "BySP  /  " + d.code;
+  } else if (mode === "shell") {
+    view.set(conceptScene(d, p.n, +finish.value));
   } else if (mode === "bed" && beds[idx]) {
     const list = beds[idx].list.map((t) => ({
       ...d.parts.find((o) => o.id === t.id),
@@ -341,6 +343,8 @@ function project() {
 }
 function update() {
   d = BSP.design(p);
+  $("#screenFamily").textContent = d.code + " · " + d.title;
+  if (!document.body.classList.contains("collection")) Family.remember(d.code);
   beds = Output.pack(p, d);
   if (mode === "bed" && !beds[idx]) idx = 0;
   document
@@ -782,6 +786,7 @@ $("#exportRuns").onclick = () =>
   );
 
 function renderDrive() {
+  $("#noDrive").hidden = Power.supported(p);
   $("#driveBody").hidden = !Power.supported(p);
   if (!Power.supported(p)) return;
   historyRuns();

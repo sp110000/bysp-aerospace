@@ -6,7 +6,8 @@
     byCode = new Map(catalog.map((row) => [row[0], row]));
   const group = $("group11"),
     shelf = $("shelf"),
-    nav = document.querySelectorAll("#flightNav .navlinks a");
+    openEngineering = engineering();
+  $("count12").textContent = catalog.length;
   const thumbs = document.createElement("canvas");
   thumbs.width = 300;
   thumbs.height = 162;
@@ -140,7 +141,12 @@
     selected = code;
     baseArea = undefined;
     if (document.body.classList.contains("collection"))
-      history.replaceState(null, "", "#" + code);
+      history.replaceState(
+        null,
+        "",
+        (document.body.dataset.screen === "ingenieria" ? "#ingenieria/" : "#") +
+          code,
+      );
     const [, title, category, description] = byCode.get(code);
     $("modelName").textContent = title;
     $("modelText").textContent = description;
@@ -162,6 +168,8 @@
           (shelf.clientWidth - b.clientWidth) / 2;
     }
     applyColor();
+    if (document.body.dataset.screen === "ingenieria")
+      openEngineering(code, model);
     setAngle("3d");
     try {
       localStorage.setItem("bsp.fleet11", code);
@@ -253,6 +261,9 @@
   }
   $("next11").onclick = () => step(1);
   $("back11").onclick = () => step(-1);
+  $("metrics12").onclick = () => {
+    location.hash = "ingenieria/" + selected;
+  };
   $("work11").onclick = () => {
     if (types[selected]) {
       if (p.n !== types[selected]) {
@@ -353,18 +364,23 @@
     out.toBlob((blob) => download("BySP-" + selected + ".png", blob));
   };
   function route() {
-    const hash = location.hash.slice(1);
+    const [hash, id] = location.hash.slice(1).split("/");
     const isFleet = !["estudio", "inventario", "banco", "limpiar"].includes(
       hash,
     );
     document.body.classList.toggle("collection", isFleet);
-    for (const el of nav)
-      el.toggleAttribute(
-        "aria-current",
-        el.hash === (isFleet ? "#coleccion" : "#" + hash),
-      );
+    Family.page(isFleet && hash !== "ingenieria" ? "coleccion" : hash);
+    $("metrics12").hidden = hash === "ingenieria";
+    if (hash === "ingenieria" && byCode.has(id)) {
+      selected = id;
+      group.value = "";
+    }
     if (isFleet) {
       color = +$("finish").value;
+      if (!byCode.has(id) && !byCode.has(hash)) {
+        selected = Family.active()[0];
+        group.value = "";
+      }
       if (byCode.has(hash)) {
         selected = hash;
         group.value = "";
@@ -373,6 +389,8 @@
     } else {
       cancelSweep();
       epoch++;
+      Family.remember(d.code);
+      $("screenFamily").textContent = d.code + " · " + d.title;
       $("ops").open = hash === "inventario";
       $("drive").open = hash === "banco";
       if (hash === "limpiar") {

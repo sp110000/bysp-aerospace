@@ -3,23 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b111b" />
+    <meta name="theme-color" content="#ffffff" />
     <title>Maquetas 3D · BySP Aerospace</title>
     <link rel="stylesheet" href="studio.css?v=800" />
+    <link rel="stylesheet" href="fleet.css?v=1100" />
+    <link rel="stylesheet" href="family.css?v=1200" />
     <link rel="icon" href="192.png?v=2" />
     <link rel="manifest" href="app.webmanifest" />
   </head>
   <body class="gallery">
     <header>
-      <a class="brand" href="./"
-        ><img src="192.png?v=2" alt="" />BySP Aerospace <em>OS</em></a
-      ><a href="./">← Colección 3D</a><small id="saved"></small>
+      <div>
+        <div class="eyebrow">Exposición · Piezas imprimibles</div>
+        <h1>Maquetas</h1>
+      </div>
+      <small id="saved"></small>
     </header>
     <main>
       <div class="bar">
         <div class="intro">
-          <div class="eyebrow">COLECCIÓN 01 · MAQUETAS ESTÁTICAS</div>
-          <h1></h1>
+          <div class="eyebrow">Modelo seleccionado</div>
+          <h2 id="miniTitle"></h2>
         </div>
         <select id="choose" aria-label="Elegir maqueta"></select
         ><button class="primary" id="topZip">↓ ZIP · STL + 3MF</button>
@@ -29,7 +33,8 @@
           <div class="viewport concept">
             <div class="vhead">
               <div class="modes">
-                <button data-mode="concept">Acabado</button
+                <button data-mode="design">Concepto</button
+                ><button data-mode="concept">Acabado</button
                 ><button data-mode="full">Montada</button
                 ><button data-mode="split">Despiece</button
                 ><button data-mode="bed">Camas</button>
@@ -158,9 +163,12 @@
     <script src="model.js?v=800"></script>
     <script src="export.js?v=800"></script>
     <script src="livery.js?v=800"></script>
-    <script src="lab.js?v=800"></script>
-    <script src="view.js?v=800"></script>
+    <script src="lab.js?v=1200"></script>
+    <script src="view.js?v=1200"></script>
+    <script src="aero.js?v=1100"></script>
+    <script src="family.js?v=1200"></script>
     <script src="mini.js?v=800"></script>
-    <script src="gallery.js?v=800"></script>
+    <script src="flight-view.js?v=1100"></script>
+    <script src="gallery.js?v=1200"></script>
   </body>
 </html>

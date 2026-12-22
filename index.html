@@ -3,28 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0b111b" />
+    <meta name="theme-color" content="#ffffff" />
     <title>BySP Aerospace OS · Estudio de drones</title>
     <link rel="manifest" href="app.webmanifest" />
     <link rel="icon" href="192.png?v=2" />
     <link rel="apple-touch-icon" href="192.png?v=2" />
     <link rel="stylesheet" href="studio.css?v=800" />
     <link rel="stylesheet" href="fleet.css?v=1100" />
+    <link rel="stylesheet" href="family.css?v=1200" />
   </head>
   <body class="collection">
-    <nav id="flightNav" aria-label="Secciones">
-      <a class="wordmark" href="#coleccion"
-        ><svg width="38" height="35" viewBox="0 0 40 36" aria-hidden="true">
-          <path fill="currentColor" d="M0 32 20 2 40 32 20 24Z" />
-          <path fill="#f7f9fc" d="M9 26 20 12 30 26 20 20Z" /></svg
-        >BySP <span>Aerospace</span></a
-      >
-      <div class="navlinks">
-        <a href="#coleccion">Colección</a><a href="#estudio">Estudio</a
-        ><a href="#banco">Banco</a><a href="#inventario">Operaciones</a>
-      </div>
-      <div class="country"><i></i> Colombia</div>
-    </nav>
     <section id="fleet" aria-label="Colección 3D">
       <div id="sky">
         <div id="skyInfo">
@@ -98,9 +86,118 @@
           ><button id="recenter" aria-label="Restablecer vista">↺</button>
         </div>
       </div>
+      <section id="engineering" aria-label="Ficha de ingeniería">
+        <div class="engGrid">
+          <article>
+            <div class="eyebrow">01 · Geometría</div>
+            <h2>Escala y distribución</h2>
+            <label
+              >Ancho de referencia · mm<input
+                required
+                type="number"
+                step="any"
+                min="10"
+                max="50000"
+                id="engWidth"
+            /></label>
+            <p>Ancho × largo × alto</p>
+            <strong id="engDims"></strong>
+            <label
+              >Proyección<select id="engPlane">
+                <option value="y">Planta · XY</option>
+                <option value="z">Frente · XZ</option>
+              </select></label
+            >
+            <canvas
+              width="700"
+              height="410"
+              id="engMap"
+              aria-label="Silueta del concepto con las posiciones de masa en azul y el centro de gravedad en rojo"
+            ></canvas>
+            <p>
+              El origen es el centro de la caja envolvente. X hacia la derecha,
+              Y hacia la cola y Z hacia arriba. El ancho cambia la escala visual
+              y conserva las coordenadas en mm.
+            </p>
+          </article>
+          <article>
+            <div class="eyebrow">02 · Masas puntuales</div>
+            <h2>Centro de gravedad</h2>
+            <div class="readouts">
+              <div>Masa registrada<strong id="engMass"></strong></div>
+              <div>CG · X / Y / Z<strong id="engCenter"></strong></div>
+            </div>
+            <p>
+              Incluye el chasis y cada componente con su centro de masa. El
+              resultado cubre las piezas registradas. No determina estabilidad
+              ni aptitud de vuelo.
+            </p>
+            <form id="massForm">
+              <label
+                >Pieza<input
+                  required
+                  id="eng-name"
+                  maxlength="80"
+                  placeholder="Identificador"
+              /></label>
+              <label
+                >Masa · g<input
+                  required
+                  type="number"
+                  min="0.000001"
+                  max="1000000"
+                  step="any"
+                  id="eng-g"
+              /></label>
+              <div class="xyz">
+                <label
+                  >X · mm<input
+                    required
+                    type="number"
+                    step="any"
+                    min="-50000"
+                    max="50000"
+                    id="eng-x"
+                /></label>
+                <label
+                  >Y · mm<input
+                    required
+                    type="number"
+                    step="any"
+                    min="-50000"
+                    max="50000"
+                    id="eng-y"
+                /></label>
+                <label
+                  >Z · mm<input
+                    required
+                    type="number"
+                    step="any"
+                    min="-50000"
+                    max="50000"
+                    id="eng-z"
+                /></label>
+              </div>
+              <div class="line">
+                <button class="primary" id="engAdd">Añadir pieza</button
+                ><button type="button" id="engClear">Limpiar</button
+                ><a href="./taller.html">Ir al Taller →</a>
+              </div>
+            </form>
+            <p id="engMsg" role="status"></p>
+            <p id="engIssues"></p>
+            <div id="engRows"></div>
+            <div class="line">
+              <button id="engSave">↓ Ficha JSON</button
+              ><button id="engImport">Importar ficha</button
+              ><input type="file" hidden accept=".json" id="engLoad" />
+            </div>
+          </article>
+        </div>
+      </section>
       <div id="library11">
         <div class="shelfHead">
-          <h2>Modelos <span>17</span></h2>
+          <h2>Modelos <span id="count12">17</span></h2>
           <select id="group11" aria-label="Filtrar modelos">
             <option value="">Familias</option></select
           ><button id="all11">Ver todos</button
@@ -112,17 +209,18 @@
           <span
             >Conceptos 3D · Los STL de banco y exposición son diseños
             distintos</span
+          ><button id="metrics12">Ficha de ingeniería →</button
           ><button id="work11"></button>
         </div>
       </div>
     </section>
 
     <header>
-      <div class="brand">
-        <img src="192.png?v=2" alt="" />BySP Aerospace <em>OS</em>
+      <div>
+        <div class="eyebrow" id="screenFamily"></div>
+        <h1 id="screenTitle"></h1>
       </div>
-      <a href="./taller.html">Piezas V1 ↗</a
-      ><small id="saved" role="status"></small>
+      <small id="saved" role="status"></small>
     </header>
     <main>
       <div class="bar">
@@ -134,7 +232,7 @@
         ><button id="zip" class="primary">↓ ZIP · STL + 3MF</button>
       </div>
       <details id="ops" class="panel">
-        <summary>V10 · Simulación, telemetría e inventario</summary>
+        <summary>Telemetría e inventario</summary>
         <style>
           #ops {
             overflow-wrap: anywhere;
@@ -331,6 +429,10 @@
           el original.
         </p>
         <button id="kit" class="primary">＋ X4 · banco 6S</button>
+        <p id="noDrive" hidden>
+          La ficha eléctrica está disponible para X4, X6 y X8. Selecciona un
+          proyecto compatible o crea un X4.
+        </p>
         <div id="driveBody">
           <button id="resetDrive">Duplicar con ficha vacía</button>
           <p id="driveNote"></p>
@@ -425,7 +527,8 @@
           <div class="viewport">
             <div class="vhead">
               <div class="modes" id="modes">
-                <button data-view="concept">Carrocería</button
+                <button data-view="concept">Concepto</button
+                ><button data-view="shell">Carrocería</button
                 ><button data-view="full">Montado</button
                 ><button data-view="split">Despiece</button
                 ><button data-view="frame">Chasis</button
@@ -454,7 +557,8 @@
               </select></label
             >
             <span id="artNote"
-              >Vista del chasis de banco · La carrocería no se imprime</span
+              >Vista conceptual. Consulta las medidas del chasis en
+              Montado.</span
             >
           </div>
           <div id="identity" hidden>
@@ -474,7 +578,7 @@
           <div id="status" role="status"></div>
         </div>
         <aside>
-          <div class="eyebrow">PROYECTO · V11.0.0</div>
+          <div class="eyebrow">Configuración del proyecto</div>
           <input id="title" aria-label="Nombre del proyecto" maxlength="64" />
           <div class="tabs">
             <button data-tab="design">Diseño</button
@@ -577,7 +681,7 @@
       <details class="panel">
         <summary id="limpiar">Limpiar referencias locales</summary>
         <p>
-          Busca en nombres de proyectos del estudio y Taller V1 y en anotaciones
+          Busca en nombres de proyectos del estudio y Taller y en anotaciones
           del banco de este navegador. Se ignoran mayúsculas, espacios y
           guiones. Se sustituye el nombre coincidente completo por un nombre
           neutro y se quitan las anotaciones coincidentes. Se conservan las
@@ -616,8 +720,8 @@
         </p>
         <p>
           4. Guarda una copia JSON para mover tu proyecto a otro dispositivo.
-          Los diseños se almacenan en este navegador. Los proyectos V1 siguen en
-          el taller anterior.
+          Los diseños se almacenan en este navegador. Los proyectos de piezas
+          siguen en el taller anterior.
         </p>
       </details>
       <p class="note regular">
@@ -632,16 +736,19 @@
     <script src="export.js?v=900"></script>
     <script src="concept.js?v=800"></script>
     <script src="livery.js?v=800"></script>
-    <script src="lab.js?v=800"></script>
-    <script src="view.js?v=800"></script>
+    <script src="lab.js?v=1200"></script>
+    <script src="view.js?v=1200"></script>
     <script src="power.js?v=910"></script>
     <script src="trials.js?v=910"></script>
     <script src="operations.js?v=1000"></script>
     <script src="ops-ui.js?v=1000"></script>
     <script src="aero.js?v=1100"></script>
+    <script src="family.js?v=1200"></script>
+    <script src="balance.js?v=1200"></script>
+    <script src="engineering.js?v=1200"></script>
     <script src="flight-view.js?v=1100"></script>
     <script src="flow.js?v=1100"></script>
-    <script src="studio.js?v=1100"></script>
-    <script src="fleet.js?v=1100"></script>
+    <script src="studio.js?v=1200"></script>
+    <script src="fleet.js?v=1200"></script>
   </body>
 </html>

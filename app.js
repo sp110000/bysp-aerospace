@@ -29,12 +29,13 @@ let [A,B,C,D]=[...f[i].slice(0,3),f[i+1][2]].map(project)
 if((B[0]-A[0])*(C[1]-A[1])>=(B[1]-A[1])*(C[0]-A[0]))continue
 ctx.beginPath();ctx.moveTo(...A);for(let p of [B,C,D])ctx.lineTo(...p);ctx.closePath()
 let light=45+16*Math.cos(Math.atan2(B[1]-A[1],B[0]-A[0])+1)-(t===2?15:0)
-ctx.fillStyle=ctx.strokeStyle=t?'hsl(86 56% '+light+'%)':'#c4fa80';ctx.fill();ctx.stroke()
+const tone=[212,170,23,351][Family.color()];
+ctx.fillStyle=ctx.strokeStyle=t?'hsl('+tone+' 74% '+light+'%)':['#a9ccff','#546b83','#d2dae3','#edf3fc'][Family.color()];ctx.fill();ctx.stroke()
 }}
 function update(){draw();persist()}
 function home(){a=-.54;b=.73;draw()}
 function setup(){
-$('nav').innerHTML='';parts.forEach(([name],i)=>{let el=document.createElement('button');el.textContent=name;el.className=i===k?'active':'';el.onclick=()=>{k=i;setup()};$('nav').append(el)})
+$('#partTypes').innerHTML='';parts.forEach(([name],i)=>{let el=document.createElement('button');el.textContent=name;el.className=i===k?'active':'';el.onclick=()=>{k=i;setup()};$('#partTypes').append(el)})
 $('#id').textContent='BSP / 00'+(k+1);$('#note').textContent=parts[k][2];$('#controls').innerHTML=''
 parts[k][1].forEach(([name,min,max],i)=>{let label=document.createElement('label');label.innerHTML='<div class="row">'+name+' (mm)<input type="number"></div><input type="range">'
 let inputs=label.querySelectorAll('input');inputs.forEach(el=>{Object.assign(el,{min,max,step:0.1,value:vals[k][i]});el.oninput=()=>{if(!el.value||!el.validity.valid)return;vals[k][i]=+el.value;inputs.forEach(e=>e.value=el.value);update()};el.onchange=()=>el.value=vals[k][i]});$('#controls').append(label)})
@@ -78,7 +79,7 @@ function inventory(){
  info.textContent=parts[r.k][0]+' · '+r.v.join(' / ')+' mm · '+({'1.24':'PLA','1.27':'PETG','1.2':'TPU'})[r.m]+' · '+cop(cost)
  line.append(info)
  function btn(t,fn){let e=document.createElement('button');e.textContent=t;e.onclick=()=>{fn();persist();inventory()};line.append(e)}
- btn('Editar copia',()=>{k=r.k;vals[k]=r.v.slice();$('#mat').value=r.m;$('#price').value=r.price;setup();$('nav').scrollIntoView()})
+ btn('Editar copia',()=>{k=r.k;vals[k]=r.v.slice();$('#mat').value=r.m;$('#price').value=r.price;setup();$('#partTypes').scrollIntoView()})
  btn('−',()=>{if(r.qty>1)r.qty--});line.append(String(r.qty));btn('+',()=>{if(r.qty<9999)r.qty++})
  btn('Quitar',()=>{if(confirm('¿Quitar esta línea del inventario?'))current.stock.splice(i,1)})
  box.append(line)})
@@ -94,3 +95,10 @@ $('#open').onclick=()=>$('#file').click()
 $('#file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>2000000)throw Error();let p=JSON.parse(await f.text());if(!valid(p))throw Error();db.items.push(p);select(db.items.length-1)}catch{alert('Proyecto inválido o mayor de 2 MB')}e.target.value=''}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('#install').hidden=false;$('#install').onclick=()=>{e.prompt();$('#install').hidden=true}})
 select(db.active)
+
+const concept=Family.active();
+$('#partFamily').textContent=concept[1]+' · '+Aero.finishes[Family.color()][0];
+$('#toBalance').onclick=()=>{
+ const part={code:concept[0],name:parts[k][0]+" "+vals[k].join("×")+" mm",g:+(geometry(k,vals[k]).volume*Number($("#mat").value)/1000).toFixed(6)};
+ try{sessionStorage.setItem("bysp.transfer",JSON.stringify(part));location.href="./#ingenieria/"+concept[0]}catch{$("#status").textContent="Almacenamiento no disponible. Introduce la masa manualmente."}
+};

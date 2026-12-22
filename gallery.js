@@ -65,7 +65,13 @@ function scene(reset = false) {
   const concept = mode === "concept" && code !== "LAB";
   $("#identity").hidden = !concept;
   $('[data-mode="concept"]').hidden = code === "LAB";
-  view.set(concept ? Colombia.decorate(d, p) : list, mode === "split" ? 7 : 0);
+  $('[data-mode="design"]').hidden = code === "LAB";
+  if (mode === "design" && code !== "LAB") view.concept(code, Family.color());
+  else
+    view.set(
+      concept ? Colombia.decorate(d, p) : list,
+      mode === "split" ? 7 : 0,
+    );
   if (reset) view.home(bed, ["O1", "TS", "CX"].includes(code) ? "portrait" : 0);
 }
 function update() {
@@ -85,7 +91,7 @@ function update() {
   d = Mini.sculpture(p);
   beds = Output.pack(p, d);
   $("#ratio").textContent = p.scale + " %";
-  $("h1").textContent = d.title;
+  $("#miniTitle").textContent = d.title;
   $("#workshopGuide").hidden = code !== "LAB";
   $("#desc").textContent =
     d.notice + " Arrastra para girar y usa dos dedos para ampliar.";
@@ -133,7 +139,9 @@ function update() {
   }
 }
 function select(key) {
-  code = codes.includes(key) ? key : "TS";
+  const last = Family.active()[0];
+  code = codes.includes(key) ? key : codes.includes(last) ? last : "O1";
+  if (key) Family.remember(code);
   $("#choose").value = code;
   document
     .querySelectorAll("[data-code]")
@@ -150,7 +158,7 @@ function select(key) {
     )
       $("#controls").reset();
   } catch {}
-  mode = code === "LAB" ? "full" : "concept";
+  mode = code === "LAB" ? "full" : "design";
   update();
   scene(true);
 }

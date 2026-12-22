@@ -7,7 +7,7 @@ function workbench(view, download, restore) {
  <div class="surfaces"><label>Sección <input id="clip7" type="range" min="5" max="100" value="100"></label>
  <label>Rugosidad <input id="rough7" type="range" min="25" max="95" value="46"></label>
  <button id="undoView">Restablecer</button></div>
- <details id="desk"><summary>V7 · Ingeniería y calidad <span id="signal"></span></summary>
+ <details id="desk"><summary>Ingeniería y calidad <span id="signal"></span></summary>
  <div class="toolrow"><button data-page="mesh">Mallas</button><button data-page="history">Revisiones</button><button data-page="units7">Ejemplares</button><button data-page="costs">Costos</button><button data-page="stock7">Materiales</button></div>
  <section id="mesh"><p id="result7"></p><div id="diagnostic"></div>
  <p>Se revisan aristas, orientación, volumen y triángulos degenerados. No se comprueban todas las intersecciones ni la resistencia. La sección muestra las caras internas con rayado azul y no altera los archivos.</p>

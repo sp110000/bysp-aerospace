@@ -1,0 +1,600 @@
+:root {
+  --ink: #10233e;
+  --muted: #51637d;
+  --accent: #195bc1;
+  --edge: #d8e2ee;
+  --paper: #f4f7fb;
+  --sky:
+    radial-gradient(#54789e25 0.8px, transparent 1px) center/22px 22px,
+    radial-gradient(ellipse at 52% 34%, #fff, #edf3fa 65%, #e4ebf5);
+}
+body,
+body.gallery,
+body.workshop {
+  font:
+    14px Inter,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+}
+body.collection {
+  background: white;
+}
+body #flightNav {
+  margin: 0;
+  flex-wrap: nowrap;
+  gap: 20px;
+}
+#flightNav .wordmark,
+.country,
+.navlinks a {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+#flightNav .wordmark span {
+  font-size: inherit;
+  color: inherit;
+}
+#flightNav .navlinks {
+  gap: clamp(12px, 1.7vw, 26px);
+  overflow: auto;
+  scrollbar-width: none;
+}
+#flightNav a {
+  border-radius: 0;
+}
+body > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 19px 4%;
+  border-bottom: 1px solid var(--edge);
+  gap: 12px;
+}
+body > header h1 {
+  font-size: clamp(26px, 2.5vw, 41px);
+  letter-spacing: -0.045em;
+  font-weight: 650;
+  line-height: 1.12;
+  margin: 6px 0 0;
+}
+body > header .eyebrow,
+main .eyebrow,
+#engineering .eyebrow {
+  font:
+    700 11px ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  color: var(--accent);
+  letter-spacing: 1.25px;
+}
+body > header #saved,
+.workshop header #status {
+  margin-left: auto;
+  padding: 7px 10px;
+  border-radius: 18px;
+  font-size: 12px;
+  background: #ebf7f4;
+  color: #196e5b;
+}
+main,
+.workshop main {
+  max-width: 1650px;
+  padding: 20px 4% 42px;
+  margin: auto;
+}
+main .bar,
+.workshop .toolbar {
+  margin: 0 0 16px;
+  gap: 9px;
+}
+main button,
+main input,
+main select,
+.workshop #install,
+#fleet #engineering :is(input, select, button) {
+  font-family: inherit;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 10px 12px;
+  max-width: 100%;
+  min-width: 0;
+}
+main button,
+main select,
+#engineering button {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+main :is(button, select):hover,
+#engineering button:hover {
+  border-color: #7aa8ed;
+  color: var(--accent);
+}
+main :focus-visible,
+#engineering :focus-visible,
+#flightNav :focus-visible {
+  outline: 2px solid #377cde;
+  outline-offset: 2px;
+}
+main button:disabled {
+  opacity: 0.47;
+  cursor: not-allowed;
+}
+main :is(.primary, .modes button.active, .tabs button.active),
+.workshop main #export,
+#fleet #engineering button.primary {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+main .primary:hover,
+.workshop #export:hover {
+  background: #174589;
+  color: white;
+}
+main :is(.panel, aside, .part, .workbench, .stats, #identity),
+.workshop :is(#stock, section),
+#engineering article {
+  border-radius: 16px;
+  background: white;
+  border: 1px solid var(--edge);
+  min-width: 0;
+}
+main :is(.modes, .tools, .tabs) {
+  padding: 4px;
+  background: #ffffffed;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+main .tabs {
+  background: #f2f6fc;
+}
+main :is(.tools, .modes, .tabs) button {
+  background: none;
+  color: var(--muted);
+  border-color: transparent;
+}
+main :is(.controls, button.active, .galleryLink),
+.workshop button.active {
+  color: var(--accent);
+  background: #edf4ff;
+  border-color: #9bbaeb;
+}
+main :is(a, code, #scene, #signal, #totalBench, #estimate, #install),
+.workshop main :is(code, #cost, #total),
+#fleet #engineering a {
+  color: var(--accent);
+}
+main
+  :is(
+    label,
+    p,
+    small,
+    footer,
+    span,
+    #total,
+    #artNote,
+    #hint,
+    #identity span,
+    .stats,
+    .stats div,
+    .qaRow small
+  ),
+#engineering :is(label, p, small) {
+  color: var(--muted);
+}
+main .stats b,
+main .workbench summary,
+main :is(summary, h1, h2, h3, strong, #title),
+main input[type="number"],
+main label select,
+.workshop main output {
+  color: var(--ink);
+}
+main :is(.purchase, .qaRow, .item, details, .stats div, #title),
+.workshop main #title {
+  border-color: var(--edge);
+}
+main h2,
+#fleet #engineering h2 {
+  font-size: 21px;
+  letter-spacing: -0.55px;
+  margin: 8px 0 14px;
+}
+main p,
+#fleet #engineering p {
+  font-size: 13px;
+  line-height: 1.55;
+}
+main :is(.viewport, .viewport.concept),
+.workshop article section,
+#fleet #engMap {
+  background: var(--sky);
+  border-color: var(--edge);
+}
+main .viewport.concept:before {
+  display: none;
+}
+main .viewport canvas,
+.workshop article canvas {
+  filter: drop-shadow(0 14px 10px #17325726);
+}
+main #status {
+  background: #e5f6f1;
+  color: #116a54;
+  border: 1px solid #c6e7de;
+}
+main #status.bad,
+main #notice {
+  background: #fff4dd;
+  color: #834611;
+  border-color: #f0cb84;
+}
+main input[type="range"],
+.workshop main input[type="range"],
+#engineering input[type="range"] {
+  accent-color: var(--accent);
+  padding: 0;
+  border: none;
+}
+main aside {
+  scrollbar-width: thin;
+  scrollbar-color: #c6d5e9 transparent;
+}
+main .workbench .surfaces {
+  gap: 12px;
+}
+main #identity {
+  background: #fff;
+}
+main .galleryLink {
+  padding: 10px;
+  border-radius: 10px;
+}
+main .concept #scene {
+  color: #193e70;
+}
+main #types button {
+  padding: 9px 1px;
+}
+main .part .chip {
+  border: 1px solid #bdcada;
+}
+main #ops,
+main #drive {
+  display: none;
+}
+[data-screen="inventario"] main > :not(.bar):not(#ops),
+[data-screen="banco"] main > :not(.bar):not(#drive) {
+  display: none;
+}
+body[data-screen="inventario"] main #ops,
+body[data-screen="banco"] main #drive {
+  display: block;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+body main #ops > summary,
+body main #drive > summary {
+  font-weight: 650;
+  font-size: 18px;
+  letter-spacing: -0.3px;
+  margin: 14px 0;
+}
+body main #ops article,
+main #driveFields > div,
+main #runs,
+main #driveReport,
+main #driveBody > details {
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 19px;
+  min-width: 0;
+}
+main #driveFields h3,
+body main #ops article h3 {
+  font-size: 17px;
+  letter-spacing: -0.35px;
+  margin: 6px 0 12px;
+}
+main #driveFields label input {
+  max-width: 51%;
+  flex-shrink: 0;
+}
+main #runs,
+main #driveBody > details {
+  margin-top: 16px;
+}
+main #driveReport,
+main #runStatus,
+body #ops #opsMessage {
+  color: #854411 !important;
+}
+body main #ops pre,
+main #driveMap,
+main #detailRun {
+  color: #204c83;
+  background: #edf4ff;
+  border-radius: 10px;
+  padding: 13px;
+  line-height: 1.55;
+}
+body main #ops pre:empty {
+  display: none;
+}
+body main #ops svg {
+  margin-top: 14px;
+}
+body main #ops .scroll,
+main #runs [tabindex] {
+  border-radius: 12px;
+  background: white;
+  border: 1px solid var(--edge);
+}
+main table {
+  border-spacing: 0 !important;
+  min-width: 100%;
+}
+main td,
+main th {
+  padding: 11px 13px;
+  border-bottom: 1px solid #e9eff6;
+}
+main th {
+  background: #e9f1fc;
+  position: sticky;
+  top: 0;
+  color: #38577e;
+}
+main tr:hover td {
+  background: #f2f7ff;
+}
+body.gallery #collection b {
+  color: var(--accent);
+}
+.gallery #miniTitle {
+  margin: 5px 0;
+}
+.workshop nav#partTypes {
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+.workshop main #title {
+  font-size: 24px;
+  letter-spacing: -0.6px;
+}
+.workshop main #toBalance {
+  width: 100%;
+  margin-top: 8px;
+  color: var(--accent);
+}
+.workshop main #tools2 {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.workshop main aside .row output {
+  font-weight: 650;
+  letter-spacing: -0.5px;
+}
+.workshop main strong {
+  letter-spacing: normal;
+  font-size: inherit;
+}
+.workshop nav#flightNav {
+  justify-content: space-between;
+}
+.workshop main label select {
+  padding: 9px;
+}
+#engineering {
+  display: none;
+}
+[data-screen="ingenieria"] #engineering {
+  display: block;
+  padding: 22px 4%;
+  background: var(--paper);
+}
+[data-screen="ingenieria"] #sky {
+  height: clamp(415px, 52svh, 630px);
+}
+[data-screen="ingenieria"] #modelText {
+  font-size: 14px;
+}
+#engineering .engGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 18px;
+  max-width: 1500px;
+  margin: auto;
+}
+#engineering article {
+  padding: clamp(15px, 2vw, 28px);
+}
+#fleet #engMap {
+  display: block;
+  height: auto;
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 14px;
+  cursor: default;
+  touch-action: auto;
+}
+#engineering label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 500;
+  margin: 11px 0;
+}
+#fleet #engineering label input {
+  width: 55%;
+  font-size: 14px;
+}
+#engineering .xyz {
+  display: flex;
+  gap: 10px;
+}
+#engineering .xyz label {
+  flex: 1;
+  min-width: 0;
+  display: block;
+}
+#fleet #engineering .xyz input {
+  width: 100%;
+  margin-top: 6px;
+}
+#engineering .line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+#engineering .line button {
+  margin: 0;
+}
+#engineering .readouts {
+  background: #eff5ff;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  border-radius: 12px;
+  color: #415d84;
+  font-size: 13px;
+}
+#engineering strong {
+  display: block;
+  color: var(--ink);
+  font-size: 19px;
+  margin-top: 6px;
+}
+#engineering #engIssues {
+  color: #96491a;
+}
+#engRows > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 0;
+  border-top: 1px solid var(--edge);
+}
+#engRows span {
+  flex: 1;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#fleet #engRows button {
+  padding: 7px;
+  font-size: 12px;
+}
+@media (max-width: 1060px) {
+  body #flightNav {
+    flex-wrap: wrap;
+    height: 96px;
+    gap: 0;
+    padding-top: 6px;
+  }
+  #flightNav .navlinks {
+    order: 3;
+    width: 100%;
+    height: 42px;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 13px;
+  }
+  #flightNav .wordmark {
+    font-size: 20px;
+  }
+  #flightNav .country {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  body > header {
+    padding: 14px 4%;
+  }
+  body > header h1 {
+    font-size: 24px;
+  }
+  body > header #saved,
+  .workshop header #status {
+    font-size: 10px;
+    padding: 6px;
+  }
+  main .bar > * {
+    flex: auto;
+    min-width: 0;
+    padding: 8px 9px;
+  }
+  main .bar #projects {
+    max-width: 60%;
+  }
+  main .modes button {
+    font-size: 11px;
+    padding: 6px 3px;
+  }
+  main .tools button {
+    padding: 7px;
+  }
+  main .viewport .bottom {
+    left: 8px;
+    right: 8px;
+  }
+  main .bottom #scene {
+    max-width: 45%;
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  main .viewport .vhead {
+    left: 8px;
+    right: 8px;
+  }
+  #engineering .engGrid {
+    grid-template-columns: 1fr;
+  }
+  [data-screen="ingenieria"] #sky {
+    height: clamp(490px, 67svh, 700px);
+  }
+  main :is(#driveFields, #ops .cards) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  main #driveFields > div,
+  body main #ops article,
+  main #runs {
+    padding: 14px;
+  }
+  .workshop main .toolbar {
+    gap: 7px;
+  }
+}
+
+body.show-design .surfaces,
+#metrics12[hidden] {
+  display: none !important;
+}
+#metrics12 {
+  border: 1px solid #bfccdb;
+  border-radius: 30px;
+  padding: 10px 15px;
+  color: #174690;
+  background: white;
+  font-weight: 600;
+}
+.shelfFoot {
+  flex-wrap: wrap;
+  gap: 8px;
+}
