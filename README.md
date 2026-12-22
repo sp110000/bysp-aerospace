@@ -1,4 +1,8 @@
-# BySP Aerospace OS V9.1
+# BySP Aerospace OS V10
+
+[Simulación SITL, telemetría, inventario y trazabilidad](OPERACIONES.md)
+
+V10 incorpora dos capturas reproducibles de ArduCopter en tierra, análisis CSV, inventario por proyecto y movimientos por serie. Exporta JSON V7 y lee V2–V7. Ejecuta también `node operations.test.cjs`.
 
 [Guía de banco, fabricación y comparación de ensayos](BANCO.md)
 

@@ -50,6 +50,6 @@ Los STL T01–T12 son útiles de taller. El carrete y los postes permiten trabaj
 
 ## Datos y mantenimiento del software
 
-- Los proyectos se guardan localmente en bsp.drones.2. JSON V6 incluye drone.power como borrador y drone.trials como lista de copias de los datos registrados. Admite importaciones V2 a V6 hasta 3 MB. El modo de limpieza de nombres antiguo no borra las fichas de ensayos. Evita incluir datos personales o secretos.
+- Los proyectos se guardan localmente en bsp.drones.2. JSON V7 incluye drone.power como borrador y drone.trials como lista de copias de los datos registrados. Admite importaciones V2 a V7 hasta 8 MB. El modo de limpieza de nombres antiguo no borra las fichas de ensayos. Evita incluir datos personales o secretos.
 - El CSV usa UTF-8, separador de punto y coma, comillas dobles y punto decimal. Importa identificadores como texto. El exportador neutraliza prefijos de fórmulas en texto. Los registros son editables en un archivo externo y no tienen firma digital.
 - Pruebas reproducibles desde la raíz con Node 20 o superior: `node test.cjs && node verify.cjs && node trials.test.cjs`. Las cifras de los tests son sintéticas. Para probar la interfaz sirve la raíz con `python3 -m http.server 8080`, abre el navegador, registra dos puntos, descarga el ZIP, reimporta proyecto.json y comprueba que el historial se conserva. Cambia un montaje y confirma que las fichas anteriores quedan fuera del selector.

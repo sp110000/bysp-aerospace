@@ -65,12 +65,14 @@ const fresh = (i = 1) => ({
   kit: false,
   power: {},
   trials: [],
+  ops: { items: [] },
   records: [],
   name: "Proyecto " + i,
 });
 function valid(p) {
   return (
     p &&
+    Ops.valid(p.ops) &&
     Power.valid(p.power) &&
     Trials.valid(p.trials) &&
     (p.kit === undefined || typeof p.kit === "boolean") &&
@@ -335,7 +337,7 @@ function download(name, b) {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 function project() {
-  return JSON.stringify({ version: 6, drone: p }, null, 2);
+  return JSON.stringify({ version: 7, drone: p }, null, 2);
 }
 function update() {
   d = BSP.design(p);
@@ -434,6 +436,7 @@ function update() {
     }),
   );
   scene();
+  refreshOps();
   lab.refresh(p, d, beds, db.i);
   save();
 }
@@ -461,7 +464,11 @@ $("#new").onclick = () => {
   $("#title").select();
 };
 $("#copy").onclick = () =>
-  add({ ...structuredClone(p), name: p.name.slice(0, 56) + " · copia" });
+  add({
+    ...structuredClone(p),
+    ops: { items: [] },
+    name: p.name.slice(0, 56) + " · copia",
+  });
 $("#projects").onchange = (e) => select(+e.target.value);
 $("#title").oninput = (e) => {
   p.name = e.target.value;
@@ -484,6 +491,7 @@ $("#zip").onclick = () => {
       Output.bundle(p, d, beds, project(), {
         ...Power.files(p),
         ...Trials.files(p),
+        ...Ops.files(p, d),
       }),
     );
 };
@@ -492,9 +500,10 @@ $("#file").onchange = async (e) => {
   let f = e.target.files[0];
   if (!f) return;
   try {
-    if (f.size > 3000000) throw Error();
+    if (f.size > 8000000) throw Error();
     let o = JSON.parse(await f.text());
-    if (![2, 3, 4, 5, 6].includes(o.version) || !valid(o.drone)) throw Error();
+    if (![2, 3, 4, 5, 6, 7].includes(o.version) || !valid(o.drone))
+      throw Error();
     add(
       Object.fromEntries(
         Object.keys(fresh()).map((k) => [k, o.drone[k] ?? fresh()[k]]),
@@ -502,7 +511,7 @@ $("#file").onchange = async (e) => {
     );
   } catch {
     alert(
-      "Se requiere un proyecto JSON de drones V2, V3, V4, V5 o V6. Para piezas V1 abre el taller anterior.",
+      "Se requiere un proyecto JSON de drones V2, V3, V4, V5, V6 o V7. Para piezas V1 abre el taller anterior.",
     );
   } finally {
     e.target.value = "";
@@ -641,6 +650,7 @@ $("#clean").onclick = () => {
 $("#resetDrive").onclick = () =>
   add({
     ...structuredClone(p),
+    ops: { items: [] },
     power: {},
     name: p.name.slice(0, 45) + " · nuevo ensayo",
   });
@@ -795,6 +805,12 @@ function renderDrive() {
       .map((t) => t.id + "  " + t.label + " × " + t.qty)
       .join("\n");
 }
+const refreshOps = operationsUI(
+  () => p,
+  () => d,
+  save,
+  download,
+);
 const lab = workbench(view, download, (snapshot) => {
   const q = { ...p, ...snapshot };
   if (!valid(q)) return false;
