@@ -27,6 +27,43 @@
           Guardar JSON</button
         ><button id="zip" class="primary">↓ ZIP · STL + 3MF</button>
       </div>
+      <details class="panel" id="drive">
+        <summary>Propulsión, electrónica y bobinado · V9</summary>
+        <p>
+          Estudio de banco X4, X6 y X8. El perfil crea otro proyecto y conserva
+          el original.
+        </p>
+        <button id="kit" class="primary">＋ X4 · banco 6S</button>
+        <div id="driveBody">
+          <button hidden id="resetDrive">Duplicar con ficha vacía</button>
+          <p id="driveNote"></p>
+          <div
+            id="driveFields"
+            style="
+              display: grid;
+              grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 290px), 1fr)
+              );
+              gap: 18px;
+            "
+          ></div>
+          <pre
+            id="driveReport"
+            role="status"
+            style="white-space: pre-wrap; color: #ffc97c; line-height: 1.6"
+          ></pre>
+          <details>
+            <summary>Conexiones funcionales y útiles locales</summary>
+            <pre id="driveMap" style="white-space: pre-wrap"></pre>
+          </details>
+          <p>
+            El ZIP principal incluye 12 diseños STL de taller en banco/,
+            separados de las camas del chasis. Las evidencias son referencias
+            manuales. Repetir mediciones tras cualquier modificación.
+          </p>
+        </div>
+      </details>
       <div class="layout">
         <div class="workspace">
           <div class="viewport">
@@ -81,7 +118,7 @@
           <div id="status" role="status"></div>
         </div>
         <aside>
-          <div class="eyebrow">PROYECTO · V8.0.0</div>
+          <div class="eyebrow">PROYECTO · V9.0.0</div>
           <input id="title" aria-label="Nombre del proyecto" maxlength="64" />
           <div class="tabs">
             <button data-tab="design">Diseño</button
@@ -235,12 +272,13 @@
       </p>
     </main>
     <script src="earcut.min.js?v=800"></script>
-    <script src="model.js?v=800"></script>
-    <script src="export.js?v=800"></script>
+    <script src="model.js?v=900"></script>
+    <script src="export.js?v=900"></script>
     <script src="concept.js?v=800"></script>
     <script src="livery.js?v=800"></script>
     <script src="lab.js?v=800"></script>
     <script src="view.js?v=800"></script>
-    <script src="studio.js?v=800"></script>
+    <script src="power.js?v=900"></script>
+    <script src="studio.js?v=900"></script>
   </body>
 </html>

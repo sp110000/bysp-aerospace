@@ -1,4 +1,4 @@
-# BySP Aerospace OS V8
+# BySP Aerospace OS V9
 
 Estudio web de chasis modulares X4, X6, X8, Y3, H1, ala fija y VTOL para prototipos de banco. El visor incluye componentes de referencia. No se han realizado pruebas físicas ni de vuelo. El taller V1 permanece en taller.html y conserva los proyectos en bsp.v1.
 
@@ -48,3 +48,33 @@ El taller en maquetas.html#LAB ofrece un muestrario decorativo de 12 piezas maci
 
 ## V8 · Colección Colombia
 La vista Concepto aplica gráficos de BySP Aerospace y la bandera colombiana a las siete familias del estudio y las diez maquetas de exposición. El botón PNG guarda la imagen actual del visor con la firma. Los acabados gráficos son virtuales y no cambian los modelos de fabricación. La galería se abre desde el panel de diseño y conserva Orbital O1 en su selector.
+
+## V9 · Integración de banco
+
+Abrir **Propulsión, electrónica y bobinado → ＋ X4 · banco 6S**. Se crea un proyecto independiente. Usar Montado o Despiece para inspeccionar las envolventes. Concepto sigue siendo ilustrativo. JSON V5 importa V2–V5. El estudio conserva los registros localmente. Guardar el JSON antes de modificar un ensayo. Los cambios de geometría o material suspenden los cálculos asociados. Duplicar con ficha vacía para documentar una variante. Al sustituir componentes sin cambiar dimensiones, crear igualmente una ficha nueva.
+
+El perfil específico requiere X4, motor 16, torre 30,5 y hélice 5,1. Cambiar esos parámetros vuelve al modelo genérico. X6 y X8 incluyen formularios, mapa funcional y útiles, sin selección automática de equipo. Y3 carece de articulación, H1 de transmisión y AF/VTOL de superficies móviles. No extrapolar el cálculo radial a estas familias.
+
+### Decisión de diseño
+
+Elegimos X4 para ensayar cuatro canales con un solo ESC integrado y contrastar un motor comercial con un desarrollo propio. La misma torre con un único ESC de cuatro canales no cubre X6/X8. La alternativa Mini de 20 mm requiere cambiar el patrón de torre. Un ESC por brazo facilita recambio pero multiplica soportes y cableado. El perfil sirve para aprender sobre integración y verificar dimensiones. La selección industrial definitiva depende de carga, altitud, autonomía, viento y ciclo de servicio.
+
+| Elemento de referencia | Decisión y comprobación pendiente |
+|---|---|
+| 4 × [iFlight XING2 2207 1855KV](https://shop.iflight.com/xing2-2207-4s-6s-fpv-motor-unibell-pro1464) | 12N14P, 31,6 g con cable, patrón 16 × 16 M3, eje de hélice 5 mm. Los 35,08 A de pico publicados no son régimen continuo. Confirmar tensión máxima en carga completa con el fabricante. |
+| 2 pares [Nazgul F5](https://shop.iflight.com/index.php?product_id=3196&route=product%2Fproduct) | Tripala 5,1 × 3,5. Verificar buje, tuerca, giro y curva conjunta. El [Evoque F5 V2](https://shop.iflight.com/index.php?product_id=2758&route=product/product) documenta otro motor. No transferir sus resultados. |
+| [Kakute H7 V2 y Tekko32 F4 50 A](https://holybro.com/products/kakute-h7-v2-stacks) | Coinciden en 30,5 mm con gomas M3. ESC 45 × 37 × 6 mm, FC 35 × 35 mm. Confirmar revisión, altura real, límite térmico simultáneo, conectores y condensador. No sumar cuatro límites por canal para aceptar el bus. |
+| [Fullsend 6S 1550 mAh](https://shop.iflight.com/index.php?product_id=2411&route=product%2Fproduct) | 253 ± 5 g. Volumen nominal orientado 39 × 77 × 46,5 mm. Medir con cables, correas y conector. Verificar corriente continua real de todo el circuito. |
+| Radio y navegación | Receptor compatible con emisora, avisador y GNSS con brújula externa. La [documentación de ArduPilot](https://ardupilot.org/copter/docs/common-holybro-kakuteh7-v2.html) especifica asignación de puertos y remapeo de motores. Conexiones.csv describe funciones, no posición física ni pinout. |
+
+La base cambia los centros de ranuras de ±21 a ±24 mm. Las patas de 65 mm dejan en el modelo 11,5 mm nominales bajo la cinta. Los M3×8 con brazo de 7 mm dejan solo 1 mm teórico. Medir espesor terminado, asiento, arandelas, profundidad útil y separación al cobre. No montar sin conocer la penetración admitida. Las envolventes no resuelven todas las colisiones. En PETG macizo el modelo estima 243,8 g de chasis. Con motores y batería se alcanzan unos 623 g antes de añadir equipos, cables, hélices y tornillos.
+
+### Producción local y verificación
+
+- Fabricar plantillas, carrete, útiles de bobinado y galgas del ZIP. Las 12 referencias en banco/ son independientes de camas/ y se imprimen por juego. Cortar almohadilla con T07 y preparar arnés con conectores trazables. Inspeccionar crimps, continuidad, aislamiento y caída de tensión. Calificar cada material y unión del chasis con probetas, cargas y fatiga antes de reconsiderar su uso.
+- Comprar inicialmente laminaciones aisladas, rodamientos, imanes, rotor equilibrado, hilo esmaltado con ficha, aislantes, hélices, electrónica y batería. Desarrollar localmente el bobinado sobre un estator de ensayo con plano trazable. Identificar cada diente, fase, sentido, espiras, comienzo y final. Verificar aislamiento de ranuras y compatibilidad térmica. Comparar la primera muestra con el patrón y registrar la dispersión entre fases. No inferir espiras ni conexión del dato 12N14P. El carrete y los postes son útiles manuales.
+- Para cobre a 20 °C se usa 0,017241 Ω·mm²/m y densidad aproximada 8,96 g/cm³. [Tablas de cobre NBS](https://www.govinfo.gov/content/pkg/GOVPUB-C13-0623ad8ee79f1b1d92b7a3d7465714eb/pdf/GOVPUB-C13-0623ad8ee79f1b1d92b7a3d7465714eb.pdf). Una rama por fase, sección por hilo multiplicada por hilos paralelos. La resistencia calculada excluye soldaduras, contactos y calentamiento. Faltan ocupación de ranura, pérdidas, saturación y ensayo térmico.
+- Para cada punto sostenido registrar fuente, hélice, tensión, altitud, temperatura, empuje y corriente DC del mismo ensayo. El cálculo suma canales idénticos y consumos auxiliares. El campo conjunto ESC/PDB cubre solo motores. Si la distribución alimenta auxiliares también, aplicar su límite total en arnés tomando el menor límite compartido. Verificar transitorios, caída de tensión y margen térmico por separado.
+- Simular en SITL pérdida de enlace, batería baja y respuesta del controlador. Contrastar cada salida [sin hélices](https://ardupilot.org/copter/docs/set-motor-range.html), validar sensores, corte y registros. Ensayar la propulsión en instalación protegida instrumentada. Detener ante aflojamiento, rozamiento, sobretemperatura, vibración o reinicios. Exigir revisión estructural, eléctrica y operacional independiente y revisar [RAC 100 vigente de Aerocivil](https://aeropuertocali.aerocivil.gov.co/documentos/1633/rac-2025/) antes de planear pruebas exteriores. No se distribuye firmware de vuelo ni se han efectuado ensayos físicos.
+
+Ejecutar `node test.cjs && node verify.cjs`. Los ensayos digitales cubren mallas, cálculos y compatibilidad de exportación. No validan aeronavegabilidad.
