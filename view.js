@@ -1,6 +1,7 @@
 function viewer(canvas) {
   const ctx = canvas.getContext("2d"),
     cache = new Map();
+  let preview, buffer, drawDesign, key, mesh;
   let slice = 100,
     rough = 0.46,
     target = 0,
@@ -20,6 +21,24 @@ function viewer(canvas) {
   }
   function render() {
     scheduled = false;
+    if (preview) {
+      if (!canvas.clientWidth || !canvas.clientHeight) return;
+      const ratio = Math.min(
+        2,
+        devicePixelRatio || 1,
+        1700 / canvas.clientWidth,
+      );
+      const w = Math.round(canvas.clientWidth * ratio),
+        h = Math.round(canvas.clientHeight * ratio);
+      if (buffer.width !== w || canvas.width !== w)
+        buffer.width = canvas.width = w;
+      if (buffer.height !== h || canvas.height !== h)
+        buffer.height = canvas.height = h;
+      drawDesign(mesh, yaw, pitch, zoom * 0.91);
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(buffer, 0, 0);
+      return;
+    }
     if (dist !== target) {
       const t = Math.min(1, (performance.now() - start) / 440);
       dist = t >= 1 ? target : from + (target - from) * t * t * (3 - 2 * t);
@@ -235,7 +254,27 @@ function viewer(canvas) {
       rough = r;
       request();
     },
+    concept(code, finish) {
+      if (!buffer) {
+        buffer = document.createElement("canvas");
+        drawDesign = FlightView.renderer(buffer);
+      }
+      if (key !== code + finish) {
+        mesh = FlightView.mesh(Aero.geometry(code, finish));
+        key = code + finish;
+      }
+      if (!preview) {
+        yaw = -0.88;
+        pitch = 0.52;
+        zoom = 1;
+      }
+      preview = true;
+      document.body.classList.add("show-design");
+      request();
+    },
     set(objects, explode = 0) {
+      preview = false;
+      document.body.classList.remove("show-design");
       list = objects;
       if (explode !== target) {
         from = dist;
@@ -251,6 +290,13 @@ function viewer(canvas) {
     },
     zoom: (v) => scale(zoom * v),
     home(plan = false, family = 0) {
+      if (preview && !plan) {
+        yaw = -0.88;
+        pitch = 0.52;
+        zoom = 1;
+        request();
+        return;
+      }
       yaw = plan
         ? 0
         : family === 1

@@ -1,6 +1,16 @@
-# BySP Aerospace OS V11
+# BySP Aerospace OS V12
 
 [Explorar los 17 conceptos](https://aerospace.historiasclinicas.net/) · [Orbital O1](https://aerospace.historiasclinicas.net/#O1) · [Tailsitter](https://aerospace.historiasclinicas.net/#TS)
+
+## V12 · Una familia de diseño
+
+La barra superior conecta Colección, Ingeniería, Estudio, Taller, Maquetas, Banco y Operaciones. El Estudio recupera el proyecto de banco activo. Para crear uno de la familia seleccionada, usa «Abrir chasis de banco» en la colección. Las diez familias de exposición enlazan a Maquetas. Concepto usa la geometría de la colección con su acabado. Montado, despiece y camas conservan las geometrías de fabricación. Los ajustes mecánicos afectan esas vistas.
+
+En [Ingeniería](https://aerospace.historiasclinicas.net/#ingenieria/O1) cada código tiene una ficha local compartida entre proyectos del mismo modelo. Exporta el JSON para conservar variantes. El ancho inicial de 500 mm es ilustrativo. Se aplica una escala uniforme a la caja envolvente de la malla. El origen está en su centro, con X a la derecha, Y hacia la cola y Z hacia arriba. Las posiciones se introducen en mm y permanecen fijas al cambiar la escala.
+
+El Taller transfiere nombre y masa estimada a la ficha elegida. Comprueba el peso físico e introduce la ubicación del centro de cada pieza. El centro calculado es la media de las posiciones ponderada por gramos. Solo se incluyen piezas registradas. La alerta exterior verifica la caja envolvente y no detecta interferencias. Las proyecciones y el cálculo de masa no acreditan estabilidad, resistencia ni aptitud para volar.
+
+Ejecuta `node balance.test.cjs` para comprobar la escala, las masas, la validación de datos y los límites.
 
 ## Colección y navegación
 
