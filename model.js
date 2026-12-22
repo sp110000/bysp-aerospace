@@ -110,7 +110,18 @@
     price: 80000,
     qty: 1,
   };
+  const reference = (p) =>
+    p.kit === true &&
+    p.n === 4 &&
+    p.motor === 16 &&
+    p.fc === 30.5 &&
+    p.prop === 5.1;
   function radial(p) {
+    const kit = reference(p);
+    const bw = kit ? 39 : 30,
+      bl = kit ? 77 : 60,
+      bh = kit ? 46.5 : 26;
+
     const { n, span, prop, width, thick, plate, leg, motor, fc, play } = p,
       R = span / 2,
       D = prop * 25.4,
@@ -128,7 +139,7 @@
       );
     const stack = corners(fc).map((pt) => m3(...pt));
     const slots = [-1, 1].flatMap((i) =>
-      [-1, 1].map((j) => rect(4, 15, 21 * i, 13 * j, 0.75)),
+      [-1, 1].map((j) => rect(4, 15, (kit ? 24 : 21) * i, 13 * j, 0.75)),
     );
     const w = width / 2;
     const frame = disk(58, 0, 0, 32, pi / 32);
@@ -211,22 +222,36 @@
     place(upper, 0, 0, thick, 0, 1);
     place(lid, 0, 0, z + 25, 0, 2.6);
     buy(
-      extrude(rect(30, 60, 0, 0, 3), 26),
+      extrude(rect(bw, bl, 0, 0, 3), bh),
       "#293952",
       0,
       0,
-      -plate - 32,
+      -plate - bh - 6,
       0,
       -2,
     );
-    buy(extrude(rect(30, 60), 6), "#495872", 0, 0, -plate - 6, 0, -2);
+    buy(extrude(rect(bw, bl), 6), "#495872", 0, 0, -plate - 6, 0, -2);
     for (let y of [-13, 13])
-      buy(extrude(rect(32, 10), 1), "#ffb661", 0, y, -plate - 33, 0, -2);
+      buy(
+        extrude(rect(bw + 2, 10), 1),
+        "#ffb661",
+        0,
+        y,
+        -plate - bh - 7,
+        0,
+        -2,
+      );
     for (let [x, y] of corners(fc))
       buy(extrude(disk(2.6, 0, 0, 10), 25), "#e9ae61", x, y, z, 0, 1.5);
     for (let j of [7, 16])
       buy(
-        extrude(rect(fc + 6, fc + 6, 0, 0, 3), 2),
+        kit
+          ? extrude(
+              rect(j === 7 ? 45 : 35, j === 7 ? 37 : 35, 0, 0, 1),
+              j === 7 ? 6 : 2,
+              corners(fc).map(([x, y]) => disk(2, x, y)),
+            )
+          : extrude(rect(fc + 6, fc + 6, 0, 0, 3), 2),
         "#1ea796",
         0,
         0,
@@ -241,11 +266,19 @@
       place(foot, u, v, -plate - leg, 0, -2.6);
       for (let r of [38, 51])
         buy(extrude(disk(3, 0, 0, 6), 2), "#364961", ...at(a, r), z, a, 1);
-      buy(extrude(disk(14), 4), "#324660", x, y, thick, a, 1);
+      buy(extrude(disk(kit ? 14.54 : 14), 4), "#324660", x, y, thick, a, 1);
       buy(extrude(disk(12), 9), "#db9653", x, y, thick + 4, a, 1);
-      buy(extrude(disk(14), 7), "#334767", x, y, thick + 13, a, 1);
+      buy(
+        extrude(disk(kit ? 14.54 : 14), kit ? 6.1 : 7),
+        "#334767",
+        x,
+        y,
+        thick + 13,
+        a,
+        1,
+      );
       const twist = a + (i % 2 ? 0.65 : -0.65);
-      for (let j = 0; j < 2; j++) {
+      for (let j = 0; j < (kit ? 3 : 2); j++) {
         const blade = [
           [2, -3],
           [D * 0.33, -7],
@@ -261,12 +294,24 @@
           x,
           y,
           thick + 22,
-          twist + j * pi,
+          twist + j * (kit ? tau / 3 : pi),
           2,
         );
       }
-      buy(extrude(disk(5), 7), "#d9ecff", x, y, thick + 20, 0, 2);
+      buy(
+        extrude(disk(kit ? 2.5 : 5), kit ? 13.5 : 7),
+        "#d9ecff",
+        x,
+        y,
+        thick + (kit ? 19.1 : 20),
+        0,
+        2,
+      );
     });
+    if (kit && leg <= bh + 8.5)
+      errors.push(
+        "Batería 6S sin holgura al suelo considerando tolerancia y cinta.",
+      );
     const gap = span * Math.sin(pi / n) - D,
       body = R - D / 2 - 58;
     if (gap < 5)
@@ -298,24 +343,43 @@
     const grams = parts.reduce((s, t) => s + t.grams * t.qty, 0);
     const addBuy = (name, num, info) => hardware.push([name, num, info]);
     addBuy(
-      "Motor sin escobillas",
+      kit ? "XING2 2207 1855KV" : "Motor sin escobillas",
       n,
       "Patrón cuadrado " + motor + " mm · confirmar eje y base",
     );
     addBuy("Hélice CW", Math.ceil(n / 2), prop + " pulgadas · comercial");
     addBuy("Hélice CCW", Math.floor(n / 2), prop + " pulgadas · comercial");
     addBuy(
-      "Controladora de vuelo",
+      kit ? "Holybro Kakute H7 V2" : "Controladora de vuelo",
       1,
       n + " salidas · patrón " + fc + " mm M3",
     );
-    addBuy("Canal ESC", n, "Individual o integrado · dimensionar con el motor");
+    if (kit) {
+      addBuy(
+        "Tekko32 F4 4 en 1 50 A",
+        1,
+        "30.5 mm · verificar revisión, condensador y límite conjunto",
+      );
+      addBuy("GNSS con brújula", 1, "UART + I2C · comprobar alimentación");
+      addBuy(
+        "Avisador acústico",
+        1,
+        "Verificar compatibilidad con controladora",
+      );
+    } else
+      addBuy(
+        "Canal ESC",
+        n,
+        "Individual o integrado · dimensionar con el motor",
+      );
     addBuy("Distribución de energía", 1, "Puede estar integrada en el ESC");
     addBuy("Receptor y antena", 1, "Compatible con la emisora");
     addBuy(
       "Batería",
       1,
-      "Referencia 30 × 60 × 26 mm · confirmar dimensiones y compatibilidad",
+      kit
+        ? "Fullsend 6S 1550 mAh 150C · 39 × 77 × 46.5 mm nominal"
+        : "Referencia 30 × 60 × 26 mm · confirmar dimensiones y compatibilidad",
     );
     addBuy("Cinta de sujeción", 2, "Ancho máximo 14 mm · ranuras de 4 mm");
     addBuy(
@@ -356,8 +420,9 @@
       4,
       "Altura total de torre 25 mm con placas y cubierta aparte",
     );
-    const notice =
-      n === 3
+    const notice = kit
+      ? "Banco 6S · Nazgul F5 5.1 pulgadas. No usar M3×8 sin medir penetración. Verificar montaje, corriente y refrigeración."
+      : n === 3
         ? "Y3 con tres soportes fijos para medir encaje. El mecanismo de guiñada trasero y su adaptación no están incluidos."
         : "";
     if (n === 3)
@@ -859,6 +924,7 @@
   }
 
   root.BSP = {
+    reference,
     extrude,
     disk,
     rect,

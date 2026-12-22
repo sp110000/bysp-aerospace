@@ -273,9 +273,13 @@
         .join("\r\n")
     );
   }
-  function bundle(p, d, beds, project) {
+  function bundle(p, d, beds, project, extra = {}) {
     if (!beds.length) throw Error("Sin camas válidas");
-    const files = { "proyecto.json": project, "componentes.csv": csv(p, d) };
+    const files = {
+      ...extra,
+      "proyecto.json": project,
+      "componentes.csv": csv(p, d),
+    };
     for (let t of d.parts)
       files["piezas/" + t.id + "_" + t.qty + "x.stl"] = stl(origin(t.f));
     beds.forEach(

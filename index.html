@@ -27,6 +27,293 @@
           Guardar JSON</button
         ><button id="zip" class="primary">↓ ZIP · STL + 3MF</button>
       </div>
+      <details id="ops" class="panel">
+        <summary>V10 · Simulación, telemetría e inventario</summary>
+        <style>
+          #ops {
+            overflow-wrap: anywhere;
+          }
+          #ops .cards {
+            display: grid;
+            grid-template-columns: repeat(
+              auto-fit,
+              minmax(min(100%, 320px), 1fr)
+            );
+            gap: 18px;
+          }
+          #ops article {
+            min-width: 0;
+            background: #0e1725;
+            padding: 16px;
+            border-radius: 12px;
+          }
+          #ops select,
+          #ops input:not([type="range"]) {
+            width: 58%;
+            min-width: 0;
+          }
+          #ops pre {
+            white-space: pre-wrap;
+            color: #8fd6ff;
+            line-height: 1.6;
+          }
+          #ops table {
+            font-size: 13px;
+            border-spacing: 12px 6px;
+            white-space: nowrap;
+            text-align: left;
+          }
+          #ops .scroll {
+            overflow: auto;
+            max-height: 255px;
+          }
+          #ops button {
+            margin: 6px 0;
+          }
+          #ops svg {
+            display: block;
+            width: 100%;
+            background: #080e17;
+            border-radius: 8px;
+          }
+        </style>
+        <p id="opsMessage" role="status" style="color: #ffc97c"></p>
+        <div class="cards">
+          <article>
+            <h3>01 · Telemetría</h3>
+            <p>
+              Reproduce capturas SITL de ArduCopter genérico en tierra. El
+              simulador se ejecuta por separado. El CSV importado se guarda en
+              el proyecto.
+            </p>
+            <button id="simNormal">SITL normal</button>
+            <button id="simLoss">SITL sin GPS</button>
+            <button id="importLog">Importar CSV</button>
+            <input hidden id="logFile" type="file" accept=".csv,text/csv" />
+            <p>Formato decimal con punto · máximo 400 kB</p>
+            <code>time_s,voltage_v,current_a,gps_fix,armed</code>
+            <div hidden id="logPanel">
+              <h4 id="logName"></h4>
+              <label
+                >Gráfica<select id="series">
+                  <option value="gps">GPS · tipo de posición</option>
+                  <option value="v">Voltaje · V</option>
+                  <option value="a">Corriente · A</option>
+                  <option value="w">Potencia · W</option>
+                  <option value="armed">Armado · 0/1</option>
+                </select></label
+              >
+              <svg
+                viewBox="0 0 340 144"
+                role="img"
+                aria-label="Telemetría en función del tiempo"
+              >
+                <path stroke="#25415a" d="M42 18H332M42 68H332M42 118H332" />
+                <path
+                  id="plotLine"
+                  stroke="#53d7ca"
+                  fill="none"
+                  stroke-width="2"
+                />
+                <path id="cursorLine" stroke="#ffc97c" />
+                <g fill="#bfd0df" font-size="10">
+                  <text id="plotHigh" x="2" y="21" />
+                  <text id="plotLow" x="2" y="120" />
+                  <text id="plotStart" x="42" y="137" />
+                  <text id="plotEnd" x="332" y="137" text-anchor="end" />
+                </g>
+              </svg>
+              <input
+                type="range"
+                min="0"
+                id="sampleIndex"
+                aria-label="Muestra de telemetría"
+              />
+              <button id="playLog">Reproducir</button>
+              <button id="saveLog">↓ CSV visible</button>
+              <button id="restoreLog" hidden>Volver al importado</button>
+              <pre id="reading"></pre>
+              <pre id="summaryLog"></pre>
+            </div>
+          </article>
+          <article>
+            <h3>02 · Inventario del proyecto</h3>
+            <p>
+              Una serie por pieza. Las altas quedan en revisión. Los duplicados
+              de proyecto empiezan sin existencias.
+            </p>
+            <form id="partAdd">
+              <label>Componente<select id="stockCode"></select></label>
+              <label>Origen<select id="stockOrigin"></select></label>
+              <label
+                >Serie<input
+                  id="serial"
+                  required
+                  maxlength="40"
+                  placeholder="CO-0001"
+              /></label>
+              <label
+                >Lote<input
+                  id="batch"
+                  required
+                  maxlength="40"
+                  placeholder="L-01"
+              /></label>
+              <label
+                >Responsable y nota<input id="intake" required maxlength="100"
+              /></label>
+              <button class="primary">Registrar pieza</button>
+            </form>
+            <small
+              >Serie, lote y unidad admiten letras A–Z, números, guion, punto y
+              guion bajo.</small
+            >
+            <h3>03 · Trazabilidad</h3>
+            <label
+              >Buscar<input
+                type="search"
+                id="stockFilter"
+                placeholder="Serie, lote o unidad"
+            /></label>
+            <label>Serie<select id="stockPick"></select></label>
+            <pre
+              id="historyStock"
+              style="max-height: 190px; overflow: auto"
+            ></pre>
+            <form id="stockMove" hidden>
+              <label>Nuevo estado<select id="nextState"></select></label>
+              <label id="unitLine"
+                >Unidad destino<input
+                  id="unit"
+                  maxlength="40"
+                  placeholder="X4-001"
+              /></label>
+              <label
+                >Responsable y nota<input
+                  id="movement"
+                  required
+                  maxlength="100"
+              /></label>
+              <button>Registrar movimiento</button>
+            </form>
+          </article>
+        </div>
+        <div class="line">
+          <h3>Necesidades del lote</h3>
+          <button id="opsExport">↓ ZIP de operaciones</button>
+        </div>
+        <p id="stockSummary"></p>
+        <div class="scroll" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Pieza</th>
+                <th>Necesarias</th>
+                <th>Disponibles</th>
+                <th>Instaladas</th>
+                <th>Faltan</th>
+              </tr>
+            </thead>
+            <tbody id="stockRows"></tbody>
+          </table>
+        </div>
+      </details>
+      <details class="panel" id="drive">
+        <summary>Propulsión, electrónica y bobinado</summary>
+        <p>
+          Estudio de banco X4, X6 y X8. El perfil crea otro proyecto y conserva
+          el original.
+        </p>
+        <button id="kit" class="primary">＋ X4 · banco 6S</button>
+        <div id="driveBody">
+          <button id="resetDrive">Duplicar con ficha vacía</button>
+          <p id="driveNote"></p>
+          <div
+            id="driveFields"
+            style="
+              display: grid;
+              grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 290px), 1fr)
+              );
+              gap: 18px;
+            "
+          ></div>
+          <pre
+            id="driveReport"
+            role="status"
+            style="white-space: pre-wrap; color: #ffc97c; line-height: 1.6"
+          ></pre>
+          <section id="runs">
+            <h3>Historial de ensayos · <span id="runCount"></span></h3>
+            <p>
+              Usa un código distinto al cambiar hélice, batería, ESC,
+              instrumentación o condiciones ambientales. Registra solo
+              mediciones del mismo punto sostenido.
+            </p>
+            <div class="line">
+              <select id="roleRun" aria-label="Tipo de muestra"></select>
+              <button class="primary" id="recordRun">Guardar punto</button>
+              <button id="exportRuns">↓ CSV de ensayos</button>
+            </div>
+            <p role="status" id="runStatus" style="color: #ffc97c"></p>
+            <div id="runData" hidden>
+              <div class="line">
+                <label
+                  >Patrón<select id="refRun" style="width: 140px"></select
+                ></label>
+                <label
+                  >Propio<select id="testRun" style="width: 140px"></select
+                ></label>
+              </div>
+              <p id="deltaRun" role="status"></p>
+              <div
+                style="max-height: 320px; overflow: auto"
+                tabindex="0"
+                aria-label="Historial desplazable"
+              >
+                <table
+                  style="
+                    width: 100%;
+                    text-align: left;
+                    border-spacing: 12px 8px;
+                    white-space: nowrap;
+                  "
+                >
+                  <thead>
+                    <tr>
+                      <th>N.º</th>
+                      <th>Muestra</th>
+                      <th>Protocolo</th>
+                      <th>gf</th>
+                      <th>V</th>
+                      <th>A</th>
+                      <th>W</th>
+                      <th>gf/W</th>
+                      <th>Diseño</th>
+                      <th>Guardado UTC</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rowsRun"></tbody>
+                </table>
+              </div>
+              <pre
+                id="detailRun"
+                style="white-space: pre-wrap; overflow-wrap: anywhere"
+              ></pre>
+            </div>
+          </section>
+          <details>
+            <summary>Conexiones funcionales y útiles locales</summary>
+            <pre id="driveMap" style="white-space: pre-wrap"></pre>
+          </details>
+          <p>
+            El ZIP principal incluye 12 diseños STL de taller en banco/,
+            separados de las camas del chasis. Las evidencias son referencias
+            manuales. Repetir mediciones tras cualquier modificación.
+          </p>
+        </div>
+      </details>
       <div class="layout">
         <div class="workspace">
           <div class="viewport">
@@ -81,7 +368,7 @@
           <div id="status" role="status"></div>
         </div>
         <aside>
-          <div class="eyebrow">PROYECTO · V8.0.0</div>
+          <div class="eyebrow">PROYECTO · V10.0.0</div>
           <input id="title" aria-label="Nombre del proyecto" maxlength="64" />
           <div class="tabs">
             <button data-tab="design">Diseño</button
@@ -235,12 +522,16 @@
       </p>
     </main>
     <script src="earcut.min.js?v=800"></script>
-    <script src="model.js?v=800"></script>
-    <script src="export.js?v=800"></script>
+    <script src="model.js?v=900"></script>
+    <script src="export.js?v=900"></script>
     <script src="concept.js?v=800"></script>
     <script src="livery.js?v=800"></script>
     <script src="lab.js?v=800"></script>
     <script src="view.js?v=800"></script>
-    <script src="studio.js?v=800"></script>
+    <script src="power.js?v=910"></script>
+    <script src="trials.js?v=910"></script>
+    <script src="operations.js?v=1000"></script>
+    <script src="ops-ui.js?v=1000"></script>
+    <script src="studio.js?v=1000"></script>
   </body>
 </html>

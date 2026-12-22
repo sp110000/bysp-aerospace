@@ -5,7 +5,7 @@ const $ = (s) => document.querySelector(s),
 const schema = {
   geometry: [
     ["span", "Diámetro entre motores · mm", 230, 620, 1],
-    ["prop", "Hélice · pulgadas", 3, 12, 0.5],
+    ["prop", "Hélice · pulgadas", 3, 12, 0.1],
     ["width", "Ancho del brazo · mm", 16, 23, 1],
     ["thick", "Espesor de brazo · mm", 5, 12, 0.5],
     ["plate", "Espesor de placas · mm", 2.5, 6, 0.5],
@@ -62,12 +62,20 @@ function fieldsFor(n) {
 }
 const fresh = (i = 1) => ({
   ...BSP.defaults,
+  kit: false,
+  power: {},
+  trials: [],
+  ops: { items: [] },
   records: [],
   name: "Proyecto " + i,
 });
 function valid(p) {
   return (
     p &&
+    Ops.valid(p.ops) &&
+    Power.valid(p.power) &&
+    Trials.valid(p.trials) &&
+    (p.kit === undefined || typeof p.kit === "boolean") &&
     Number.isInteger(p.n) &&
     Object.hasOwn(BSP.families, p.n) &&
     typeof p.name === "string" &&
@@ -89,7 +97,8 @@ function valid(p) {
           : Number.isFinite(p[k]) &&
             p[k] >= min &&
             p[k] <= max &&
-            Number.isInteger((p[k] - min) / step),
+            Math.abs((p[k] - min) / step - Math.round((p[k] - min) / step)) <
+              1e-8,
       )
   );
 }
@@ -123,6 +132,7 @@ function save() {
   try {
     localStorage.setItem("bsp.drones.2", JSON.stringify(db));
     $("#saved").textContent = "✓ Guardado local";
+    return true;
   } catch {
     $("#saved").textContent = "Sin guardar · exporta JSON";
   }
@@ -327,7 +337,7 @@ function download(name, b) {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 function project() {
-  return JSON.stringify({ version: 4, drone: p }, null, 2);
+  return JSON.stringify({ version: 7, drone: p }, null, 2);
 }
 function update() {
   d = BSP.design(p);
@@ -343,6 +353,7 @@ function update() {
   $("#dimension").textContent = d.dimension;
   $("#family").textContent = d.title;
   renderBench();
+  renderDrive();
 
   $("#notice").textContent = d.notice || "";
   $("#notice").hidden = !d.notice;
@@ -425,10 +436,12 @@ function update() {
     }),
   );
   scene();
+  refreshOps();
   lab.refresh(p, d, beds, db.i);
   save();
 }
 function select(i) {
+  $("#roleRun").selectedIndex = 0;
   db.i = i;
   p = db.projects[i];
   p.reach ??= 84;
@@ -451,7 +464,11 @@ $("#new").onclick = () => {
   $("#title").select();
 };
 $("#copy").onclick = () =>
-  add({ ...structuredClone(p), name: p.name.slice(0, 56) + " · copia" });
+  add({
+    ...structuredClone(p),
+    ops: { items: [] },
+    name: p.name.slice(0, 56) + " · copia",
+  });
 $("#projects").onchange = (e) => select(+e.target.value);
 $("#title").oninput = (e) => {
   p.name = e.target.value;
@@ -471,7 +488,11 @@ $("#zip").onclick = () => {
   if (!d.errors.length)
     download(
       "BySP-" + d.code + "-" + p.span + "mm.zip",
-      Output.bundle(p, d, beds, project()),
+      Output.bundle(p, d, beds, project(), {
+        ...Power.files(p),
+        ...Trials.files(p),
+        ...Ops.files(p, d),
+      }),
     );
 };
 $("#import").onclick = () => $("#file").click();
@@ -479,9 +500,10 @@ $("#file").onchange = async (e) => {
   let f = e.target.files[0];
   if (!f) return;
   try {
-    if (f.size > 100000) throw Error();
+    if (f.size > 8000000) throw Error();
     let o = JSON.parse(await f.text());
-    if (![2, 3, 4].includes(o.version) || !valid(o.drone)) throw Error();
+    if (![2, 3, 4, 5, 6, 7].includes(o.version) || !valid(o.drone))
+      throw Error();
     add(
       Object.fromEntries(
         Object.keys(fresh()).map((k) => [k, o.drone[k] ?? fresh()[k]]),
@@ -489,7 +511,7 @@ $("#file").onchange = async (e) => {
     );
   } catch {
     alert(
-      "Se requiere un proyecto JSON de drones V2, V3 o V4. Para piezas V1 abre el taller anterior.",
+      "Se requiere un proyecto JSON de drones V2, V3, V4, V5, V6 o V7. Para piezas V1 abre el taller anterior.",
     );
   } finally {
     e.target.value = "";
@@ -625,6 +647,170 @@ $("#clean").onclick = () => {
     cleanRecords(true);
 };
 
+$("#resetDrive").onclick = () =>
+  add({
+    ...structuredClone(p),
+    ops: { items: [] },
+    power: {},
+    name: p.name.slice(0, 45) + " · nuevo ensayo",
+  });
+$("#kit").onclick = () => {
+  add({
+    ...fresh(),
+    name: "X4 · Integración 6S",
+    kit: true,
+    prop: 5.1,
+    leg: 65,
+  });
+  setMode("full");
+};
+for (const [title, rows] of Object.entries(Power.groups)) {
+  const block = document.createElement("div");
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+  block.append(heading);
+  for (const field of rows) {
+    const [k, label, integer] = field;
+    const line = document.createElement("label"),
+      input = document.createElement("input");
+    input.id = "drive-" + k;
+    if (Power.ok(field, "")) {
+      input.maxLength = 160;
+      input.style.width = "46%";
+      input.placeholder = "Referencia";
+    } else {
+      input.type = "number";
+      input.step = integer ? "1" : "any";
+    }
+    input.oninput = () => {
+      const v =
+        input.type === "number" ? input.valueAsNumber : input.value.trim();
+      p.power ??= {};
+      p.power.geometry = Power.signature(p);
+      const accept = input.value !== "" && Power.ok(field, v);
+      if (accept) p.power[k] = v;
+      else delete p.power[k];
+      input.setCustomValidity(
+        !accept && input.value ? "Dato fuera de rango" : "",
+      );
+      input.style.outline = accept || !input.value ? "" : "2px solid orange";
+      $("#driveReport").textContent = Power.report(p);
+      save();
+    };
+    line.append(label, input);
+    block.append(line);
+  }
+  $("#driveFields").append(block);
+}
+for (const role of Trials.roles) $("#roleRun").add(new Option(role, role));
+function compareRuns() {
+  const rows = p.trials || [];
+  const pick = (id) => ($(id).value === "" ? null : rows[Number($(id).value)]);
+  $("#deltaRun").textContent = Trials.compare(
+    pick("#refRun"),
+    pick("#testRun"),
+  );
+}
+$("#refRun").onchange = $("#testRun").onchange = compareRuns;
+function historyRuns() {
+  const rows = p.trials || [];
+  $("#runStatus").textContent = "";
+  $("#detailRun").textContent = "";
+  $("#runCount").textContent = rows.length + " / " + Trials.limit;
+  $("#exportRuns").disabled = !rows.length;
+  $("#recordRun").disabled = Power.stale(p);
+  $("#runData").hidden = !rows.length;
+  const body = $("#rowsRun");
+  body.replaceChildren();
+  $("#refRun").replaceChildren();
+  $("#testRun").replaceChildren();
+  const signature = Power.signature(p);
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const r = rows[i],
+      x = r.data,
+      m = Trials.metrics(r),
+      current = x.geometry === signature;
+    const tr = body.insertRow();
+    const detail = btn("#" + (i + 1), () => {
+      $("#detailRun").textContent = [
+        "#" + (i + 1) + " · " + r.role,
+        "Diseño · " + x.geometry,
+        ...Power.fields
+          .filter(([k]) => x[k] != null)
+          .map(([k, label]) => label + " — " + x[k]),
+      ].join("\n");
+    });
+    tr.insertCell().append(detail);
+    for (const v of [
+      r.role,
+      x.protocol,
+      x.thrust,
+      x.volts,
+      x.amps,
+      +m.watts.toPrecision(6),
+      +m.yield.toPrecision(5),
+      current ? "Actual" : "Anterior",
+      r.at,
+    ])
+      tr.insertCell().textContent = v;
+    if (current)
+      $(r.role === Trials.roles[0] ? "#refRun" : "#testRun").add(
+        new Option("#" + (i + 1) + " · " + x.protocol, String(i)),
+      );
+  }
+  compareRuns();
+}
+$("#recordRun").onclick = () => {
+  try {
+    if (document.querySelector("#driveFields input:invalid"))
+      throw Error("Corrige los campos marcados antes de guardar.");
+    const row = Trials.capture(p, $("#roleRun").value);
+    (p.trials ??= []).push(row);
+    const stored = save();
+    historyRuns();
+    $("#runStatus").textContent = stored
+      ? "Punto guardado. Pulsa su número para ver la ficha."
+      : "Punto en memoria. Exporta JSON antes de cerrar.";
+  } catch (e) {
+    $("#runStatus").textContent = e.message;
+  }
+};
+$("#exportRuns").onclick = () =>
+  download(
+    "BySP-" + d.code + "-ensayos.csv",
+    new Blob([Trials.csv(p)], { type: "text/csv;charset=utf-8" }),
+  );
+
+function renderDrive() {
+  $("#driveBody").hidden = !Power.supported(p);
+  if (!Power.supported(p)) return;
+  historyRuns();
+  for (const [k] of Power.fields) {
+    const el = $("#drive-" + k);
+    el.setCustomValidity("");
+    el.disabled = Power.stale(p);
+    el.value = p.power?.[k] ?? "";
+    el.style.outline = "";
+  }
+  $("#driveNote").textContent = BSP.reference(p)
+    ? "Candidato X4 · XING2 2207 1855KV / Nazgul F5 / Kakute H7 V2 / Tekko32 F4 50A / Fullsend 6S 1550. M3×8 sobresale " +
+      (8 - p.thick).toFixed(1) +
+      " mm sin arandela. Verificar rosca y distancia al cobre. Faltan curvas del conjunto."
+    : "Configuración genérica · registrar el mismo punto de ensayo por rotor. Revisar la capacidad simultánea de todos los canales.";
+  $("#driveReport").textContent = Power.report(p);
+  $("#driveMap").textContent =
+    Power.wiring(p).replaceAll(";", "  →  ") +
+    "\n\n" +
+    Power.tooling(p)
+      .map((t) => t.id + "  " + t.label + " × " + t.qty)
+      .join("\n");
+}
+const refreshOps = operationsUI(
+  () => p,
+  () => d,
+  save,
+  download,
+);
 const lab = workbench(view, download, (snapshot) => {
   const q = { ...p, ...snapshot };
   if (!valid(q)) return false;
