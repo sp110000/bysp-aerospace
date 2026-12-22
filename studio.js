@@ -25,15 +25,55 @@ const schema = {
     ["qty", "Drones por lote", 1, 100, 1],
   ],
 };
+function fieldsFor(n) {
+  const special = n === 1 || BSP.isWing(n);
+  let geometry = schema.geometry;
+  if (n === 3)
+    geometry = [
+      ["span", "Diámetro del círculo de ejes · mm", 230, 620, 1],
+      ...geometry.slice(1),
+    ];
+  if (special) {
+    geometry =
+      n === 1
+        ? [
+            ["span", "Rotor principal · mm", 190, 310, 2],
+            ["prop", "Rotor de cola · pulgadas", 1.5, 3.5, 0.5],
+          ]
+        : [
+            ["span", "Envergadura · mm", 300, 600, 2],
+            [
+              "prop",
+              n === 5 ? "Hélices · pulgadas" : "Hélice delantera · pulgadas",
+              2,
+              6,
+              0.5,
+            ],
+          ];
+    if (n === 5)
+      geometry.push(["reach", "Centro del brazo al rotor · mm", 70, 100, 1]);
+    geometry.push(["plate", "Espesor de piezas · mm", 2.5, 6, 0.5]);
+  }
+  return {
+    geometry,
+    fix: special ? schema.fix.filter((f) => f[0] !== "fc") : schema.fix,
+    printer: schema.printer,
+  };
+}
 const fresh = (i = 1) => ({ ...BSP.defaults, name: "Proyecto " + i });
 function valid(p) {
   return (
     p &&
-    [4, 6, 8].includes(p.n) &&
+    [1, 2, 3, 4, 5, 6, 8].includes(p.n) &&
     typeof p.name === "string" &&
     p.name.length <= 64 &&
-    Object.values(schema)
-      .flat()
+    [
+      ...Object.values(fieldsFor(p.n)).flat(),
+      ...schema.geometry.slice(2),
+      ...schema.fix,
+      ["reach", "", 70, 100, 1],
+    ]
+      .filter(([k]) => p[k] !== undefined || k !== "reach" || p.n === 5)
       .every(([k, , min, max, step]) =>
         Array.isArray(min)
           ? min.includes(p[k])
@@ -78,7 +118,7 @@ function btn(text, action) {
 }
 function controls() {
   $("#title").value = p.name;
-  for (const [group, fields] of Object.entries(schema)) {
+  for (const [group, fields] of Object.entries(fieldsFor(p.n))) {
     let box = $("#" + group);
     box.replaceChildren();
     for (const [k, text, min, max, step] of fields) {
@@ -121,14 +161,26 @@ function controls() {
     }
   }
 }
-for (let n of [4, 6, 8]) {
+const glyph = {
+  1: '<path d="M-14 7h20l13-9 5-1v6L7 10h-22q-13-1-5-9l6-5H0l6 11M-7-4v-9m-17 0h34M-14 10l-2 5m14-5 2 5m-20 0H4"/><circle cx="21" cy="0" r="5"/>',
+  2: '<path d="M-3-13q3-12 6 0l1 7 20 6v5L4 3l-2 11 7 3v3H-9v-3l7-3-2-11-20 2V0l20-6Z"/>',
+};
+glyph[5] =
+  glyph[2] +
+  '<path d="M-15-11v22m30-22v22"/>' +
+  [-15, 15]
+    .flatMap((x) =>
+      [-11, 11].map((y) => '<circle cx="' + x + '" cy="' + y + '" r="4"/>'),
+    )
+    .join("");
+for (let n of [1, 3, 4, 6, 8, 2, 5]) {
   let b = btn("X" + n, () => {
     if (p.n === n) return;
     p.n = n;
     [p.span, p.prop] = BSP.presets[n];
     controls();
     mode = "full";
-    view.home();
+    view.home(false, p.n);
     update();
   });
   b.dataset.n = n;
@@ -149,12 +201,20 @@ for (let n of [4, 6, 8]) {
       y +
       '" r="5" fill="#132436"/>';
   }
-  b.innerHTML = svg + '<circle r="6" fill="currentColor"/></svg>X' + n;
+  if (glyph[n]) svg = svg.slice(0, svg.indexOf(">") + 1) + glyph[n];
+  else svg += '<circle r="6" fill="currentColor"/>';
+  b.innerHTML =
+    svg +
+    "</svg>" +
+    ({ 1: "Rotor único", 2: "Ala fija", 3: "Tricóptero", 5: "VTOL" }[n] ||
+      "X" + n);
+  b.title = BSP.families[n][0];
+  b.setAttribute("aria-label", b.title);
   $("#types").append(b);
 }
 function scene() {
   $("#hint").textContent = "Arrastra para girar · Pellizca para ampliar";
-  let label = "X" + p.n + " / " + p.span + " mm";
+  let label = d.code + " / " + p.span + " mm";
   if (mode === "bed" && beds[idx]) {
     const list = beds[idx].list.map((t) => ({
       ...d.parts.find((o) => o.id === t.id),
@@ -209,7 +269,7 @@ function scene() {
 function setMode(m, i = 0) {
   mode = m;
   idx = i;
-  view.home(m === "bed");
+  view.home(m === "bed", m === "single" ? 0 : p.n);
   scene();
 }
 function tab(k) {
@@ -228,7 +288,7 @@ function download(name, b) {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 function project() {
-  return JSON.stringify({ version: 2, drone: p }, null, 2);
+  return JSON.stringify({ version: 3, drone: p }, null, 2);
 }
 function update() {
   d = BSP.design(p);
@@ -240,7 +300,14 @@ function update() {
   $("#spanStat").textContent = p.span + " mm";
   $("#mass").textContent = d.grams.toFixed(1) + " g";
   $("#cost").textContent = money((d.grams * p.price) / 1000);
-  $("#count").textContent = 3 + 2 * p.n;
+  $("#count").textContent = d.parts.reduce((s, t) => s + t.qty, 0);
+  $("#dimension").textContent = d.dimension;
+  $("#family").textContent = d.title;
+  $("#notice").textContent = d.notice || "";
+  $("#notice").hidden = !d.notice;
+  $("#guide").textContent = (d.steps || []).join(" ");
+  $("#guide").hidden = !d.steps;
+
   $("#total").textContent =
     "Lote × " +
     p.qty +
@@ -258,11 +325,13 @@ function update() {
         (beds.length === 1 ? " cama" : " camas") +
         " por dron · " +
         p.material) +
-    " · Separación entre hélices " +
-    d.gap.toFixed(1) +
-    " mm · Al cuerpo " +
-    d.body.toFixed(1) +
-    " mm";
+    (d.metric
+      ? " · " + d.metric
+      : " · Separación entre hélices " +
+        d.gap.toFixed(1) +
+        " mm · Al cuerpo " +
+        d.body.toFixed(1) +
+        " mm");
   $("#beds").replaceChildren(
     ...beds.map((bed, i) =>
       btn("Ver cama " + (i + 1) + " · " + bed.list.length + " piezas", () => {
@@ -299,7 +368,7 @@ function update() {
         " g / unidad</small>";
       let stl = btn("↓ STL", () =>
         download(
-          "X" + p.n + "-" + t.id + "-" + t.qty + "x.stl",
+          d.code + "-" + t.id + "-" + t.qty + "x.stl",
           new Blob([Output.stl(Output.origin(t.f))], { type: "model/stl" }),
         ),
       );
@@ -320,12 +389,13 @@ function update() {
 function select(i) {
   db.i = i;
   p = db.projects[i];
+  if (p.reach == null) p.reach = 84;
   $("#projects").replaceChildren(
     ...db.projects.map((v, i) => new Option(v.name || "Sin título", i)),
   );
   $("#projects").value = i;
   mode = "full";
-  view.home();
+  view.home(false, p.n);
   tab("design");
   controls();
   update();
@@ -347,18 +417,18 @@ $("#title").oninput = (e) => {
 };
 $("#json").onclick = () =>
   download(
-    "BySP-X" + p.n + ".json",
+    "BySP-" + d.code + ".json",
     new Blob([project()], { type: "application/json" }),
   );
 $("#csv").onclick = () =>
   download(
-    "BySP-X" + p.n + ".csv",
+    "BySP-" + d.code + ".csv",
     new Blob([Output.csv(p, d)], { type: "text/csv" }),
   );
 $("#zip").onclick = () => {
   if (!d.errors.length)
     download(
-      "BySP-X" + p.n + "-" + p.span + "mm.zip",
+      "BySP-" + d.code + "-" + p.span + "mm.zip",
       Output.bundle(p, d, beds, project()),
     );
 };
@@ -369,11 +439,15 @@ $("#file").onchange = async (e) => {
   try {
     if (f.size > 100000) throw Error();
     let o = JSON.parse(await f.text());
-    if (o.version !== 2 || !valid(o.drone)) throw Error();
-    add(Object.fromEntries(Object.keys(fresh()).map((k) => [k, o.drone[k]])));
+    if (![2, 3].includes(o.version) || !valid(o.drone)) throw Error();
+    add(
+      Object.fromEntries(
+        Object.keys(fresh()).map((k) => [k, o.drone[k] ?? fresh()[k]]),
+      ),
+    );
   } catch {
     alert(
-      "Se requiere un proyecto JSON de drones V2. Para piezas V1 abre el taller anterior.",
+      "Se requiere un proyecto JSON de drones V2 o V3. Para piezas V1 abre el taller anterior.",
     );
   } finally {
     e.target.value = "";
@@ -391,7 +465,7 @@ document.querySelectorAll("[data-view]").forEach(
 );
 $("#minus").onclick = () => view.zoom(0.8);
 $("#plus").onclick = () => view.zoom(1.25);
-$("#home").onclick = () => view.home();
+$("#home").onclick = () => view.home(false, p.n);
 $("#top").onclick = () => view.home(true);
 select(db.i);
 if ("serviceWorker" in navigator)

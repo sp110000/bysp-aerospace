@@ -51,7 +51,9 @@
             </div>
           </div>
           <div class="stats">
-            <div>Entre motores<b id="spanStat"></b></div>
+            <div>
+              <span id="dimension">Entre motores</span><b id="spanStat"></b>
+            </div>
             <div>Masa impresa<b id="mass"></b></div>
             <div>Material por dron<b id="cost"></b></div>
             <div>Piezas por dron<b id="count"></b></div>
@@ -59,7 +61,7 @@
           <div id="status" role="status"></div>
         </div>
         <aside>
-          <div class="eyebrow">PROYECTO · V2</div>
+          <div class="eyebrow">PROYECTO · V3</div>
           <input id="title" aria-label="Nombre del proyecto" maxlength="64" />
           <div class="tabs">
             <button data-tab="design">Diseño</button
@@ -67,8 +69,9 @@
             ><button data-tab="bom">Comprar</button>
           </div>
           <section id="design">
-            <h3>Configuración</h3>
+            <h3 id="family">Configuración</h3>
             <div id="types"></div>
+            <p id="notice" hidden></p>
             <div id="geometry"></div>
             <details>
               <summary>Montajes y tolerancias</summary>
@@ -100,11 +103,12 @@
       <details class="panel">
         <summary>Cómo preparar la impresión y verificar el montaje</summary>
         <p>
-          1. Elige el número de rotores y confirma las medidas de tus
-          componentes reales. Las hélices, motores, batería y electrónica en la
-          vista 3D son representaciones de referencia. Los patrones de motor son
-          cuadrados y la torre usa M3. No se simula el cableado.
+          1. Elige el tipo de aeronave y confirma las medidas de tus componentes
+          reales. Las hélices, motores, batería y electrónica en la vista 3D son
+          representaciones de referencia. Los patrones de motor son cuadrados.
+          La torre de los multirrotores usa M3. No se simula el cableado.
         </p>
+        <p id="guide" hidden></p>
         <p>
           2. Ajusta el volumen útil de tu impresora, la holgura de los orificios
           y el precio del material. Los valores de densidad son aproximados y el
@@ -114,7 +118,7 @@
         <p>
           3. Descarga el ZIP. Importa al 100 % en milímetros las camas completas
           (3MF o STL) o los archivos individuales, sin duplicarlos. Prueba
-          primero un brazo y revisa el ajuste con la tornillería y el motor. El
+          primero una pieza y revisa el ajuste con la tornillería y el motor. El
           ZIP incluye las instrucciones de presentación en banco.
         </p>
         <p>

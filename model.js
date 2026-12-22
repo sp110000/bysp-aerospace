@@ -78,9 +78,18 @@
     ];
   };
   const vol = (f) => f.reduce((v, t) => v + (normal(t)[2] * t[0][2]) / 2, 0);
-  const presets = { 4: [310, 6], 6: [380, 6], 8: [440, 6] };
+  const presets = {
+    1: [260, 2],
+    2: [380, 4],
+    3: [310, 6],
+    5: [400, 3.5],
+    4: [310, 6],
+    6: [380, 6],
+    8: [440, 6],
+  };
   const defaults = {
     n: 4,
+    reach: 84,
     span: 310,
     prop: 6,
     width: 21,
@@ -97,7 +106,7 @@
     price: 80000,
     qty: 1,
   };
-  function design(p) {
+  function radial(p) {
     const { n, span, prop, width, thick, plate, leg, motor, fc, play } = p,
       R = span / 2,
       D = prop * 25.4,
@@ -289,8 +298,8 @@
       n,
       "Patrón cuadrado " + motor + " mm · confirmar eje y base",
     );
-    addBuy("Hélice CW", n / 2, prop + " pulgadas · comercial");
-    addBuy("Hélice CCW", n / 2, prop + " pulgadas · comercial");
+    addBuy("Hélice CW", Math.ceil(n / 2), prop + " pulgadas · comercial");
+    addBuy("Hélice CCW", Math.floor(n / 2), prop + " pulgadas · comercial");
     addBuy(
       "Controladora de vuelo",
       1,
@@ -343,9 +352,517 @@
       4,
       "Altura total de torre 25 mm con placas y cubierta aparte",
     );
-    return { parts, hardware, items, grams, errors, gap, body, D };
+    const notice =
+      n === 3
+        ? "Y3 con tres soportes fijos para medir encaje. El mecanismo de guiñada trasero y su adaptación no están incluidos."
+        : "";
+    if (n === 3)
+      addBuy(
+        "Mecanismo de guiñada",
+        1,
+        "Requiere un soporte trasero adaptado y servo. Los sentidos de hélice son ilustrativos.",
+      );
+    return {
+      parts,
+      hardware,
+      items,
+      grams,
+      errors,
+      gap,
+      body,
+      D,
+      notice,
+      dimension: n === 3 ? "Círculo de ejes" : "Entre motores",
+    };
   }
-  root.BSP = { defaults, presets, design, bounds, normal, move, vol };
+  const families = {
+    1: ["Rotor único", "H1"],
+    2: ["Ala fija", "AF"],
+    3: ["Tricóptero", "Y3"],
+    4: ["Cuadricóptero", "X4"],
+    5: ["Híbrido VTOL", "VTOL"],
+    6: ["Hexacóptero", "X6"],
+    8: ["Octocóptero", "X8"],
+  };
+  const isWing = (n) => n === 2 || n === 5;
+  function design(p) {
+    let d = isWing(p.n) || p.n === 1 ? airframe(p) : radial(p);
+    d.title = families[p.n][0];
+    d.code = families[p.n][1];
+    return d;
+  }
+  function airframe(p) {
+    const parts = [],
+      items = [],
+      hardware = [],
+      errors = [],
+      steps = [];
+    const { n, span, plate: t, play, motor, prop } = p;
+    const vtol = n === 5,
+      heli = n === 1,
+      D = prop * 25.4;
+    const bolt = (x, y) => disk((3 + play) / 2, x, y, 24, 0.021);
+    const motorHoles = (y = 0) => [
+      disk(3.6, 0, y),
+      ...[-1, 1].flatMap((a) =>
+        [-1, 1].map((b) =>
+          disk(
+            ((motor === 12 ? 2 : 3) + play) / 2,
+            (a * motor) / 2,
+            y + (b * motor) / 2,
+            20,
+            0.063,
+          ),
+        ),
+      ),
+    ];
+    const palette = [
+      "#6aa9fa",
+      "#b2deff",
+      "#87c6ff",
+      "#4d8dda",
+      "#76baff",
+      "#4d9afe",
+      "#6baffa",
+      "#b2deff",
+    ];
+    function part(label, f, qty = 1) {
+      const color = palette[parts.length % palette.length],
+        id = String(parts.length + 1).padStart(2, "0");
+      const obj = { label, f, qty, id, color, ...bounds(f), volume: vol(f) };
+      parts.push(obj);
+      return obj;
+    }
+    const orient = (f, axis) =>
+      !axis
+        ? f
+        : f.map((tri) =>
+            tri.map(([x, y, z]) => (axis === "side" ? [z, x, y] : [x, -z, y])),
+          );
+    function put(obj, x, y, z, explode, axis, angle = 0) {
+      items.push({
+        id: obj.id,
+        color: obj.color,
+        f: move(orient(obj.f, axis), x, y, z, angle),
+        explode,
+      });
+    }
+    function ref(f, x, y, z, color, ex = 1, axis, angle = 0) {
+      put({ id: "buy", color, f }, x, y, z, ex, axis, angle);
+    }
+    function rotor(x, y, z, diam, axis, angle, rad = 11, h = 18) {
+      const a =
+        axis === "side" ? [h, 0, 0] : axis === "nose" ? [0, -h, 0] : [0, 0, h];
+      ref(extrude(disk(rad), h), x, y, z, "#243d5d", 1, axis);
+      ref(
+        extrude(disk(rad + 0.6), h * 0.25),
+        x + a[0] * 0.55,
+        y + a[1] * 0.55,
+        z + a[2] * 0.55,
+        "#f4a853",
+        1,
+        axis,
+      );
+      const r = diam / 2,
+        b = Math.min(8, diam * 0.053);
+      const shape = extrude(
+        [
+          [-r, -b * 0.4],
+          [-r + 3, -b],
+          [-4, -b * 0.45],
+          [r - 4, -b * 0.8],
+          [r, b * 0.4],
+          [r - 3, b],
+          [4, b * 0.45],
+          [-r + 4, b * 0.8],
+        ],
+        2,
+      );
+      ref(
+        move(shape, 0, 0, 0, angle),
+        x + a[0],
+        y + a[1],
+        z + a[2],
+        axis ? "#4caaff" : "#91c1ed",
+        2,
+        axis,
+      );
+      ref(
+        extrude(disk(rad * 0.48), 5),
+        x + a[0],
+        y + a[1],
+        z + a[2],
+        "#deeaff",
+        2,
+        axis,
+      );
+    }
+    let metric, notice, dimension;
+    if (heli) {
+      dimension = "Rotor principal";
+      const tail = span / 2 + 42,
+        side = t + 15;
+      const cabin = [
+        [-67, 0],
+        [-54, -12],
+        [43, -12],
+        [62, 0],
+        [62, 20],
+        [31, 33],
+        [-23, 33],
+        [-58, 22],
+        [-67, 10],
+      ];
+      const holes = [
+        [-41, 0],
+        [26, 0],
+        [33, 12],
+        [51, 12],
+        [-18, 26],
+        [18, 26],
+      ];
+      const sidewall = part(
+        "Costado de cabina",
+        extrude(cabin, t, [
+          ...holes.map((pt) => bolt(...pt)),
+          rect(28, 12, -31, 13, 3),
+          rect(22, 12, 2, 13, 3),
+        ]),
+        2,
+      );
+      const skid = part(
+        "Patín lateral",
+        extrude(
+          [
+            [-64, -32],
+            [-55, -37],
+            [57, -37],
+            [57, -31],
+            [38, -31],
+            [31, 4],
+            [21, 4],
+            [30, -31],
+            [-43, -31],
+            [-36, 4],
+            [-46, 4],
+            [-51, -31],
+            [-56, -31],
+            [-64, -26],
+          ],
+          t,
+          [bolt(-41, 0), bolt(26, 0)],
+        ),
+        2,
+      );
+      for (let s of [-1, 1]) {
+        put(sidewall, s === 1 ? 15 : -side, 0, 0, s * 0.5, "side");
+        put(skid, s === 1 ? side : -side - t, 0, 0, -1.4, "side");
+      }
+      const boom = part(
+        "Cola con deriva",
+        extrude(
+          [
+            [24, 4],
+            [tail - 15, 6],
+            [tail - 8, -7],
+            [tail + 9, -7],
+            [tail + 9, 39],
+            [tail + 1, 39],
+            [tail - 13, 17],
+            [24, 20],
+          ],
+          t,
+          [bolt(33, 12), bolt(51, 12), disk(3, tail, 13)],
+        ),
+      );
+      put(boom, -t / 2, 0, 0, 0.8, "side");
+      const bridge = part(
+        "Bancada superior",
+        extrude(rect(48, 48, 0, 0, 5), t, motorHoles()),
+      );
+      put(bridge, 0, 0, 33, 1.3);
+      for (const [y, z] of holes) {
+        const r = extrude(disk(3, 0, 0, 12), 30);
+        if (z !== 12) ref(r, -15, y, z, "#c3d3e2", 0, "side");
+        else
+          for (const x of [-15, t / 2])
+            ref(
+              extrude(disk(3, 0, 0, 12), 15 - t / 2),
+              x,
+              y,
+              z,
+              "#c3d3e2",
+              0,
+              "side",
+            );
+      }
+      rotor(0, 0, 33 + t, span, null, 0.28, 11, 26);
+      rotor(t / 2, tail, 13, prop * 25.4, "side", 1.05, 5, 10);
+      metric = "Cola a " + tail + " mm del eje";
+      if (tail - D / 2 - span / 2 < 5)
+        errors.push(
+          "Reduce el diámetro del rotor de cola para separar los discos proyectados.",
+        );
+      notice =
+        "Bancada de presentación. Cabezal, transmisión, rotor de cola y controles son referencias comerciales.";
+      hardware.push(
+        [
+          "Separador entre costados",
+          4,
+          "30 mm · dos inferiores y dos superiores",
+        ],
+        ["Separador de cola", 4, 15 - t / 2 + " mm · dos por unión"],
+        [
+          "Juego de fijaciones M3",
+          6,
+          "Dos patines, dos uniones de cola y dos de cabina",
+        ],
+        [
+          "Fijación de bancada",
+          1,
+          "Unión superficial de maqueta a los costados",
+        ],
+        [
+          "Conjunto de rotor principal",
+          1,
+          "Diámetro " + span + " mm · bancada cuadrada " + motor + " mm",
+        ],
+        [
+          "Rotor de cola y soporte lateral",
+          1,
+          "Diámetro ilustrativo " + D.toFixed(1) + " mm",
+        ],
+        [
+          "Cabezal y transmisión",
+          1,
+          "Pendiente de adaptación a componentes reales",
+        ],
+      );
+      steps.push(
+        "Colocar los costados 01 paralelos, con 30 mm interiores. Presentar un patín 02 al exterior de cada uno en las dos uniones inferiores.",
+        "Centrar 03 entre los costados mediante cuatro separadores de " +
+          (15 - t / 2) +
+          " mm. El orificio trasero es de referencia.",
+        "Centrar la bancada 04 sobre los bordes superiores en torno al eje principal. La unión de maqueta requiere fijación superficial independiente.",
+      );
+    } else {
+      dimension = "Envergadura";
+      const half = span / 2,
+        X = Math.round(span * 0.3),
+        reach = p.reach;
+      const rootHoles = [-1, 1].flatMap((s) =>
+        [-20, 20].map((y) => bolt(13 * s, y)),
+      );
+      const base = part(
+        "Fuselaje central",
+        extrude(rect(50, 186, 0, 0, 6), t, [
+          ...rootHoles,
+          bolt(0, 62),
+          bolt(0, 80),
+          rect(24 + play, t + play, 0, -84),
+          ...[-1, 1].flatMap((s) =>
+            [-70, -52].map((y) => rect(3, 11, s * 18, y, 0.6)),
+          ),
+        ]),
+      );
+      put(base, 0, 0, 0, 0);
+      for (let s of [-1, 1]) {
+        let outline = [
+          [0, -44],
+          [half - 10, -13],
+          [half, -5],
+          [half, 31],
+          [half - 8, 39],
+          [0, 44],
+        ];
+        if (s < 0) outline = outline.map(([x, y]) => [-x, y]).reverse();
+        let drill = [bolt(s * 13, -20), bolt(s * 13, 20)];
+        if (vtol) drill.push(bolt(s * X, -12), bolt(s * X, 16));
+        const wing = part(
+          s < 0 ? "Semiala izquierda" : "Semiala derecha",
+          extrude(outline, t, drill),
+        );
+        put(wing, 0, 0, t, 1.2);
+      }
+      const boom = part(
+        "Larguero de cola",
+        extrude(
+          rect(22, 139, 0, 121.5, 3),
+          t,
+          [62, 80, 157, 182].map((y) => bolt(0, y)),
+        ),
+      );
+      put(boom, 0, 0, -t, -1);
+      const stabilizer = part(
+        "Estabilizador horizontal",
+        extrude(
+          [
+            [-82, 179],
+            [-71, 157],
+            [0, 146],
+            [71, 157],
+            [82, 179],
+            [78, 189],
+            [-78, 189],
+          ],
+          t,
+          [bolt(0, 157), bolt(0, 182), rect(t + play, 14 + play, 0, 169.5)],
+        ),
+      );
+      put(stabilizer, 0, 0, 0, 0.7);
+      const fin = part(
+        "Deriva con pestaña",
+        extrude(
+          [
+            [148, 0],
+            [162.5, 0],
+            [162.5, -t],
+            [176.5, -t],
+            [176.5, 0],
+            [189, 0],
+            [187, 49],
+            [175, 49],
+          ],
+          t,
+        ),
+      );
+      put(fin, -t / 2, 0, t, 2, "side");
+      const nose = part(
+        "Mamparo delantero",
+        extrude(
+          [
+            [-12, -t],
+            [12, -t],
+            [12, 0],
+            [20, 0],
+            [20, 32],
+            [14, 38],
+            [-14, 38],
+            [-20, 32],
+            [-20, 0],
+            [-12, 0],
+          ],
+          t,
+          motorHoles(19),
+        ),
+      );
+      put(nose, 0, -84 + t / 2, t, 1, "nose");
+      rotor(0, -84 - t / 2, t + 19, D, "nose", 0.68);
+      ref(extrude(rect(30, 29, 0, -61, 4), 16), 0, 0, t, "#283b54", 1.1);
+      ref(extrude(rect(30, 38, 0, 0, 6), 12), 0, 0, 2 * t, "#296e9e", 1.7);
+      hardware.push(
+        [
+          "Motor de morro y hélice",
+          1,
+          "Patrón cuadrado " +
+            motor +
+            " mm · hélice de referencia " +
+            prop +
+            " pulgadas",
+        ],
+        [
+          "Uniones M3 con arandelas y tuercas",
+          vtol ? 12 : 8,
+          "Dos espesores de " + t + " mm por unión",
+        ],
+        ["Fijación de maqueta", 2, "Pestañas del mamparo y de la deriva"],
+        ["Cintas de batería", 2, "Ancho máximo 10 mm"],
+        ["Mandos y servos", 1, "Juego por definir · las superficies son fijas"],
+      );
+      steps.push(
+        "Unir 02 y 03 sobre el fuselaje 01, con las raíces en el centro y dos orificios por semiala.",
+        "Presentar 04 bajo la zona trasera de 01 y 05 encima del extremo de 04. Introducir la pestaña de 06 en la ranura de 05.",
+        "Encajar 07 en la ranura delantera de 01. Las pestañas requieren fijación independiente. Mantener elevada la nariz en un soporte de banco.",
+      );
+      metric = "Semialas de " + half + " mm · perfil plano";
+      notice =
+        "Alas planas para comprobar el montaje. Sin perfil aerodinámico validado, bisagras ni superficies móviles.";
+      if (vtol) {
+        const h = reach + 16;
+        const rail = part(
+          "Brazo de sustentación",
+          extrude(rect(32, h * 2, 0, 0, 6), t, [
+            bolt(0, -12),
+            bolt(0, 16),
+            ...motorHoles(-reach),
+            ...motorHoles(reach),
+          ]),
+          2,
+        );
+        for (let s of [-1, 1]) {
+          put(rail, s * X, 0, 0, -1.4);
+          for (let j of [-1, 1])
+            rotor(s * X, j * reach, t, D, null, j * s * 0.46);
+        }
+        const gap = Math.min(2 * reach - D, 2 * X - D, X - D);
+        metric =
+          "Margen proyectado mínimo entre rotores " + gap.toFixed(1) + " mm";
+        if (gap < 5)
+          errors.push(
+            "Aumenta la envergadura o reduce las hélices para separar las proyecciones de los rotores.",
+          );
+        hardware.push(
+          ["Motor de sustentación", 4, "Patrón cuadrado " + motor + " mm"],
+          [
+            "Hélice de sustentación",
+            4,
+            "Referencia " +
+              prop +
+              " pulgadas · verificar sentidos y compatibilidad",
+          ],
+        );
+        steps.push(
+          "Alinear cada brazo 08 bajo su semiala con dos uniones. Confirmar el sentido por el par de orificios asimétricos. No se modela transición de vuelo.",
+        );
+      }
+      hardware.push([
+        "Tornillo de motor M" + (motor === 12 ? 2 : 3),
+        vtol ? 20 : 4,
+        "Espesor de base " + t + " mm · verificar profundidad de rosca",
+      ]);
+    }
+    hardware.push([
+      "Electrónica y alimentación",
+      1,
+      "Conjunto de referencia pendiente de integración y dimensionamiento",
+    ]);
+    const density = { PLA: 1.24, PETG: 1.27, ASA: 1.07 }[p.material];
+    for (let a of parts) {
+      a.grams = (a.volume * density) / 1000;
+      let [x, y, z] = a.size;
+      if (
+        z > p.height ||
+        !(
+          (x <= p.bed - 10 && y <= p.depth - 10) ||
+          (y <= p.bed - 10 && x <= p.depth - 10)
+        )
+      )
+        errors.push(a.label + " fuera de la cama útil.");
+    }
+    return {
+      parts,
+      items,
+      hardware,
+      errors,
+      steps,
+      dimension,
+      metric,
+      notice,
+      grams: parts.reduce((a, b) => a + b.grams * b.qty, 0),
+    };
+  }
+
+  root.BSP = {
+    families,
+    isWing,
+    defaults,
+    presets,
+    design,
+    bounds,
+    normal,
+    move,
+    vol,
+  };
 })(
   typeof module === "object" ? module.exports : window,
   typeof module === "object" ? require("./earcut.min.js") : window.earcut,

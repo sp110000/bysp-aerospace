@@ -58,3 +58,33 @@ for (const n of [4, 6, 8]) {
 }
 assert(design({ ...defaults, n: 8, span: 250, prop: 9 }).errors.length);
 assert(design({ ...defaults, bed: 120, depth: 120 }).errors.length);
+for (const n of [1, 2, 3, 5]) {
+  let total = 0;
+  for (const motor of [12, 16, 19])
+    for (const play of [0.2, 0.3, 0.4, 0.5, 0.6])
+      for (const plate of [2.5, 3, 4, 6]) {
+        const [span, prop] = presets[n],
+          p = { ...defaults, n, span, prop, plate, motor, play },
+          d = design(p);
+        assert.deepEqual(d.errors, []);
+        for (const piece of d.parts) {
+          check(piece);
+          total++;
+          assert.equal(
+            d.items.filter((i) => i.id === piece.id).length,
+            piece.qty,
+          );
+        }
+        assert(d.hardware.every((a) => Number.isInteger(a[1])));
+        if (plate === 3 && motor === 16 && play === 0.4) {
+          const beds = pack(p, d);
+          assert.equal(
+            beds.flatMap((x) => x.list).length,
+            d.parts.reduce((s, a) => s + a.qty, 0),
+          );
+          assert(bundle(p, d, beds, "{}").size > 10000);
+          console.log(d.code, beds.length, d.grams);
+        }
+      }
+  console.log(n, total);
+}

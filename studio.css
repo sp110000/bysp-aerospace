@@ -429,3 +429,34 @@ p {
     padding-top: 10px;
   }
 }
+#types {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+#types button {
+  font-size: 11px;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+  padding: 7px 0;
+}
+#types svg {
+  width: 44px;
+  height: 37px;
+}
+#types button:last-child {
+  grid-column: span 2;
+}
+#notice {
+  padding: 10px 12px;
+  background: #172639;
+  border-left: 2px solid #68adff;
+  color: #bfd5f4;
+  border-radius: 6px;
+  font-size: 12px;
+}
+@media (max-width: 370px) {
+  #types button {
+    font-size: 10px;
+  }
+}

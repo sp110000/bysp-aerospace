@@ -138,9 +138,15 @@ function viewer(canvas) {
       request();
     },
     zoom: (v) => scale(zoom * v),
-    home(plan = false) {
-      yaw = plan ? 0 : -0.28;
-      pitch = plan ? Math.PI / 2 : 0.72;
+    home(plan = false, family = 0) {
+      yaw = plan
+        ? 0
+        : family === 1
+          ? -1.1
+          : family === 2 || family === 5
+            ? -0.6
+            : -0.28;
+      pitch = plan ? Math.PI / 2 : family === 1 ? 0.42 : 0.72;
       zoom = 1;
       request();
     },

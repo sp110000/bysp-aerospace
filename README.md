@@ -1,6 +1,12 @@
-# BySP Aerospace OS V2
+# BySP Aerospace OS V3
 
-Estudio web de chasis modulares X4, X6 y X8 para prototipos de banco. El visor incluye componentes de referencia. No se han realizado pruebas físicas ni de vuelo. El taller V1 permanece en taller.html y conserva los proyectos en bsp.v1.
+Estudio web de chasis modulares X4, X6, X8, Y3, H1, ala fija y VTOL para prototipos de banco. El visor incluye componentes de referencia. No se han realizado pruebas físicas ni de vuelo. El taller V1 permanece en taller.html y conserva los proyectos en bsp.v1.
+
+## Nuevas plantillas de banco
+- H1 usa dos costados, dos patines, cola y bancada. El rotor principal y el de cola se muestran como referencias. La transmisión y los controles requieren integración aparte.
+- Y3 lleva tres brazos fijos, sin la articulación de guiñada. El diámetro corresponde al círculo que pasa por los tres ejes.
+- AF usa dos semialas planas, mamparo, fuselaje y cola desmontable. VTOL añade dos brazos y cuatro motores verticales de referencia. Las alas son placas de encaje sin superficies de control móviles. No se ha modelado la transición de vuelo.
+- El formato JSON V3 conserva la lectura de proyectos V2. Al cambiar de familia, duplica primero si quieres guardar la variante anterior. El ZIP incluye instrucciones propias de cada familia.
 
 ## Uso
 Publicar la raíz de main en GitHub Pages. Para desarrollo ejecutar python3 -m http.server 8080 y abrir http://localhost:8080/. La primera carga necesita conexión. Para una publicación nueva, cambiar la versión de la caché en sw.js. Los proyectos de drones se guardan por origen en bsp.drones.2. Guardar JSON crea una copia portable.
