@@ -73,7 +73,7 @@
     return O.pack({ bed, depth: bed, height }, model);
   }
   const note =
-    "Estudio volumétrico estático. Los componentes electrónicos son sólidos inertes. Motor y ventilador son muestras independientes. Sin conexiones, fijaciones ni validación de vuelo. Revisar espesores, orientación, apoyos y tolerancias en el laminador antes de imprimir.";
+    "Estudio volumétrico estático. Los componentes electrónicos son sólidos inertes. Sin conexiones, fijaciones ni validación de vuelo. Revisar espesores, orientación, apoyos y tolerancias en el laminador antes de imprimir.";
   function files(model, beds) {
     const files = {},
       rows = ["ID;Grupo;Pieza;Ancho_mm;Fondo_mm;Alto_mm;Cama;Archivo"];
@@ -104,30 +104,7 @@
     ].join("\r\n");
     return files;
   }
-  function bench(n) {
-    const [span, prop] = B.presets[n];
-    const p = {
-      ...B.defaults,
-      n,
-      span,
-      prop,
-      kit: false,
-      power: {},
-      trials: [],
-      ops: { items: [] },
-      records: [],
-      name: B.families[n] + " · banco",
-    };
-    const d = B.design(p);
-    p.name = d.code + " · banco";
-    return O.bundle(
-      p,
-      d,
-      O.pack(p, d),
-      JSON.stringify({ version: 7, drone: p }, null, 2),
-    );
-  }
-  root.Modules = { bench, read, pack, files, note };
+  root.Modules = { read, pack, files, note };
 })(
   typeof module === "object" ? module.exports : window,
   typeof module === "object" ? require("./model.js").BSP : BSP,

@@ -1,0 +1,91 @@
+#project19 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+#project19 strong {
+  color: #34526f;
+  font-size: 13px;
+  margin-right: auto;
+}
+#project19 a {
+  color: #1e549e;
+  font-size: 13px;
+  text-decoration: none;
+}
+#returnParts,
+#go19,
+#family19,
+#art19 button {
+  background: #fff;
+  color: #163761;
+  border: 1px solid #d2ddeb;
+  border-radius: 9px;
+  padding: 10px 13px;
+  font: 600 13px Arial;
+  cursor: pointer;
+  max-width: 100%;
+}
+#returnParts {
+  margin-top: 8px;
+}
+#projectSupply {
+  scroll-margin-top: 10px;
+}
+#fleet #artBtn19 {
+  margin-left: 4%;
+}
+#fleet #openKit {
+  margin-left: 6px;
+}
+#art19 {
+  border: none;
+  color: #162c49;
+  background: #eff4fb;
+  width: min(94vw, 840px);
+  border-radius: 18px;
+  padding: 22px;
+}
+#art19::backdrop {
+  background: #132338aa;
+}
+#art19 canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#art19 form {
+  float: right;
+}
+#staticNotice {
+  font-size: 14px;
+  color: #526785;
+}
+#supply18 [hidden],
+#fleet [hidden],
+main [hidden] {
+  display: none !important;
+}
+#modelText {
+  overflow-wrap: anywhere;
+}
+#projectSupply #supply18 input {
+  max-width: 100%;
+  min-width: 0;
+}
+#projectSupply #supply18 .h18grid > * {
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  #fleet #artBtn19,
+  #fleet #openKit {
+    font-size: 11px;
+    margin: 4px 1% 8px;
+    padding: 10px 7px;
+  }
+  #project19 {
+    gap: 7px;
+  }
+}

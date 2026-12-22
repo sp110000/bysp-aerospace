@@ -12,7 +12,30 @@
   thumbs.width = 300;
   thumbs.height = 162;
   const drawThumb = FlightView.renderer(thumbs);
-  const types = { H1: 1, AF: 2, Y3: 3, X4: 4, VTOL: 5, X6: 6, X8: 8 };
+  const types = Master.types;
+  let request19 = 0,
+    illustrate;
+  function activeDesign(id) {
+    return Master.resolve(id, db, d);
+  }
+  function mesh19(id) {
+    return FlightView.mesh(
+      activeDesign(id).items.map((t) => Master.paint(t, finishes[color])),
+    );
+  }
+  $("artBtn19").onclick = () => {
+    const dialog = $("art19");
+    $("artTitle19").textContent =
+      byCode.get(selected)[1] + " · Referencia visual";
+    dialog.showModal();
+    illustrate ??= FlightView.renderer(dialog.querySelector("canvas"));
+    illustrate(
+      FlightView.mesh(Aero.geometry(selected, color)),
+      -0.88,
+      0.52,
+      0.97,
+    );
+  };
   const openAssembly = partsWorkspace();
   let mounting = false;
   let selected = "O1",
@@ -100,6 +123,7 @@
     search();
   };
   function setAngle(next) {
+    if (!model && next === "flow") return;
     cancelSweep();
     angle = next;
     const air = next === "flow";
@@ -136,7 +160,22 @@
       el.classList.toggle("picked", active);
       el.setAttribute("aria-pressed", active);
     }
-    model = FlightView.mesh(Aero.geometry(selected, color));
+    const active = activeDesign(selected);
+    model = mesh19(selected);
+    $("modelText").textContent = types[selected]
+      ? (db.projects[Master.find(selected, db)]?.name ||
+          selected + " · banco") +
+        " · " +
+        Master.count(active) +
+        " piezas impresas · " +
+        active.parts.length +
+        " tipos"
+      : "Estudio estático · " +
+        Master.count(active) +
+        " piezas · " +
+        Master.config(selected)[0] +
+        " %";
+    $("modelText").dataset.parts = Master.count(active);
     queue();
   }
   let sheetView, paintSheet;
@@ -166,8 +205,7 @@
       [-Math.PI / 2, 0, "Perfil"],
     ];
     ["D18", "L19"].forEach((id, i) => {
-      const m =
-        id === selected ? model : FlightView.mesh(Aero.geometry(id, color));
+      const m = id === selected ? model : mesh19(id);
       const y = 105 + 483 * i;
       g.fillStyle = "#174997";
       g.font = "bold 31px Arial";
@@ -196,7 +234,17 @@
     $("sheet13").toBlob((blob) =>
       download("BySP-D18-L19-" + finishes[color][0] + ".png", blob),
     );
-  function activate(code, scroll = true) {
+  async function activate(code, scroll = true) {
+    const ticket = ++request19;
+    cancelSweep();
+    setAngle("3d");
+    model = null;
+    canvas.style.visibility = "hidden";
+    $("engineering").hidden = true;
+    $("saveModel").disabled =
+      $("saveShot").disabled =
+      $("export13").disabled =
+        true;
     selected = code;
     baseArea = undefined;
     if (document.body.classList.contains("collection"))
@@ -211,7 +259,7 @@
       );
     const [, title, category, description] = byCode.get(code);
     $("modelName").textContent = title;
-    $("modelText").textContent = description;
+    $("modelText").textContent = "Cargando geometría…";
     $("modelCategory").textContent = code + "  /  " + category;
     const study = Aero.isStudy(code);
     $("physical12").hidden = study;
@@ -231,10 +279,34 @@
           shelf.offsetLeft -
           (shelf.clientWidth - b.clientWidth) / 2;
     }
-    applyColor();
+    try {
+      await Master.load(code);
+      if (study && document.body.dataset.screen === "ingenieria")
+        await Master.load(code === "D18" ? "L19" : "D18");
+      if (ticket !== request19) return;
+      applyColor();
+    } catch (e) {
+      if (ticket === request19)
+        $("modelText").textContent =
+          "No se pudo cargar el modelo. Selecciónalo para reintentar.";
+      console.error(e);
+      return;
+    }
+    canvas.style.visibility = "";
+    $("engineering").hidden = false;
+    $("saveModel").disabled =
+      $("saveShot").disabled =
+      $("export13").disabled =
+        false;
 
     if (document.body.dataset.screen === "ingenieria")
-      study ? studySheet() : openEngineering(code, model);
+      study
+        ? studySheet()
+        : openEngineering(
+            code,
+            model,
+            types[code] ? Master.find(code, db) : "static",
+          );
     setAngle("3d");
     try {
       localStorage.setItem("bsp.fleet11", code);
@@ -266,15 +338,20 @@
       shelf.append(b);
     }
     let i = 0;
-    function thumb() {
+    async function thumb() {
       if (run !== epoch || i >= shown.length) return;
       const code = shown[i][0];
-      drawThumb(
-        FlightView.mesh(Aero.geometry(code, color, true)),
-        -0.78,
-        0.61,
-        0.99,
-      );
+      try {
+        await Master.load(code);
+      } catch {
+        if (run === epoch) {
+          i++;
+          requestAnimationFrame(thumb);
+        }
+        return;
+      }
+      if (run !== epoch) return;
+      drawThumb(mesh19(code), -0.78, 0.61, 0.99);
       shelf.children[i++].firstChild.getContext("2d").drawImage(thumbs, 0, 0);
       requestAnimationFrame(thumb);
     }
@@ -336,23 +413,14 @@
   $("back11").onclick = () => step(-1);
   $("openKit").onclick = $("work11").onclick = () =>
     (location.hash = "estudio/" + selected);
-  $("returnParts").onclick = () => (location.hash = "estudio/" + d.code);
+  $("returnParts").onclick = () => (location.hash = d.code);
+  $("go19").onclick = () =>
+    $("projectSupply").scrollIntoView({ block: "start" });
+  for (const [id, name] of catalog)
+    $("family19").add(new Option(id + " · " + name, id));
+  $("family19").onchange = () =>
+    (location.hash = document.body.dataset.screen + "/" + $("family19").value);
   $("metrics12").onclick = () => (location.hash = "ingenieria/" + selected);
-  $("partBench").onclick = () => {
-    if (types[selected]) {
-      if (p.n !== types[selected]) {
-        add({
-          ...fresh(),
-          name: byCode.get(selected)[1] + " · banco",
-          n: types[selected],
-          span: BSP.presets[types[selected]][0],
-          prop: BSP.presets[types[selected]][1],
-        });
-      }
-      setMode("full");
-      location.hash = "chasis";
-    }
-  };
   for (const b of document.querySelectorAll("#views button"))
     b.onclick = () => setAngle(b.dataset.angle);
   const clamp = (x) => Math.max(0.5, Math.min(3, x));
@@ -439,63 +507,66 @@
   };
   function route() {
     const [hash, id] = location.hash.slice(1).split("/");
-    mounting = ["estudio", "montaje", "kit15"].includes(hash);
-    const isFleet = !["chasis", "inventario", "banco", "limpiar"].includes(
-      hash,
+    const page = ["chasis", "montaje", "kit15"].includes(hash)
+      ? "estudio"
+      : hash;
+    const workspace = ["estudio", "taller", "banco", "inventario"].includes(
+      page,
     );
-    document.body.classList.toggle("collection", isFleet);
+    const target = byCode.has(id)
+      ? id
+      : byCode.has(hash)
+        ? hash
+        : hash === "chasis"
+          ? d.code
+          : Family.active()[0];
+    mounting = workspace && !types[target];
+    const editor = workspace && !mounting;
+    request19++;
+    epoch++;
+    cancelSweep();
+    document.body.classList.toggle("collection", !editor && hash !== "limpiar");
     Family.page(
-      mounting || hash === "chasis"
-        ? "estudio"
-        : isFleet && hash !== "ingenieria"
-          ? "coleccion"
-          : hash,
+      workspace || ["ingenieria", "limpiar"].includes(page)
+        ? page
+        : "coleccion",
     );
-    $("metrics12").hidden = hash === "ingenieria";
-    for (const el of ["sky", "library11", "openKit"]) $(el).hidden = mounting;
+    $("metrics12").hidden = page === "ingenieria";
+    for (const el of ["sky", "library11", "openKit", "artBtn19"])
+      $(el).hidden = workspace;
     $("assembly").hidden = !mounting;
-    if (mounting) {
-      cancelSweep();
-      epoch++;
-      selected = byCode.has(id) ? id : Family.active()[0];
-      Family.remember(selected);
-      history.replaceState(null, "", "#estudio/" + selected);
-      openAssembly(selected, types[selected]);
-      window.scrollTo(0, 0);
+    $("engineering").hidden = workspace;
+    window.scrollTo(0, 0);
+    if (hash === "limpiar") {
+      showCleanup();
       return;
     }
-    if ((mounting || hash === "ingenieria") && byCode.has(id)) {
-      selected = id;
-      group.value = "";
-    }
-    if (isFleet) {
-      color = +$("finish").value;
-      if (!byCode.has(id) && !byCode.has(hash)) {
-        selected = Family.active()[0];
-        group.value = "";
-      }
-      if (byCode.has(hash)) {
-        selected = hash;
-        group.value = "";
-      }
-      rebuild();
-    } else {
-      cancelSweep();
-      epoch++;
-      Family.remember(d.code);
-      $("screenFamily").textContent = d.code + " · " + d.title;
-      $("ops").open = hash === "inventario";
-      $("drive").open = hash === "banco";
-      if (hash === "limpiar") {
-        showCleanup();
+    selected = target;
+    Family.remember(target);
+    if (workspace) {
+      history.replaceState(null, "", "#" + page + "/" + target);
+      if (mounting) {
+        openAssembly(target, page);
         return;
       }
+      const i = Master.find(target, db);
+      if (i < 0) add({ ...fresh(), ...Master.template(target) });
+      else if (i !== db.i) select(i);
+      Master.remember(p, db.i);
+      $("family19").value = d.code;
+      syncHardware19();
+      $("ops").open = page === "inventario";
+      $("drive").open = page === "banco";
+      if (page === "taller") {
+        setMode("bed");
+        tab("print");
+      }
+      if (page === "estudio" && mode === "bed") setMode("full");
+      return;
     }
-    window.scrollTo(0, 0);
-    if (hash === "ingenieria" && Aero.isStudy(selected))
-      requestAnimationFrame(() =>
-        $("study13").scrollIntoView({ block: "start" }),
-      );
+    color = +$("finish").value;
+    group.value = "";
+    rebuild();
   }
   try {
     const last = localStorage.getItem("bsp.fleet11");

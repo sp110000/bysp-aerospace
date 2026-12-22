@@ -1,4 +1,4 @@
-function sourcing18(id) {
+function sourcing18(id, project) {
   const root = document.getElementById("supply18"),
     q = (s) => root.querySelector(s);
   const limited = Aero.isStudy(id);
@@ -26,19 +26,13 @@ function sourcing18(id) {
  <a href="https://holybro.com/collections/multicopter-kit/products/px4-development-kit-x500-v2">Fabricante ↗</a> · <a href="https://docs.px4.io/v1.17/en/frames_multicopter/holybro_x500v2_pixhawk6c">Guía PX4 ↗</a></details>`
      : ""
  }
- ${n ? `<details><summary>Comprobar interferencia de hélices</summary><div class="h18bar"><label>Diámetro del círculo de motores (mm) <input id="diam18" type="number" min="1" max="2000" step="any" value="${BSP.presets[n][0]}"></label><label>Hélice (pulgadas) <input id="prop18" type="number" min="0.1" max="50" step="any" value="${BSP.presets[n][1]}"></label></div><p id="gap18" role="status"></p><p>Plantilla base de banco con ${n} centros equidistantes en un plano. No lee proyectos personalizados ni contempla flexión, tolerancias o interferencia con el cuerpo.</p></details>` : ""}
+ ${n ? `<details><summary>Comprobar interferencia de hélices</summary><div class="h18bar"><label>Diámetro del círculo de motores (mm) <input id="diam18" type="number" min="1" max="2000" step="any" value="${project.span}"></label><label>Hélice (pulgadas) <input id="prop18" type="number" min="0.1" max="50" step="any" value="${project.prop}"></label></div><p id="gap18" role="status"></p><p>Proyecto activo con ${n} centros equidistantes en un plano. Los cambios aquí son solo de comparación. No contempla flexión, tolerancias o interferencia con el cuerpo.</p></details>` : ""}
  <details><summary>Analizar registro de banco · MAVLink</summary>
  <p>Archivo local .tlog o flujo binario MAVLink 1/2 de hasta 32 MiB. Solo lectura. El registro no acredita identidad del equipo ni aptitud de vuelo.</p>
  <input aria-label="Registro MAVLink" id="log18" type="file" accept=".tlog,.mavlink,.bin"><div role="status" id="report18"></div>
  <a href="https://mavlink.io/en/messages/common.html">Mensajes compatibles ↗</a></details>`
  }
- <details id="archive18"><summary>Archivo visual V17 · piezas inertes</summary><p>Los archivos históricos representan volúmenes. No tienen validez como componentes operativos.</p></details>`;
-  q("#archive18").ontoggle = (e) => {
-    if (root.contains(e.target)) {
-      document.getElementById("partGrid").hidden = !e.target.open;
-      window.dispatchEvent(new Event("resize"));
-    }
-  };
+ `;
   q("#bom18").onclick = () => {
     const csv = [
       ["Código", "Modelo", "Decisión", "Detalle"],

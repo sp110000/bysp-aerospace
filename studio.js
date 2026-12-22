@@ -106,7 +106,7 @@ let db = { projects: [fresh()], i: 0 },
   p,
   d,
   beds,
-  mode = "concept",
+  mode = "full",
   idx = 0;
 try {
   let tmp = JSON.parse(localStorage.getItem("bsp.drones.2"));
@@ -203,12 +203,8 @@ glyph[5] =
 for (let n of [1, 3, 4, 6, 8, 2, 5]) {
   let b = btn("X" + n, () => {
     if (p.n === n) return;
-    p.n = n;
-    [p.span, p.prop] = BSP.presets[n];
-    controls();
-    mode = "concept";
-    view.home(false, p.n);
-    update();
+    location.hash =
+      (document.body.dataset.screen || "estudio") + "/" + BSP.families[n][1];
   });
   b.dataset.n = n;
   let svg =
@@ -252,23 +248,19 @@ finish.onchange = () => {
   try {
     localStorage.setItem("bsp.visual.v8", finish.value);
   } catch {}
-  if (mode === "concept" || mode === "shell") scene();
-  else setMode("concept");
+  scene();
 };
 function scene() {
-  $(".viewport").classList.toggle("concept", mode === "concept");
-  $("#identity").hidden = mode !== "concept" || finish.value !== "3";
-  $("#artNote").hidden = !["concept", "shell"].includes(mode);
+  $("#identity").hidden = true;
+  $("#artNote").hidden = false;
   $("#hint").textContent = "Arrastra para girar · Pellizca para ampliar";
   let label = d.code + " / " + p.span + " mm";
-  if (mode === "concept") {
-    view.concept(d.code, +finish.value);
-    label = "BySP  /  " + d.code;
-  } else if (mode === "shell") {
-    view.set(conceptScene(d, p.n, +finish.value));
-  } else if (mode === "bed" && beds[idx]) {
+  if (mode === "bed" && beds[idx]) {
     const list = beds[idx].list.map((t) => ({
-      ...d.parts.find((o) => o.id === t.id),
+      ...Master.paint(
+        d.parts.find((o) => o.id === t.id),
+        Aero.finishes[+finish.value],
+      ),
       f: t.f,
       explode: 0,
     }));
@@ -296,13 +288,15 @@ function scene() {
     $("#hint").textContent = "Selecciona una cama en Impresión";
   } else if (mode === "single") {
     const t = d.parts[idx];
-    view.set([{ ...t, explode: 0 }]);
+    view.set([
+      { ...Master.paint(t, Aero.finishes[+finish.value]), explode: 0 },
+    ]);
     label = t.id + " / " + t.label;
   } else {
     view.set(
-      d.items.filter(
-        (x) => (mode !== "frame" && mode !== "bed") || x.id !== "buy",
-      ),
+      d.items
+        .map((t) => Master.paint(t, Aero.finishes[+finish.value]))
+        .filter((x) => (mode !== "frame" && mode !== "bed") || x.id !== "buy"),
       mode === "split" ? 35 : 0,
     );
     if (mode === "bed") label = "Camas pendientes";
@@ -342,10 +336,27 @@ function project() {
   return JSON.stringify({ version: 7, drone: p }, null, 2);
 }
 function update() {
-  d = BSP.design(p);
+  d = Master.bench(p);
   $("#screenFamily").textContent = d.code + " · " + d.title;
   if (!document.body.classList.contains("collection")) Family.remember(d.code);
   beds = Output.pack(p, d);
+  if (!d.errors.length) Master.check(d, beds);
+  $("#counts19").textContent =
+    Master.count(d) +
+    " piezas · " +
+    d.parts.length +
+    " tipos · " +
+    beds.length +
+    " camas";
+  $("#family19").value = d.code;
+  if (!document.body.classList.contains("collection")) {
+    Master.remember(p, db.i);
+    const page = document.body.dataset.screen;
+    if (["estudio", "taller", "banco", "inventario"].includes(page)) {
+      history.replaceState(null, "", "#" + page + "/" + d.code);
+      syncHardware19();
+    }
+  }
   if (mode === "bed" && !beds[idx]) idx = 0;
   document
     .querySelectorAll("[data-n]")
@@ -412,7 +423,7 @@ function update() {
       el.className = "part";
       el.innerHTML =
         '<div><span class="chip" style="background:' +
-        t.color +
+        Master.paint(t, Aero.finishes[+finish.value]).color +
         '"></span>' +
         t.label +
         "</div><b>×" +
@@ -444,6 +455,21 @@ function update() {
   lab.refresh(p, d, beds, db.i);
   save();
 }
+function syncHardware19() {
+  const slot = $("#projectSupply"),
+    panel = $("#supply18");
+  const key = db.i + "-" + d.code;
+  if (panel.parentElement !== slot || panel.dataset.project !== key) {
+    slot.append(panel);
+    panel.dataset.project = key;
+    sourcing18(d.code, p);
+  }
+  if ($("#diam18")) {
+    $("#diam18").value = p.span;
+    $("#prop18").value = p.prop;
+    $("#diam18").oninput();
+  }
+}
 function select(i) {
   $("#roleRun").selectedIndex = 0;
   db.i = i;
@@ -453,7 +479,7 @@ function select(i) {
     ...db.projects.map((v, i) => new Option(v.name || "Sin título", i)),
   );
   $("#projects").value = i;
-  mode = "concept";
+  mode = "full";
   view.home(false, p.n);
   tab("design");
   controls();
@@ -464,7 +490,7 @@ function add(x) {
   select(db.projects.length - 1);
 }
 $("#new").onclick = () => {
-  add(fresh(db.projects.length + 1));
+  add({ ...fresh(db.projects.length + 1), n: p.n, span: p.span, prop: p.prop });
   $("#title").select();
 };
 $("#copy").onclick = () =>

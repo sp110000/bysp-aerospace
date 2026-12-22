@@ -14,8 +14,8 @@ aside{padding:17px}label{margin-top:9px}#add{margin-top:8px;width:100%}
 @media(max-width:760px){strong{font-size:15px}button,select{padding:8px;font-size:13px}section{height:315px}header{flex-wrap:wrap}#status{font-size:11px}#tools{gap:5px}footer{flex-wrap:wrap}}
 </style><link rel="stylesheet" href="fleet.css?v=1100"><link rel="stylesheet" href="family.css?v=1300">
 <body class="workshop">
-<header><div><div class="eyebrow" id="partFamily"></div><h1>Taller de piezas</h1></div><small id="status" role="status">Local</small><button hidden id="install">Instalar</button></header>
-<main><div class="toolbar"><div id="tools"><select id="projects" aria-label="Proyectos"></select><button id="new">+ Proyecto</button></div><div id="tools2"><button id="save">Exportar JSON</button> <button id="open">Importar</button><input type="file" id="file" accept=".json" hidden></div></div>
+<header><div><div class="eyebrow" id="partFamily"></div><h1>Útiles auxiliares</h1></div><small id="status" role="status">Local</small><button hidden id="install">Instalar</button></header>
+<main><a href="./#taller">← Piezas del modelo activo</a><p>Proyectos independientes de utillaje. Sus piezas no se añaden al conjunto de la aeronave.</p><div class="toolbar"><div id="tools"><select id="projects" aria-label="Proyectos"></select><button id="new">+ Proyecto</button></div><div id="tools2"><button id="save">Exportar JSON</button> <button id="open">Importar</button><input type="file" id="file" accept=".json" hidden></div></div>
 <input id="title" aria-label="Nombre del proyecto" maxlength="60" placeholder="Nombre del proyecto"><nav id="partTypes"></nav><article>
 <section><canvas></canvas><div class="row"><code id="id"></code><button id="home">↺ Vista inicial</button></div><footer><span>Arrastra para girar</span><code id="size"></code></footer></section>
 <aside><div class="row"><h2>Geometría</h2><button id="reset">Restablecer</button></div><div id="controls"></div>
@@ -23,4 +23,4 @@ aside{padding:17px}label{margin-top:9px}#add{margin-top:8px;width:100%}
 <label class="row">COP por kg<input type="number" min="1" max="99999999" id="price" value="80000"></label>
 <div class="row"><output></output><output id="cost"></output></div><div class="row"><small>Masa maciza</small><small>Material estimado</small></div><button id="export">↓ Descargar STL</button><button id="add">+ Añadir al inventario</button><button id="toBalance">Llevar a Ingeniería →</button></aside></article>
 <p id="note"></p><div id="stock"><div class="row"><h2>Inventario del proyecto</h2><span id="total"></span></div><div id="list"></div></div><p>Precio inicial ilustrativo. Ajusta el valor por kilo al de tu proveedor. La estimación supone una pieza sólida y excluye soportes, energía y mano de obra. Exporta JSON para conservar una copia de este proyecto con sus piezas.</p><p>Prototipos de banco sin validación para vuelo. Medidas en mm. Verifica la escala, el ajuste y el consumo real en el laminador. Los cambios se guardan en este navegador.</p></main>
-<script src="aero.js?v=1400"></script><script src="family.js?v=1700"></script><script src="app.js?v=1300"></script></body></html>
+<script src="aero.js?v=1400"></script><script src="family.js?v=1900"></script><script src="app.js?v=1300"></script></body></html>
