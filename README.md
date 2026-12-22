@@ -1,4 +1,4 @@
-# BySP Aerospace OS V3
+# BySP Aerospace OS V4
 
 Estudio web de chasis modulares X4, X6, X8, Y3, H1, ala fija y VTOL para prototipos de banco. El visor incluye componentes de referencia. No se han realizado pruebas físicas ni de vuelo. El taller V1 permanece en taller.html y conserva los proyectos en bsp.v1.
 
@@ -26,3 +26,10 @@ Publicar la raíz de main en GitHub Pages. Para desarrollo ejecutar python3 -m h
 ## V3.1 · BySP Delta D1
 
 El enlace #delta-d1 abre la maqueta decorativa existente o crea un proyecto independiente sin modificar los diseños anteriores. Permite variar el ancho, la altura de la columna y el ancho de la peana. Las siete piezas se unen por contacto superficial con adhesivo adecuado al material. La simulación de LED de la peana solo ilustra corriente y potencia en un circuito ideal. No contiene sistemas de vuelo, electrónica física ni propulsión.
+
+## V4
+La ruta #delta-d2 abre la escultura estática D2 Concept. Se personalizan el tamaño, la base, el acabado virtual y el emblema. El ZIP contiene STL, 3MF, inventario, proyecto JSON V4 e instrucciones. Se siguen leyendo proyectos V2 y V3.
+
+El registro de banco de los modelos civiles permite anotar masas y observaciones por proyecto. Las estimaciones de material suponen piezas macizas. Estos datos no certifican carga ni vuelo.
+
+La ruta #limpiar permite buscar y limpiar nombres y registros locales en este navegador. Cierra las demás pestañas del estudio y del taller para que no sobrescriban los cambios. Las copias exportadas son independientes.

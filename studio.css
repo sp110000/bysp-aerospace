@@ -464,7 +464,7 @@ p {
     font-size: 10px;
   }
 }
-#deltaLink {
+:is(#deltaLink, #delta2Link) {
   padding: 8px 12px;
   border: 1px solid #398eed;
   background: #15365e;
@@ -473,8 +473,8 @@ p {
   font-weight: 650;
   white-space: nowrap;
 }
-#deltaLink.selected,
-#deltaLink:hover {
+:is(#deltaLink, #delta2Link).selected,
+:is(#deltaLink, #delta2Link):hover {
   background: #379fff;
   color: #061422;
 }
@@ -482,10 +482,35 @@ p {
   header {
     gap: 8px;
   }
-  #deltaLink {
+  :is(#deltaLink, #delta2Link) {
     margin-left: auto;
   }
   .brand {
     letter-spacing: -0.6px;
   }
+}
+#types button[data-n="9"] {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 1px;
+  font-size: 13px;
+}
+#records {
+  padding-left: 18px;
+  overflow-wrap: anywhere;
+}
+#records li {
+  margin-bottom: 12px;
+}
+#totalBench {
+  color: #94d6ff;
+}
+#term {
+  max-width: 55%;
+}
+#types button[data-n="9"] svg {
+  margin: 0;
 }

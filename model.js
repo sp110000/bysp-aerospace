@@ -83,6 +83,7 @@
       0,
     );
   const presets = {
+    9: [150, 6],
     0: [140, 6],
     1: [260, 2],
     2: [380, 4],
@@ -95,6 +96,9 @@
   const defaults = {
     n: 4,
     reach: 84,
+    finish: "Titanio",
+    accent: "Azul",
+    badge: "BySP",
     pedestal: 36,
     plinth: 78,
     span: 310,
@@ -422,6 +426,119 @@
         h,
       );
     }
+    if (p.n === 9) {
+      const metal = {
+          Titanio: "#a5bacf",
+          Grafito: "#627591",
+          Cobre: "#d08b67",
+        }[p.finish],
+        ink = { Azul: "#168fff", Coral: "#ff6759", Violeta: "#976aff" }[
+          p.accent
+        ],
+        deck = H + 4;
+      // A sculpted wave on a plinth. All reliefs have flat glue faces.
+      const wave = (x) => 18 * x * x - 5;
+      const ribbon = (w, h) =>
+        disk(1, 0, 0, 80).map(([x, y]) => [w * x, h * y + wave((w * x) / 70)]);
+      add("Manto ondulado", shape(ribbon(70, 31), 5 * k), metal, 0, 0, deck, 1);
+      const oval = disk(1, 0, 0, 48).map(([x, y]) => [19 * k * x, 21 * k * y]);
+      const dome = extrude(oval, k).filter((t) => !t.every((q) => q[2] === k));
+      let ring = oval.map((v) => [...v, k]);
+      for (let j = 1; j < 10; j++) {
+        const angle = (j * pi) / 20;
+        const next = oval.map(([x, y]) => [
+          x * Math.cos(angle),
+          y * Math.cos(angle),
+          k * (1 + 13 * Math.sin(angle)),
+        ]);
+        ring.forEach((a, i) => {
+          const b = (i + 1) % ring.length;
+          dome.push([a, ring[b], next[b]], [a, next[b], next[i]]);
+        });
+        ring = next;
+      }
+      ring.forEach((a, i) =>
+        dome.push([a, ring[(i + 1) % ring.length], [0, 0, 14 * k]]),
+      );
+      add("Cúpula opalina", dome, "#245289", 0, -5 * k, deck + 5 * k, 3);
+      for (const side of [-1, 1]) {
+        const arc = disk(1, 0, 0, 64).map(([a, b]) => {
+          const x = side * 41 + 18 * a;
+          return [x, wave(x / 70) + 6 * b + side * 8 * a];
+        });
+        add(
+          side < 0 ? "Onda izquierda" : "Onda derecha",
+          shape(arc, 2 * k),
+          ink,
+          0,
+          0,
+          deck + 5 * k,
+          2,
+        );
+      }
+      for (const t of items) t.metallic = true;
+      add("Columna", extrude(disk(10), H), "#435571", 0, 0, 4, 0);
+      add(
+        "Peana oval",
+        extrude(
+          disk(1, 0, 0, 64).map(([x, y]) => [(x * p.plinth) / 2, y * 34]),
+          4,
+        ),
+        "#192d48",
+        0,
+        0,
+        0,
+        -1,
+      );
+      add("Luz decorativa", extrude(disk(4), 1.5), ink, 0, -22, 4, 0);
+      if (p.badge === "BySP")
+        add(
+          "Insignia BySP",
+          extrude(
+            [
+              [0, -8],
+              [10, 6],
+              [4, 6],
+              [0, 0],
+              [-4, 6],
+              [-10, 6],
+            ],
+            1.6,
+          ),
+          ink,
+          0,
+          22,
+          4,
+          0,
+        );
+      return {
+        parts,
+        items,
+        errors,
+        display: true,
+        dimension: "Ancho de maqueta",
+        grams: parts.reduce((s, t) => s + t.grams, 0),
+        metric: "Altura total " + (deck + 19 * k).toFixed(1) + " mm",
+        hardware: [
+          ["Adhesivo para maquetas", 1, "Compatible con el filamento elegido."],
+        ],
+        notice:
+          "Escultura de sobremesa. La luz y los reflejos son virtuales. Elige el filamento de cada pieza en tu laminador.",
+        steps: [
+          "Imprime las piezas por su base plana. Prueba la posición sin adhesivo primero.",
+          "Centra la columna 05 sobre la peana 06. Sitúa la luz 07 a 22 mm del centro y la insignia opcional al lado opuesto, a la misma distancia.",
+          "Pega el manto 01 centrado en la columna con los extremos hacia la insignia. La cúpula 02 va a " +
+            (5 * k).toFixed(1) +
+            " mm del centro hacia la luz. Alinea las ondas 03 y 04 como en la vista superior.",
+          "Acabado " +
+            p.finish +
+            " · Acento " +
+            p.accent +
+            " · Insignia " +
+            p.badge,
+        ],
+      };
+    }
     const right = [
       [3, -54],
       [9, -43],
@@ -541,6 +658,7 @@
   }
 
   const families = {
+    9: ["BySP Delta D2 Concept", "D2"],
     0: ["BySP Delta D1", "D1"],
     1: ["Rotor único", "H1"],
     2: ["Ala fija", "AF"],
@@ -553,7 +671,7 @@
   const isWing = (n) => n === 2 || n === 5;
   function design(p) {
     let d =
-      p.n === 0
+      p.n === 0 || p.n === 9
         ? deltaDisplay(p)
         : isWing(p.n) || p.n === 1
           ? airframe(p)

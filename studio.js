@@ -30,11 +30,18 @@ const displayFields = [
   ["plinth", "Ancho de peana · mm", 60, 100, 1],
 ];
 function fieldsFor(n) {
-  if (n === 0)
+  if (n === 0 || n === 9)
     return {
       geometry: [
         ["span", "Ancho de maqueta · mm", 80, 180, 1],
         ...displayFields,
+        ...(n === 9
+          ? [
+              ["finish", "Acabado", ["Titanio", "Grafito", "Cobre"]],
+              ["accent", "Acento", ["Azul", "Coral", "Violeta"]],
+              ["badge", "Insignia", ["BySP", "Sin insignia"]],
+            ]
+          : []),
       ],
       fix: [],
       printer: schema.printer.map((f) =>
@@ -76,13 +83,21 @@ function fieldsFor(n) {
     printer: schema.printer,
   };
 }
-const fresh = (i = 1) => ({ ...BSP.defaults, name: "Proyecto " + i });
+const fresh = (i = 1) => ({
+  ...BSP.defaults,
+  records: [],
+  name: "Proyecto " + i,
+});
 function valid(p) {
   return (
     p &&
-    [0, 1, 2, 3, 4, 5, 6, 8].includes(p.n) &&
+    [0, 1, 2, 3, 4, 5, 6, 8, 9].includes(p.n) &&
     typeof p.name === "string" &&
     p.name.length <= 64 &&
+    (p.records === undefined ||
+      (Array.isArray(p.records) &&
+        p.records.length <= 100 &&
+        p.records.every((x) => typeof x === "string" && x.length <= 220))) &&
     [
       ...Object.values(fieldsFor(p.n)).flat(),
       ...schema.geometry.slice(2),
@@ -167,7 +182,7 @@ function controls() {
           $("#zip").disabled = true;
           return;
         }
-        p[k] = k === "material" ? e.value : +e.value;
+        p[k] = sel && typeof min[0] === "string" ? e.value : +e.value;
         if (slider) slider.value = p[k];
         update();
       };
@@ -179,6 +194,7 @@ function controls() {
   }
 }
 const glyph = {
+  9: '<path d="M-23 5Q0 -29 23 5Q20 12 0 6Q-20 12 -23 5Z M0 7V15 M-10 16H10"/><ellipse rx="6" ry="7" cy="-3"/>',
   0: '<path d="M0 -21 L7 -6 23 6 23 10 7 6 0 10 -7 6 -23 10 -23 6 -7 -6Z M0 -12V4 M0 10v6 M-10 17H10"/>',
   1: '<path d="M-14 7h20l13-9 5-1v6L7 10h-22q-13-1-5-9l6-5H0l6 11M-7-4v-9m-17 0h34M-14 10l-2 5m14-5 2 5m-20 0H4"/><circle cx="21" cy="0" r="5"/>',
   2: '<path d="M-3-13q3-12 6 0l1 7 20 6v5L4 3l-2 11 7 3v3H-9v-3l7-3-2-11-20 2V0l20-6Z"/>',
@@ -191,7 +207,7 @@ glyph[5] =
       [-11, 11].map((y) => '<circle cx="' + x + '" cy="' + y + '" r="4"/>'),
     )
     .join("");
-for (let n of [1, 3, 4, 6, 8, 2, 5, 0]) {
+for (let n of [1, 3, 4, 6, 8, 2, 5, 0, 9]) {
   let b = btn("X" + n, () => {
     if (p.n === n) return;
     p.n = n;
@@ -226,6 +242,7 @@ for (let n of [1, 3, 4, 6, 8, 2, 5, 0]) {
     "</svg>" +
     ({
       0: "Delta D1",
+      9: "Delta D2 Concept",
       1: "Rotor único",
       2: "Ala fija",
       3: "Tricóptero",
@@ -313,7 +330,7 @@ function download(name, b) {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 function project() {
-  return JSON.stringify({ version: 3, drone: p }, null, 2);
+  return JSON.stringify({ version: 4, drone: p }, null, 2);
 }
 function lamp() {
   const enabled = $("#switch").checked,
@@ -346,7 +363,9 @@ function update() {
   $("#count").textContent = d.parts.reduce((s, t) => s + t.qty, 0);
   $("#dimension").textContent = d.dimension;
   $("#family").textContent = d.title;
-  $("#deltaLink")?.classList.toggle("selected", !!d.display);
+  $("#deltaLink")?.classList.toggle("selected", p.n === 0);
+  $("#delta2Link").classList.toggle("selected", p.n === 9);
+  renderBench();
   $("#fix").parentElement.hidden = !!d.display;
   $("#lab").hidden = !d.display;
   document
@@ -446,6 +465,7 @@ function select(i) {
   p.reach ??= 84;
   p.pedestal ??= 36;
   p.plinth ??= 78;
+  for (const k of ["finish", "accent", "badge"]) p[k] ??= BSP.defaults[k];
   $("#projects").replaceChildren(
     ...db.projects.map((v, i) => new Option(v.name || "Sin título", i)),
   );
@@ -465,7 +485,7 @@ $("#new").onclick = () => {
   $("#title").select();
 };
 $("#copy").onclick = () =>
-  add({ ...p, name: p.name.slice(0, 56) + " · copia" });
+  add({ ...structuredClone(p), name: p.name.slice(0, 56) + " · copia" });
 $("#projects").onchange = (e) => select(+e.target.value);
 $("#title").oninput = (e) => {
   p.name = e.target.value;
@@ -495,7 +515,7 @@ $("#file").onchange = async (e) => {
   try {
     if (f.size > 100000) throw Error();
     let o = JSON.parse(await f.text());
-    if (![2, 3].includes(o.version) || !valid(o.drone)) throw Error();
+    if (![2, 3, 4].includes(o.version) || !valid(o.drone)) throw Error();
     add(
       Object.fromEntries(
         Object.keys(fresh()).map((k) => [k, o.drone[k] ?? fresh()[k]]),
@@ -503,7 +523,7 @@ $("#file").onchange = async (e) => {
     );
   } catch {
     alert(
-      "Se requiere un proyecto JSON de drones V2 o V3. Para piezas V1 abre el taller anterior.",
+      "Se requiere un proyecto JSON de drones V2, V3 o V4. Para piezas V1 abre el taller anterior.",
     );
   } finally {
     e.target.value = "";
@@ -524,18 +544,146 @@ $("#plus").onclick = () => view.zoom(1.25);
 $("#home").onclick = () => view.home(false, p.n);
 $("#top").onclick = () => view.home(true);
 function openDelta() {
-  if (location.hash !== "#delta-d1") return false;
+  const n = location.hash === "#delta-d2" ? 9 : 0;
+  if (!n && location.hash !== "#delta-d1") return false;
   const i =
-    db.projects[db.i]?.n === 0 ? db.i : db.projects.findIndex((q) => q.n === 0);
+    db.projects[db.i]?.n === n ? db.i : db.projects.findIndex((q) => q.n === n);
   if (i >= 0) select(i);
   else
-    add({ ...fresh(), n: 0, span: BSP.presets[0][0], name: "BySP Delta D1" });
+    add({ ...fresh(), n, span: BSP.presets[n][0], name: BSP.families[n][0] });
   history.replaceState(null, "", location.pathname + location.search);
   return true;
 }
+let activeBench;
+function totalBench() {
+  const measured = $("#weighed").value;
+  const total =
+    (measured === "" ? d.grams : Number(measured)) +
+    Number($("#electronics").value) +
+    Number($("#weight").value);
+  return ($("#totalBench").textContent =
+    total.toFixed(2) +
+    " g en banco · estructura " +
+    (measured === "" ? "estimada" : "medida"));
+}
+function renderBench() {
+  $("#bench").hidden = !!d.display;
+  const key = db.i + "-" + p.n;
+  if (activeBench !== key) {
+    $("#weigh").reset();
+    activeBench = key;
+  }
+  $("#records").replaceChildren();
+  if (d.display) return;
+  const densities = { PLA: 1.24, PETG: 1.27, ASA: 1.07 };
+  $("#comparison").textContent =
+    "Sólido estimado · " +
+    Object.entries(densities)
+      .map(
+        ([m, v]) =>
+          m + " " + ((d.grams * v) / densities[p.material]).toFixed(1) + " g",
+      )
+      .join(" / ");
+  totalBench();
+  for (const entry of p.records || []) {
+    const li = document.createElement("li");
+    li.textContent = entry;
+    $("#records").append(li);
+  }
+}
+$("#weigh").oninput = totalBench;
+$("#weigh").onsubmit = (e) => {
+  e.preventDefault();
+  if (d.display) return;
+  p.records ??= [];
+  if (p.records.length >= 100)
+    return alert("100 registros. Exporta el proyecto y abre uno nuevo.");
+  p.records.unshift(
+    [
+      new Date().toLocaleDateString("es-CO"),
+      d.code,
+      p.span + " mm",
+      p.material,
+      totalBench(),
+      "electrónica " + $("#electronics").valueAsNumber + " g",
+      "prueba " + $("#weight").valueAsNumber + " g",
+      $("#deflection").value === ""
+        ? "Sin medida"
+        : $("#deflection").valueAsNumber + " mm",
+      $("#outcome").value,
+    ].join(" · "),
+  );
+  renderBench();
+  save();
+};
+function normalizeTerm(v) {
+  return v
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]/gu, "");
+}
+function cleanRecords(apply) {
+  const term = normalizeTerm($("#term").value);
+  let count = 0;
+  $("#clean").disabled = true;
+  $("#result").textContent = "";
+  if (!term) return;
+  const matches = (v) => normalizeTerm(v).includes(term);
+  try {
+    const old = JSON.parse(localStorage.getItem("bsp.v1") || "null");
+    const copy = structuredClone(db);
+    for (const [prefix, list] of [
+      ["Proyecto", copy.projects],
+      ["Taller", old?.items || []],
+    ]) {
+      list.forEach((x, i) => {
+        if (matches(x.name)) {
+          count++;
+          x.name = prefix + " " + (i + 1);
+        }
+        if (Array.isArray(x.records))
+          x.records = x.records.filter((v) => {
+            if (!matches(v)) return true;
+            count++;
+            return false;
+          });
+      });
+    }
+    if (apply && count) {
+      if (old) localStorage.setItem("bsp.v1", JSON.stringify(old));
+      localStorage.setItem("bsp.drones.2", JSON.stringify(copy));
+      db = copy;
+      select(db.i);
+      $("#term").value = "";
+    } else $("#clean").disabled = !count;
+    $("#result").textContent =
+      (apply ? "Registros actualizados · " : "Coincidencias · ") + count;
+  } catch {
+    $("#result").textContent =
+      "No se pudo completar la revisión del almacenamiento local.";
+  }
+}
+$("#term").oninput = () => cleanRecords(false);
+$("#clean").onclick = () => {
+  if (
+    confirm(
+      "¿Aplicar la limpieza local? Este cambio es permanente. Cierra otras pestañas de la aplicación antes de continuar.",
+    )
+  )
+    cleanRecords(true);
+};
+
 if (!openDelta()) select(db.i);
 window.addEventListener("hashchange", openDelta);
 if ("serviceWorker" in navigator)
   navigator.serviceWorker
     .register("./sw.js", { updateViaCache: "none" })
     .catch(() => ($("#saved").textContent = "Sin caché offline"));
+function showCleanup() {
+  if (location.hash !== "#limpiar") return;
+  $("#limpiar").parentElement.open = true;
+  $("#term").focus();
+  $("#limpiar").scrollIntoView({ block: "center" });
+}
+showCleanup();
+window.addEventListener("hashchange", showCleanup);

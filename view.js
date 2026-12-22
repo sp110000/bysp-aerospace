@@ -55,7 +55,18 @@ function viewer(canvas) {
               0,
               (nx * 0.36 + ny * 0.46 - nz * 0.81) / Math.hypot(nx, ny, nz),
             );
-        const shade = (k) => Math.min(255, ((color >> k) & 255) * light) | 0;
+        const shine = obj.metallic
+          ? 100 *
+            Math.pow(
+              Math.max(
+                0,
+                (nx * 0.2 + ny * 0.3 - nz * 0.9327) / Math.hypot(nx, ny, nz),
+              ),
+              18,
+            )
+          : 0;
+        const shade = (k) =>
+          Math.min(255, ((color >> k) & 255) * light + shine) | 0;
         triangles.push([
           t,
           shade(16) | (shade(8) << 8) | (shade(0) << 16) | 0xff000000,

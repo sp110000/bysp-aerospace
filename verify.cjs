@@ -103,3 +103,13 @@ assert(
   design({ ...defaults, n: 0, span: 180, bed: 100, depth: 100 }).errors.length,
 );
 console.log("D1: 36 configuraciones verificadas");
+for (const span of [80, 150, 180])
+  for (const badge of ["BySP", "Sin insignia"]) {
+    const p = { ...defaults, n: 9, span, badge },
+      d = design(p);
+    assert(d.display && !d.errors.length);
+    assert.equal(d.parts.length, badge === "BySP" ? 8 : 7);
+    d.parts.forEach(check);
+    assert.equal(pack(p, d).flatMap((b) => b.list).length, d.parts.length);
+  }
+console.log("D2 verificado");
