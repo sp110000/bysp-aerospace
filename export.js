@@ -304,6 +304,13 @@
     beds.forEach(
       (bed, i) => (files["camas/cama_" + (i + 1) + ".3mf"] = threeMF(bed, d)),
     );
+    if (d.fit) {
+      files["Ajuste-C1.txt"] = d.fit;
+      files["Referencia/Ensamble.3mf"] = threeMF(
+        { list: d.items.filter((t) => t.id !== "buy") },
+        d,
+      );
+    }
     files["LEEME.txt"] = [
       "BySP Aerospace OS · " + d.title + " · Prototipo de banco",
       "Unidades en milímetros. El STL no contiene unidades. Importar al 100 %.",

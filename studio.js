@@ -372,8 +372,8 @@ function update() {
 
   $("#notice").textContent = d.notice || "";
   $("#notice").hidden = !d.notice;
-  $("#guide").textContent = (d.steps || []).join(" ");
-  $("#guide").hidden = !d.steps;
+  $("#guide").textContent = [...(d.steps || []), d.fit].join(" ");
+  $("#guide").hidden = false;
 
   $("#total").textContent =
     "Lote × " +

@@ -94,17 +94,25 @@
       files["Camas/" + (i + 1) + ".3mf"] = O.threeMF(b, model);
       files["Camas/" + (i + 1) + ".stl"] = O.stl(b.list.flatMap((t) => t.f));
     });
+    if (model.parameters) {
+      files["Ajustes.json"] = JSON.stringify(model.parameters, null, 2);
+      files["Referencia/Ensamble.3mf"] = O.threeMF(
+        { list: model.items },
+        model,
+      );
+    }
     files["Inventario.csv"] = "\ufeff" + rows.join("\r\n");
     files["Leer.txt"] = [
       "BySP Aerospace · " + model.code,
       "Milímetros · " + Math.round(model.scale / 0.006) + " % del estudio",
       note,
+      "La referencia 3MF conserva posiciones montadas. Imprimir únicamente las camas o las piezas. Presentar la bandeja en el alojamiento central y apoyar la tapa sobre los dos extremos elevados. Verificar las juntas antes de cualquier fijación superficial.",
       "STL contiene las piezas individuales. Camas agrupa las mismas piezas. Elige una sola versión.",
       "https://aerospace.historiasclinicas.net/#estudio/" + model.code,
     ].join("\r\n");
     return files;
   }
-  root.Modules = { read, pack, files, note };
+  root.Modules = { read, pack, files, note, orient };
 })(
   typeof module === "object" ? module.exports : window,
   typeof module === "object" ? require("./model.js").BSP : BSP,
