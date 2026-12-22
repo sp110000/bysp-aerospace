@@ -189,7 +189,8 @@ function partsWorkspace() {
       download("BySP-" + id + "-Banco.zip", Modules.bench(type));
     el("Model").value = id;
     el("Title").textContent = Aero.catalog.find((r) => r[0] === id)[1];
-    el("Status").textContent = "Cargando componentes…";
+    sourcing18(id);
+    el("Status").textContent = "Cargando archivo visual…";
     try {
       const response = await fetch("./modules17/" + id + ".bin");
       if (!response.ok) throw Error("Descarga fallida");
@@ -199,7 +200,7 @@ function partsWorkspace() {
       for (const name of ["Scale", "Width", "Height"])
         if (!el(name).value || !el(name).validity.valid)
           el(name).value = el(name).defaultValue;
-      el("Grid").hidden = false;
+      el("Grid").hidden = !document.getElementById("archive18").open;
       el("Status").textContent = "";
       refresh();
       el("Rows").scrollTop = 0;

@@ -1,6 +1,18 @@
-# BySP Aerospace OS V17
+# BySP Aerospace OS V18
 
 [Explorar los 19 conceptos](https://aerospace.historiasclinicas.net/) · [Orbital O1](https://aerospace.historiasclinicas.net/#O1) · [Tailsitter](https://aerospace.historiasclinicas.net/#TS)
+
+## V18 · Fabricación y compras
+
+[Estudio](https://aerospace.historiasclinicas.net/#estudio/X4) abre la evaluación por plataforma. La matriz CSV orienta solicitudes de cotización. No constituye una lista de materiales liberada. Los 19 códigos carecen de evidencia de integración completa. Los siete chasis previos son de banco. Los STL históricos se conservan bajo Archivo visual. D18 y L19 quedan fuera de la integración de propulsión y guiado.
+
+La referencia [Holybro X500 V2](https://holybro.com/collections/multicopter-kit/products/px4-development-kit-x500-v2) con [Pixhawk 6C en PX4](https://docs.px4.io/v1.17/en/frames_multicopter/holybro_x500v2_pixhawk6c) permite comparar un sistema comercial documentado sin asignarlo al X4. Un círculo de 310 mm con cuatro ejes equidistantes da 219,2 mm entre vecinos. Las hélices de 254 mm invaden el disco adyacente en 34,8 mm. Las plantillas de banco personalizadas deben revisarse con sus dimensiones reales.
+
+La revisión de fichas comprueba dos intervalos de alimentación y límites continuos. Para compras faltan las referencias exactas, la masa con carga útil, autonomía objetivo, condiciones de operación, dimensiones, anclajes y consumo medido. Para fabricación local, empezar por probetas y soportes no críticos de [PETG](https://help.prusa3d.com/es/article/petg_2059). Registrar impresora, material, orientación, tolerancias y fallos. Mantener palas, elementos rotativos, baterías y electrónica como compras de fabricante hasta una calificación específica.
+
+El lector procesa localmente hasta 32 MiB de [MAVLink 1/2](https://mavlink.io/en/guide/serialization.html). Resume HEARTBEAT, SYS_STATUS, BATTERY_STATUS y RAW_RPM según [common.xml](https://mavlink.io/en/messages/common.html). Los registros son datos no autenticados. Se verifica CRC para los mensajes admitidos, sin verificar firmas. Los contadores de candidatos descartados no miden pérdida de paquetes. No se envían órdenes. El resultado no distingue simulación de hardware. Se prueba con vectores sintéticos de pymavlink mediante `node hardware18.test.cjs`.
+
+Contrastar la configuración con [PX4](https://docs.px4.io/v1.18/en/dev_airframes/) o [ArduPilot](https://ardupilot.org/ardupilot/docs/common-all-vehicle-types.html). La [simulación SITL y HITL](https://docs.px4.io/v1.18/en/simulation/index) y la instrumentación de banco son actividades pendientes para cada diseño. No existe evidencia de vuelo en esta entrega.
 
 ## V17 · Estudio de componentes
 
