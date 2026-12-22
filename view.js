@@ -274,7 +274,8 @@ function viewer(canvas) {
     },
     set(objects, explode = 0) {
       preview = false;
-      document.body.classList.remove("show-design");
+      if (canvas.id !== "kitView")
+        document.body.classList.remove("show-design");
       list = objects;
       if (explode !== target) {
         from = dist;

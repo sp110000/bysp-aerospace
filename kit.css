@@ -1,0 +1,145 @@
+#fleet #assembly {
+  background: #f3f6fa;
+  padding: 24px 4%;
+  color: #152c45;
+}
+.kitHead,
+.kitLine,
+.kitBar,
+#kitParts > div,
+#kitParts label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.kitHead,
+.kitLine,
+#kitParts > div {
+  justify-content: space-between;
+}
+.kitHead {
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+#fleet #kitTitle {
+  font-size: clamp(26px, 4vw, 44px);
+  margin: 6px 0;
+  letter-spacing: -1.5px;
+}
+.kitGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(350px, 1fr);
+  gap: 22px;
+}
+#kitStage {
+  position: relative;
+  border: 1px solid #d9e3ee;
+  background: var(--sky);
+  border-radius: 18px;
+  margin-bottom: 18px;
+}
+#fleet #kitView {
+  display: block;
+  width: 100%;
+  height: clamp(320px, 52vh, 620px);
+  touch-action: none;
+  cursor: grab;
+}
+.kitBar {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+}
+#fleet :is(#kitZip, #openKit, .kitBar [aria-pressed="true"]) {
+  background: #112744;
+  color: white;
+}
+#fleet #kitZip {
+  padding: 14px 24px;
+}
+#fleet #kitSlide {
+  width: 100%;
+  margin: 14px 0;
+  accent-color: #154cad;
+  cursor: pointer;
+  height: 18px;
+}
+#assembly p,
+.kitLine {
+  color: #465d76;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.kitPaper,
+#fleet #kitBench {
+  background: white;
+  border: 1px solid #d9e3ee;
+  border-radius: 16px;
+  padding: 20px;
+}
+#fleet #kitBench {
+  margin-top: 18px;
+}
+#kitBench summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+#kitParts > div {
+  padding: 7px 0;
+  border-top: 1px solid #e5ebf1;
+}
+#kitParts label {
+  margin: 0;
+  cursor: pointer;
+  font-size: 14px;
+  color: #142841;
+}
+#kitParts input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  accent-color: #154cad;
+}
+#kitParts i {
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  border: 1px solid #b5c4d3;
+  flex-shrink: 0;
+}
+#kitParts small {
+  display: block;
+  color: #516584;
+  margin-top: 3px;
+}
+#kitParts .later {
+  background: #f2f5f7;
+}
+#fleet #kitParts button {
+  font-size: 12px;
+  padding: 8px;
+  white-space: nowrap;
+}
+#fleet #openKit {
+  margin: 0 4% 10px;
+}
+#kitProgress {
+  margin-bottom: 0;
+}
+@media (max-width: 830px) {
+  .kitGrid {
+    grid-template-columns: 1fr;
+  }
+  .kitLine {
+    font-size: 12px;
+  }
+  .kitPaper {
+    padding: 14px;
+  }
+  #fleet #kitBench button {
+    margin-bottom: 8px;
+  }
+  #fleet #kitView {
+    height: 390px;
+  }
+}
