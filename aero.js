@@ -65,7 +65,7 @@ const Aero = (() => {
       "H1",
       "Helicóptero",
       "Rotor",
-      "Cabina ovoide, botalón estrecho y estabilizador en la cola.",
+      "Cubierta opaca, botalón estrecho y estabilizador en la cola.",
     ],
     [
       "CX",
@@ -89,7 +89,7 @@ const Aero = (() => {
       "X4",
       "Cuadricóptero",
       "Multirrotor",
-      "Cuatro brazos de sección lenticular y cabina baja.",
+      "Cuatro brazos de sección lenticular y cubierta metálica baja.",
     ],
     [
       "X6",
@@ -107,13 +107,13 @@ const Aero = (() => {
       "D18",
       "Delta D18",
       "Estudios de forma",
-      "Una silueta triangular compacta con dos hélices laterales, cabina panorámica y acentos en las puntas.",
+      "Una silueta triangular compacta con dos hélices laterales, morro opaco y acentos en las puntas.",
     ],
     [
       "L19",
       "Línea L19",
       "Estudios de forma",
-      "Fuselaje largo de nariz redondeada, ventanillas en banda y alas en flecha. Una cola en V remata la silueta.",
+      "Fuselaje largo de nariz blanca, paneles de metal satinado y alas en flecha. Una cola en V remata la silueta.",
     ],
   ];
   const isStudy = (code) => code === "D18" || code === "L19";
@@ -128,7 +128,7 @@ const Aero = (() => {
   function geometry(code, finish = 3, lite = false) {
     const [, white, red, light] = finishes[finish],
       carbon = "#18253a",
-      glass = "#0b2139",
+      steel = "#a4afba",
       silver = "#879aad",
       black = "#09111d";
     const groups = new Map();
@@ -185,17 +185,63 @@ const Aero = (() => {
         },
         c,
       );
-      if (!x && !y && w > 10) {
-        const stamp = (a, b) => {
-          const t = 0.236 + 0.31 * b,
-            phi = PI / 2 + (0.5 - a) * 0.78,
-            r = sqrt(1 - t * t) * (1 - 0.29 * t);
-          return [
-            w * r * cos(phi),
-            l * t,
-            z + h * r * sin(phi) + tilt * t + 0.22,
-          ];
-        };
+    }
+    // The central fairing and its graphics share a continuous display surface.
+    function fairing(l, w, h, z = 0) {
+      function skin(t, phi, lift = 0) {
+        const r =
+          t < -0.57
+            ? Math.sqrt(Math.max(0, 1 - ((t + 0.57) / 0.43) ** 2))
+            : t > 0.42
+              ? Math.sqrt(Math.max(0, 1 - ((t - 0.42) / 0.58) ** 2))
+              : 1;
+        return [
+          (w * r + lift) * cos(phi),
+          l * t,
+          z + (h * r + lift) * sin(phi),
+        ];
+      }
+      grid(
+        84,
+        48,
+        (u, v) => skin(-cos(PI * u), T * v),
+        (u, v) => {
+          const t = -cos(PI * u);
+          if (t < -0.48) return white;
+          if (t < -0.445 || t > 0.84) return silver;
+          if (t < -0.18 || t > 0.09) {
+            if (t > 0.77) return carbon;
+            if (t > 0.71) return red;
+            // Satin panels with narrow longitudinal seams.
+            return (v * 12) % 1 < 0.2 ? silver : steel;
+          }
+          return white;
+        },
+      );
+      // Wrap a swept BySP mark around each side of the silver section.
+      for (const side of [-1, 1]) {
+        const mark = (t, a, lift) => skin(t, side === 1 ? a : PI - a, lift);
+        grid(
+          26,
+          8,
+          (u, v) =>
+            mark(
+              0.105 + 0.61 * u,
+              1.08 - 1.43 * u + 0.68 * (v - 0.5) * (1 - u),
+              0.24,
+            ),
+          red,
+        );
+        grid(
+          14,
+          5,
+          (u, v) => mark(0.115 + 0.17 * u + 0.048 * v, 1.42 - 1.54 * u, 0.31),
+          red,
+        );
+      }
+      {
+        const stamp = (a, b) =>
+          skin(-0.745 + 0.24 * b, PI / 2 + (0.5 - a) * 0.77, 0.3);
         flag((u, v) => stamp(u, 0.52 - 0.53 * v));
         if (!lite) {
           const glyphs = [
@@ -223,53 +269,15 @@ const Aero = (() => {
       }
     }
     const suit = (u, v) =>
-      v > 0.55
-        ? carbon
-        : u < 0.105
-          ? black
-          : u > 0.83
+      u < 0.31
+        ? white
+        : u < 0.38
+          ? silver
+          : u > 0.78
             ? carbon
-            : u > 0.78
+            : u > 0.72 || v < 0.055 || v > 0.945
               ? red
-              : v < 0.055 || v > 0.445
-                ? red
-                : white;
-    function cabin(l = 100, w = 23, h = 17, z = 0) {
-      body(0, 0, z, w, l, h, suit);
-      body(0, -l * 0.31, z + h * 0.69, w * 0.68, l * 0.445, h * 0.62, (u, v) =>
-        u > 0.83
-          ? white
-          : u > 0.77 || u < 0.135
-            ? carbon
-            : u > 0.74
-              ? red
-              : u > 0.54 && u < 0.57
-                ? black
-                : v < 0.065 || v > 0.435
-                  ? black
-                  : glass,
-      );
-      for (const s of [-1, 1]) {
-        body(
-          s * w * 0.84,
-          -l * 0.23,
-          z + 0.38 * h,
-          w * 0.16,
-          l * 0.47,
-          h * 0.18,
-          (u) => (u < 0.38 ? light : carbon),
-        );
-        body(
-          s * w * 0.55,
-          l * 0.28,
-          z + h * 0.58,
-          w * 0.12,
-          l * 0.38,
-          h * 0.16,
-          red,
-        );
-      }
-    }
+              : white;
     function wing(s, span, station, paint, base = 0) {
       // Cosine spacing resolves the rounded leading edge and the thin trailing edge.
       grid(
@@ -434,7 +442,7 @@ const Aero = (() => {
     }
     // Two free-form display sculptures in arbitrary scene coordinates.
     if (code === "D18") {
-      cabin(99, 20, 16);
+      fairing(99, 20, 16);
       for (const s of [-1, 1]) {
         wing(
           s,
@@ -456,15 +464,8 @@ const Aero = (() => {
         prop(s * 61, -34, 5, 28, 1, 3, s * 0.73);
         fin(s, 16, 46, 5, 19, 38, 12);
       }
-      body(0, -86, -2, 9, 12, 8, glass);
-      body(0, -96, -2, 4, 3, 4, light);
     } else if (code === "L19") {
-      body(0, 0, 0, 16, 147, 16, (u, v) =>
-        u < 0.128 ? red : u < 0.146 ? carbon : suit(u, v),
-      );
-      body(0, -90, 8, 12, 35, 10, (u, v) =>
-        u > 0.67 ? white : u > 0.63 ? red : glass,
-      );
+      fairing(147, 16, 16);
       for (const s of [-1, 1]) {
         wing(s, 91, (u) => [
           -20 + 64 * u - 8 * sin(PI * u),
@@ -478,15 +479,9 @@ const Aero = (() => {
           (u) => [97 + 29 * u, 36 - 26 * u, 2 + 17 * u, 8 - 6 * u],
           (u, t) => (u > 0.9 ? carbon : u > 0.67 || t < 0.07 ? red : white),
         );
-        for (let j = 0; j < 6; j++) {
-          const y = -55 + 11 * j,
-            r = Math.sqrt(1 - (y / 147) ** 2) * (1 - (0.29 * y) / 147);
-          body(s * 15.35 * r, y, 4, 1.2, 4.3, 3, glass);
-        }
-        body(s * 12, 8, -6, 3, 70, 3, red);
       }
     } else if (code === "O1") {
-      cabin(124, 23, 17);
+      fairing(124, 23, 17);
       for (const s of [-1, 1]) {
         // A closed, swept loop with a clear slot between the front and aft elements.
         wing(
@@ -544,7 +539,7 @@ const Aero = (() => {
         fin(s, 24, 35, 6, 31, 63, 19);
       }
     } else if (code === "TS") {
-      cabin(100, 19, 16);
+      fairing(100, 19, 16);
       for (const s of [-1, 1]) {
         wing(s, 98, (u) => [
           -68 + 94 * u,
@@ -558,7 +553,7 @@ const Aero = (() => {
       }
     } else if (code === "AV" || code === "OR") {
       const bird = code === "OR";
-      cabin(bird ? 56 : 65, 18, 11);
+      fairing(bird ? 56 : 65, 18, 11);
       for (const s of [-1, 1]) {
         wing(s, 147, (u) =>
           bird
@@ -593,14 +588,14 @@ const Aero = (() => {
             );
       }
     } else if (code === "DF") {
-      cabin(84, 21, 17);
+      fairing(84, 21, 17);
       for (const s of [-1, 1]) {
         arm(s * 64, 0, -6);
         duct(s * 64, 0, 4, 40);
         fin(s, 12, 36, 4, 24, 42, 18);
       }
     } else if (["AF", "VTOL", "TR", "TW"].includes(code)) {
-      cabin(91, 15, 14);
+      fairing(91, 15, 14);
       const span = code === "AF" ? 163 : 133;
       for (const s of [-1, 1]) {
         wing(s, span, (u) => [
@@ -623,13 +618,7 @@ const Aero = (() => {
       tail();
       if (code === "AF") prop(0, -93, 0, 36, 1);
     } else if (code === "AE") {
-      body(0, 0, 0, 42, 137, 43, (u, v) =>
-        v > 0.62 && v < 0.87
-          ? carbon
-          : (v > 0.44 && v < 0.53) || v > 0.955 || v < 0.045
-            ? red
-            : white,
-      );
+      fairing(137, 42, 43);
       body(0, -17, -41, 13, 45, 11, suit);
       for (const s of [-1, 1]) {
         fin(s, 0, 62, 0, s * 54, 76, 0);
@@ -638,7 +627,7 @@ const Aero = (() => {
     } else if (["H1", "CX", "TA"].includes(code)) {
       const tan = code === "TA",
         cx = code === "CX";
-      cabin(tan ? 106 : 66, 24, 23);
+      fairing(tan ? 106 : 66, 24, 23);
       if (tan)
         for (const s of [-1, 1]) {
           body(0, 65 * s, 19 + s * 9, 15, 32, 15, suit);
@@ -666,7 +655,7 @@ const Aero = (() => {
     } else {
       const n = +code[1],
         radius = n === 3 ? 89 : 91;
-      cabin(48, 24, 15);
+      fairing(48, 24, 15);
       for (let j = 0; j < n; j++) {
         const a = (T * j) / n + (n === 3 ? PI / 2 : PI / n),
           x = radius * cos(a),

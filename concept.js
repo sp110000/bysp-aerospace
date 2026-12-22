@@ -8,7 +8,7 @@ function conceptScene(design, family, finish) {
   ][finish];
   const co = finish === 3;
   const dark = "#384a62",
-    glass = "#132940",
+    steel = "#a4afba",
     wing = family === 2 || family === 5,
     heli = family === 1;
   const colors = wing
@@ -108,10 +108,8 @@ function conceptScene(design, family, finish) {
         up = Math.sin((j * 2 * Math.PI) / sides),
         side = Math.abs(Math.cos((j * 2 * Math.PI) / sides));
       let c = up < -0.1 ? dark : shell;
-      if (i < 3) c = up < -0.1 ? dark : glass;
-      if (i === 1 && side > 0.48 && up >= -0.01) c = glow;
-      if (i === 2 && up >= -0.01) c = trim;
-      if (i === 3 && up > 0.4) c = glass;
+      if (i <= 1) c = shell;
+      if (i === 2 || i === 3) c = steel;
       if (i >= 4 && side > 0.95) c = i === 5 ? glow : dark;
       if (i >= 4 && side < 0.32 && up > 0.4) c = trim;
       if (i === 7 && up > 0.2) c = dark;
@@ -124,7 +122,7 @@ function conceptScene(design, family, finish) {
   for (let j = 1; j < sides - 1; j++) {
     const A = rings[0],
       B = rings.at(-1);
-    surface(glass, [A[0], A[j], A[j + 1]], [B[0], B[j + 1], B[j]]);
+    surface(shell, [A[0], A[j], A[j + 1]], [B[0], B[j + 1], B[j]]);
   }
   for (const [color, f] of groups)
     objects.push({
@@ -138,7 +136,7 @@ function conceptScene(design, family, finish) {
           : co && !heli && color === shell
             ? Colombia.core(width, length)
             : null,
-      alloy: co && color === dark,
+      alloy: color === steel || (co && color === dark),
     });
   return objects;
 }

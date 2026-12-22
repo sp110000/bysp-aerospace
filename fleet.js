@@ -122,7 +122,7 @@
       pitch = 0;
     }
     if (angle === "up") {
-      yaw = Math.PI + 0.15;
+      yaw = Math.PI;
       pitch = 1.28;
     }
     queue();
@@ -222,9 +222,6 @@
       : types[code]
         ? "Abrir chasis de banco →"
         : "Abrir maqueta de exposición →";
-    document.querySelector('[data-angle="up"]').hidden = !["TS", "O1"].includes(
-      code,
-    );
     for (const b of shelf.children) {
       const on = b.dataset.code === code;
       b.classList.toggle("picked", on);

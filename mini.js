@@ -9,7 +9,7 @@
     TR: ["Tiltrotor", "Dos discos fijos sobre góndolas laterales."],
     TW: ["Tiltwing", "Ala en relieve con cuatro discos decorativos."],
     CX: ["Coaxial", "Dos planos circulares superpuestos."],
-    DF: ["Ducted fan", "Dos aros concéntricos por lado y cabina central."],
+    DF: ["Ducted fan", "Dos aros concéntricos por lado y cubierta central."],
     AV: [
       "Ala volante",
       "Silueta continua con relieve central y bandas de color.",
@@ -193,7 +193,7 @@
           0,
           32,
         );
-        cap("Cabina", black, 0, -5, 37, 10, 21, 10);
+        cap("Carenado", white, 0, -5, 37, 10, 21, 10);
         pair((s) => {
           for (let i = 0; i < (bird ? 3 : 1); i++)
             plate(
@@ -254,7 +254,7 @@
           0,
           32,
         );
-        cap("Cabina", black, 0, -3, 38, 12, 29, 14);
+        cap("Carenado", white, 0, -3, 38, 12, 29, 14);
         pair((s) => {
           if (fan) {
             add(
