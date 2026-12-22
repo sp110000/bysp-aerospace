@@ -1,6 +1,12 @@
-// Civil X quad, dry fit revision A. All coordinates in mm.
+// Civil X quad, dry fit revision B. All coordinates in mm.
 function civilQuad(B, O, skin) {
-  const p = { ...B.defaults, n: 4, name: "C19 · Revisión A", leg: 55 };
+  const p = {
+    ...B.defaults,
+    n: 4,
+    name: "C19 · Revisión B",
+    leg: 55,
+    prop: 5.1,
+  };
   const d = B.design(p);
   d.code = "C19";
   d.title = "C19 · Inspección y cartografía";
@@ -22,7 +28,7 @@ function civilQuad(B, O, skin) {
     [-50, 44],
   ];
   const slots = [-1, 1].flatMap((s) =>
-    [-13, 13].map((y) => B.rect(4, 15, s * 21, y, 0.75)),
+    [-11, 11].map((y) => B.rect(4, 15, s * 24, y, 0.75)),
   );
   const [n, encoded] = skin;
   const buf = Uint8Array.from(atob(encoded), (a) => a.charCodeAt(0)).buffer;
@@ -34,17 +40,46 @@ function civilQuad(B, O, skin) {
   const cover = Array.from({ length: f.length / 3 }, (_, j) =>
     [0, 1, 2].map((k) => points[f[3 * j + k]]),
   );
-  const structural = d.items.filter((t) => t.id === "buy");
-  // Keep the purchased hardware envelopes, move clamp heads to the new rails.
-  for (const t of structural) {
-    const { min, size } = B.bounds(t.f);
-    if (size[2] === 2 && Math.abs(size[0] - 6) < 0.01) {
-      let x = min[0] + size[0] / 2,
-        y = min[1] + size[1] / 2;
-      t.f = B.move(t.f, ...xy(Math.atan2(y, x), 5), 0);
-    }
+  d.items = [];
+  function ref(label, f, x, y, z, color, explode = 2) {
+    d.items.push({ id: "buy", label, f: B.move(f, x, y, z), color, explode });
   }
-  d.items = structural;
+  const box = (w, l, h) => B.extrude(B.rect(w, l), h);
+  const stack = (w, l, h) =>
+    B.extrude(
+      B.rect(w, l),
+      h,
+      [-15.25, 15.25].flatMap((x) =>
+        [-15.25, 15.25].map((y) => B.disk(2, x, y, 32)),
+      ),
+    );
+  ref("ESC", stack(44, 45.6, 8), 0, 0, 13, "#354057");
+  ref("FC", stack(39.4, 41.6, 7.8), 0, 0, 24, "#118375", 2.6);
+  ref("RP4TD", box(23.7, 16.3, 4), 0, 39, 10, "#19685e", 2.3);
+  ref("Ovonic máximo", box(42, 80, 38), 0, 7, -47, "#242e41", -2);
+  ref("Aislante", box(42, 80, 6), 0, 7, -9, "#65748b", -1.3);
+  for (const a of stations) {
+    const [x, y] = xy(a, 155);
+    ref(
+      "V2207",
+      B.extrude(B.disk(13.75, 0, 0, 64), 31.35),
+      x,
+      y,
+      7,
+      "#344257",
+      1,
+    );
+    const r = p.prop * 12.7;
+    ref(
+      "Barrido nominal",
+      B.extrude(B.disk(r, 0, 0, 96), 0.6, [B.disk(r - 2, 0, 0, 96)]),
+      x,
+      y,
+      38.35,
+      "#c91e42",
+      1.6,
+    );
+  }
   const foot = d.parts.find((t) => t.id === "04").f;
   d.parts = [];
   function add(id, label, f, color, poses) {
@@ -105,6 +140,7 @@ function civilQuad(B, O, skin) {
     B.extrude(rim, 3, [
       ...armHoles,
       ...pairs(15.25, [-15.25, 15.25]),
+      ...pairs(17, [39]),
       ...pairs(39, [-10, 10]),
       B.disk(6.5),
     ]),
@@ -144,27 +180,135 @@ function civilQuad(B, O, skin) {
       f: B.move(B.extrude(B.disk(7), 6), 0, -54, -27),
     },
   );
-  d.hardware.push(
-    [
-      "Cámara de inspección",
-      1,
-      "Volumen de referencia. Confirmar óptica, almacenamiento, cables, vibración y fijación.",
-    ],
-    [
-      "Juego M3 para carenado y adaptador",
-      8,
-      "Verificar longitud, acceso, arandelas y tuercas.",
-    ],
-    [
-      "GNSS, receptor de tiempo y sincronización fotográfica",
-      1,
-      "Integración y calibración pendientes.",
-    ],
+  add(
+    "07",
+    "Marco del receptor RP4TD",
+    B.extrude(B.rect(41, 22, 0, 0, 2), 3, [
+      B.rect(24.5, 17.2),
+      ...pairs(17, [0]),
+    ]),
+    "#ca1036",
+    [[0, 39, 10, 0, 1.6]],
   );
+  const jj = "https://jjtronicshop.com/",
+    md = "https://www.mdronecolombia.com/product/";
+  const shopping = [
+    [
+      "T-Motor Velox V2 V2207 1750KV 6S",
+      4,
+      75000,
+      "Solo 3 publicados. Confirmar base M3 16 × 16, rosca y eje",
+      "https://www.jj-hobbies.com/producto/motor-t-motor-v2207-1750kv-6s/",
+    ],
+    [
+      "SpeedyBee F405 V4 + BLS 55A 4 en 1",
+      1,
+      565250,
+      "Bajo pedido 8–15 días. Revisar aisladores y conectores",
+      jj + "categoria-producto/electronica/controladoras-de-vuelo-y-esc",
+    ],
+    [
+      "Ovonic 6S 1300 mAh 130C XT60",
+      1,
+      105500,
+      "Confirmar dimensiones con salida de cables",
+      md + "bateria-ovonic-6s-1300mah-130c/",
+    ],
+    [
+      "RadioMaster RP4TD ELRS 2.4 GHz",
+      1,
+      154700,
+      "Falta retención y paso de antenas",
+      jj + "producto/receptor-de-diversidad-radiomaster-rp4td-elrs-de-24-ghz",
+    ],
+    [
+      "Gemfan Vanover 5136 juego de 4",
+      1,
+      16660,
+      "Verificar cubo, eje, sentidos y carga en banco",
+      jj + "categoria-producto/fpv/helices",
+    ],
+    [
+      "GNSS Quescan AN122 Mini",
+      1,
+      75000,
+      "Sin soporte. Falta medir la placa completa",
+      md + "gps-m10-an122-mini-quescan/",
+    ],
+    [
+      "Tierra · RadioMaster Pocket ELRS 2.4 GHz",
+      1,
+      523600,
+      "Preventa. Faltan celdas",
+      jj + "producto/radio-control-radiomaster-pocket-elrs-2-4ghz-transparente",
+    ],
+    [
+      "Tierra · HOTA D6 Pro",
+      1,
+      474810,
+      "Bajo pedido. Verificar cables",
+      jj + "marca/hota",
+    ],
+  ];
+  const total = shopping.reduce((a, [, n, v]) => a + n * v, 0);
+  d.hardware = [
+    ...shopping.map(([a, n, v, b]) => [
+      a,
+      n,
+      v.toLocaleString("es-CO") + " COP c/u · " + b,
+    ]),
+    ...d.hardware.slice(8, -1),
+    [
+      "Separadores y aisladores para torre",
+      4,
+      "Confirmar altura real y paso M3 en aisladores de 4 mm",
+    ],
+    [
+      "Fijación M3 del marco y retención aislada",
+      2,
+      "Confirmar espacio para cabeza y acceso",
+    ],
+    ["Celdas 18650 para emisora", 2, "Confirmar modelo admitido"],
+    [
+      "Cámara y almacenamiento",
+      1,
+      "Volumen ilustrativo. Pendientes óptica, sincronización, fijación y calibración",
+    ],
+    ["Fijaciones carenado y adaptador", 8, "Confirmar longitud y acceso"],
+  ];
+  const csv =
+    "\ufeff" +
+    [
+      [
+        "Artículo",
+        "Cantidad",
+        "Unitario COP",
+        "Subtotal COP",
+        "Estado",
+        "Fuente",
+      ],
+      ...shopping.map(([a, n, v, b, url]) => [a, n, v, n * v, b, url]),
+      [
+        "Subtotal parcial",
+        "",
+        "",
+        total,
+        "Sin envío ni insumos pendientes",
+        "",
+      ],
+      ...d.hardware
+        .slice(shopping.length)
+        .map(([a, n, b]) => [a, n, "", "", "Por cotizar · " + b, ""]),
+    ]
+      .map((r) =>
+        r.map((x) => '"' + String(x).replaceAll('"', '""') + '"').join(";"),
+      )
+      .join("\r\n");
   d.grams = d.parts.reduce((sum, t) => sum + t.grams * t.qty, 0);
   d.steps = [
     "01 y 02 · Presentar cuatro brazos en X sobre la quilla. Hacer coincidir los pares de taladros.",
     "03 y 04 · Cerrar con el puente. Presentar las patas por la cara inferior en las uniones exteriores.",
+    "07 · Presentar el marco en los dos agujeros traseros del puente. Verificar aislamiento, antenas y retención antes de cerrar.",
     "06 · Alinear el adaptador bajo la nariz de la quilla. El volumen de cámara es ilustrativo.",
     "05 · Apoyar las orejas del carenado sobre el puente. Comprobar los cuatro orificios laterales sin forzar.",
     "Revisar holguras y retirar la cubierta para inspeccionar. No energizar ni volar. Faltan ensayos mecánicos, térmicos, eléctricos, vibración, control y carga útil.",
@@ -172,6 +316,16 @@ function civilQuad(B, O, skin) {
   const beds = O.pack(p, d);
   function bundle() {
     const extra = {
+      "Compras-COP.csv": csv,
+      "Control-B.txt": `C19 B · 22 dic 2026 · Ajuste sin energía. Precios orientativos en Colombia.
+01 · Ranuras con 44 mm libres. Ovonic nominal 39 × 77 × 35 mm con tolerancia ±3. Medir con funda. Verificar cintas frente a brazos y tornillos.
+02 · Base provisional 16 × 16 mm. Medir el patrón y la profundidad útil del motor antes de fabricar el lote. Cilindro Ø27,5 × 31,35 mm. El aro representa el diámetro nominal de 5,1 pulgadas a altura ilustrativa. No representa el cubo, la flexión o las palas.
+03 · Paso de fijaciones 30,5 mm. ESC 44 × 45,6 × 8 y FC 39,4 × 41,6 × 7,8 mm con orificios de 4 mm. Alturas y centrado supuestos. Revisar USB, condensador, soldaduras y ventilación con la tapa puesta.
+https://www.speedybee.com/speedybee-f405-v4-bls-55a-30x30-fc-esc-stack/
+07 · Ventana de 24,5 × 17,2 mm para placa 23,7 × 16,3. Comprobar conectores y retención. El marco solo guía lateralmente.
+06 · Cámara provisional. GNSS aún sin alojamiento. No incluyen cableado, herrajes ni antenas en el cálculo de interferencias.
+Antes de cualquier vuelo faltan pruebas de resistencia y vibraciones, balance, compatibilidad eléctrica, consumo y temperatura bajo carga, empuje, control y pérdida de enlace. Sin validación de cartografía ni vuelo.`,
+
       "Referencia/Ensamble.3mf": O.threeMF(
         { list: d.items.filter((t) => t.id !== "buy") },
         d,
@@ -186,7 +340,8 @@ function civilQuad(B, O, skin) {
       JSON.stringify(
         {
           code: "C19",
-          revision: "A",
+          revision: "B",
+          shopping,
           units: "mm",
           scope: "dry-fit",
           parts: d.parts.map(({ label, id, size, qty }) => ({
@@ -202,6 +357,6 @@ function civilQuad(B, O, skin) {
       extra,
     );
   }
-  return { p, d, beds, bundle };
+  return { p, d, beds, bundle, shopping, total, csv };
 }
 if (typeof module === "object") module.exports = civilQuad;
