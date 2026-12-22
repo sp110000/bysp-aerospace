@@ -335,7 +335,7 @@
     ].join("\r\n");
     return zip(files);
   }
-  root.Output = { threeMF, pack, bundle, stl, origin, csv };
+  root.Output = { threeMF, pack, bundle, stl, origin, csv, zip };
 })(
   typeof module === "object" ? module.exports : window,
   typeof module === "object" ? require("./model.js").BSP : window.BSP,

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b111b" />
+    <title>Maquetas 3D · BySP Aerospace</title>
+    <link rel="stylesheet" href="studio.css?v=600" />
+    <link rel="icon" href="192.png?v=2" />
+    <link rel="manifest" href="app.webmanifest" />
+  </head>
+  <body class="gallery">
+    <header>
+      <a class="brand" href="./"
+        ><img src="192.png?v=2" alt="" />BySP Aerospace <em>OS</em></a
+      ><a href="./">← Estudio de drones</a><small id="saved"></small>
+    </header>
+    <main>
+      <div class="bar">
+        <div class="intro">
+          <div class="eyebrow">COLECCIÓN 01 · MAQUETAS ESTÁTICAS</div>
+          <h1></h1>
+        </div>
+        <select id="choose" aria-label="Elegir maqueta"></select
+        ><button class="primary" id="topZip">↓ ZIP · STL + 3MF</button>
+      </div>
+      <div class="layout">
+        <div class="workspace">
+          <div class="viewport concept">
+            <div class="vhead">
+              <div class="modes">
+                <button data-mode="full">Montada</button
+                ><button data-mode="split">Despiece</button
+                ><button data-mode="bed">Camas</button>
+              </div>
+              <select
+                hidden
+                id="bedSelect"
+                aria-label="Cama de impresión"
+              ></select>
+            </div>
+            <canvas aria-label="Maqueta 3D interactiva"></canvas>
+            <div class="bottom">
+              <span id="scene"></span>
+              <div class="tools">
+                <button id="minus" title="Alejar">−</button
+                ><button id="plus" title="Acercar">+</button
+                ><button id="plan">Planta</button
+                ><button id="reset" title="Centrar">↺</button>
+              </div>
+            </div>
+          </div>
+          <div class="stats">
+            <div>Ancho<b id="w"></b></div>
+            <div>Fondo<b id="y"></b></div>
+            <div>Alto<b id="z"></b></div>
+            <div>Piezas<b id="count"></b></div>
+          </div>
+          <div id="status" role="status"></div>
+          <p id="desc"></p>
+        </div>
+        <aside>
+          <div class="eyebrow">BYSP · V6.0</div>
+          <h2>Selecciona una maqueta</h2>
+          <div id="collection"></div>
+          <form id="controls">
+            <label>Escala <output id="ratio"></output></label
+            ><input
+              id="scale"
+              aria-label="Escala"
+              type="range"
+              min="65"
+              max="150"
+              value="100"
+            />
+            <label
+              >Peana a escala 100 % · mm<input
+                id="base"
+                type="number"
+                min="66"
+                max="110"
+                required
+                value="80"
+            /></label>
+            <label
+              >Color de acento<select id="accent">
+                <option value="#218fff">Azul</option>
+                <option value="#00c6a2">Jade</option>
+                <option value="#fa783a">Cobre</option>
+              </select></label
+            >
+            <label
+              >Material<select id="material">
+                <option>PLA</option>
+                <option>PETG</option>
+                <option>ASA</option>
+              </select></label
+            >
+            <label
+              >Cama cuadrada · mm<input
+                id="bed"
+                required
+                type="number"
+                min="80"
+                max="600"
+                value="220"
+            /></label>
+            <label
+              >Altura útil · mm<input
+                id="height"
+                required
+                type="number"
+                min="30"
+                max="600"
+                value="220"
+            /></label>
+          </form>
+          <button class="primary" id="download">↓ Descargar maqueta</button>
+          <p>
+            El ZIP incluye STL individuales, camas STL y 3MF, inventario y guía
+            de montaje. Los colores indican el acabado sugerido.
+          </p>
+        </aside>
+      </div>
+      <section class="panel">
+        <h2>Descargar piezas STL</h2>
+        <div id="list"></div>
+        <p>
+          Maquetas de exposición sin funciones de vuelo o transporte. Abre una
+          sola versión de cada cama en tu laminador a escala 100 % en
+          milímetros. Comprueba la vista previa antes de imprimir y ensaya la
+          posición en seco antes de pegar. No se han realizado pruebas físicas.
+        </p>
+      </section>
+    </main>
+    <script src="earcut.min.js?v=600"></script>
+    <script src="model.js?v=600"></script>
+    <script src="export.js?v=600"></script>
+    <script src="view.js?v=600"></script>
+    <script src="mini.js?v=600"></script>
+    <script src="gallery.js?v=600"></script>
+  </body>
+</html>

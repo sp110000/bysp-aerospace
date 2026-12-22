@@ -176,7 +176,13 @@ function viewer(canvas) {
           : family === 2 || family === 5
             ? -0.6
             : -0.28;
-      pitch = plan ? Math.PI / 2 : family === 1 ? 0.42 : 0.72;
+      pitch = plan
+        ? Math.PI / 2
+        : family === "portrait"
+          ? 0.33
+          : family === 1
+            ? 0.42
+            : 0.72;
       zoom = 1;
       request();
     },

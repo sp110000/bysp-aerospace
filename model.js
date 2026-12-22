@@ -859,6 +859,9 @@
   }
 
   root.BSP = {
+    extrude,
+    disk,
+    rect,
     families,
     isWing,
     defaults,

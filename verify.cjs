@@ -89,3 +89,13 @@ for (const n of [1, 2, 3, 5]) {
   console.log(n, total);
 }
 assert.deepEqual(Object.keys(presets), ["1", "2", "3", "4", "5", "6", "8"]);
+const M = require("./mini").Mini;
+for (const code in M.catalog)
+  for (const scale of [65, 100, 150]) {
+    const p = { ...defaults, code, scale, base: 80, bed: 300, depth: 300 },
+      d = M.sculpture(p);
+    assert.equal(d.errors.length, 0);
+    for (const part of d.parts) check({ ...part, volume: part.grams });
+    assert.equal(pack(p, d).flatMap((b) => b.list).length, d.parts.length);
+  }
+console.log("10 maquetas verificadas en 3 escalas");

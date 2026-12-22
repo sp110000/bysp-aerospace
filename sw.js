@@ -1,16 +1,19 @@
-const id = "bysp-aero-v5.0.0",
+const id = "bysp-aero-v6.0.0",
   files = [
     "./",
     "./index.html",
+    "./maquetas.html",
+    "./mini.js?v=600",
+    "./gallery.js?v=600",
     "./app.js",
     "./taller.html",
-    "./studio.js?v=500",
-    "./studio.css?v=500",
-    "./model.js?v=500",
-    "./concept.js?v=500",
-    "./view.js?v=500",
-    "./export.js?v=500",
-    "./earcut.min.js?v=500",
+    "./studio.js?v=600",
+    "./studio.css?v=600",
+    "./model.js?v=600",
+    "./concept.js?v=600",
+    "./view.js?v=600",
+    "./export.js?v=600",
+    "./earcut.min.js?v=600",
     "./app.webmanifest",
     "./192.png?v=2",
     "./512.png?v=2",
@@ -50,7 +53,11 @@ self.onfetch = (e) => {
   if (
     e.request.mode === "navigate" &&
     url.origin === base.origin &&
-    [base.pathname, base.pathname + "index.html"].includes(url.pathname)
+    [
+      base.pathname,
+      base.pathname + "index.html",
+      base.pathname + "maquetas.html",
+    ].includes(url.pathname)
   ) {
     e.respondWith(
       fetch(e.request, { cache: "no-store" })
@@ -58,7 +65,9 @@ self.onfetch = (e) => {
           if (!r.ok) throw Error("Sin conexión");
           return r;
         })
-        .catch(async () => (await caches.open(id)).match(base.href)),
+        .catch(async () =>
+          (await caches.open(id)).match(new URL(url.pathname, base).href),
+        ),
     );
     return;
   }
