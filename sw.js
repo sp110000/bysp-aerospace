@@ -1,4 +1,4 @@
-const id = "bysp-aero-v14.0.0",
+const id = "bysp-aero-v14.1.0",
   files = [
     "./",
     "./index.html",
@@ -33,9 +33,11 @@ const id = "bysp-aero-v14.0.0",
     "./power.js?v=910",
     "./trials.js?v=910",
     "./earcut.min.js?v=800",
-    "./app.webmanifest",
-    "./192.png?v=2",
-    "./512.png?v=2",
+    "./app.webmanifest?v=15",
+    "./bysp-delta.svg",
+    "./delta-48.png",
+    "./delta-192.png",
+    "./delta-512.png",
   ];
 self.oninstall = (e) =>
   e.waitUntil(

@@ -1,1 +1,1 @@
-{"name":"BySP Aerospace OS","short_name":"BySP Aero","start_url":"./","scope":"./","display":"standalone","theme_color":"#101517","background_color":"#101517","icons":[{"src":"192.png?v=2","type":"image/png","sizes":"192x192"},{"src":"512.png?v=2","type":"image/png","sizes":"512x512"}]}
+{"name":"BySP Aerospace OS","short_name":"BySP Aero","start_url":"./","scope":"./","display":"standalone","theme_color":"#101517","background_color":"#101517","icons":[{"src":"delta-192.png","type":"image/png","sizes":"192x192"},{"src":"delta-512.png","type":"image/png","sizes":"512x512"}]}
