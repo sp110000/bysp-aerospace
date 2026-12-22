@@ -1,4 +1,6 @@
-# BySP Aerospace OS V20
+# BySP Aerospace OS V21
+
+[C19 · Cuadricóptero civil BySP](https://aerospace.historiasclinicas.net/c19.html) · Revisión A de ajuste mecánico. Ejecutar `node c19.test.cjs` y usar `python build_c19.py` para regenerar la cubierta. El prototipo no tiene validación de vuelo.
 
 [Explorar los 19 conceptos](https://aerospace.historiasclinicas.net/) · [Orbital O1](https://aerospace.historiasclinicas.net/#O1) · [Tailsitter](https://aerospace.historiasclinicas.net/#TS)
 

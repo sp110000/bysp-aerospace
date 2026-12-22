@@ -4,7 +4,7 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   />
-  <title>C19 · BySP Aerospace</title
+  <title>Equipo terrestre · BySP Aerospace</title
   ><link rel="icon" href="bysp-delta.svg" />
   <style>
     * {
@@ -139,16 +139,9 @@
   <header><a href="./#coleccion">◀ BySP Aerospace</a><b>Colombia</b></header>
   <main>
     <section class="hero">
-      <small>C19 / OPERACIÓN CIVIL</small>
+      <small>EQUIPO TERRESTRE</small>
       <h1>Cartografía e inspección</h1>
-      <p>
-        Plataforma propuesta · DJI Mavic 3E de fábrica. La cámara de 20 MP con
-        obturador mecánico permite adquirir imágenes para cartografía. La
-        integración y las pruebas de campo están pendientes.
-      </p>
-      <a href="https://enterprise.dji.com/mavic-3-enterprise/specs"
-        >Ficha del fabricante ↗</a
-      >
+      <p>Herramientas auxiliares de campo.</p><a href="./c19.html">Abrir el cuadricóptero BySP C19 ↗</a>
     </section>
     <article>
       <section>
@@ -232,7 +225,7 @@
     };
     side.oninput();
     q("zip").onclick = () =>
-      save("BySP-C19-Tierra.zip", Output.zip(groundKit(+side.value)));
+      save("BySP-Tierra.zip", Output.zip(groundKit(+side.value)));
     let img,
       point,
       name,
@@ -322,7 +315,7 @@
     };
     q("save").onclick = () =>
       save(
-        "C19-inspeccion.json",
+        "BySP-inspeccion.json",
         new Blob([JSON.stringify(rows, null, 2)], { type: "application/json" }),
       );
   </script>

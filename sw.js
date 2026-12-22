@@ -1,8 +1,11 @@
-const id = "bysp-aero-v20.1.0",
+const id = "bysp-aero-v21.0.0",
   files = [
     "./",
     "./index.html",
     "./campo.html",
+    "./c19.html",
+    "./c19.js",
+    "./c19-skin.js",
     "./campo.js",
     "./master.js?v=2000",
     "./master.css?v=2000",
