@@ -1,10 +1,20 @@
-# BySP Aerospace OS V15
+# BySP Aerospace OS V16
 
 [Explorar los 19 conceptos](https://aerospace.historiasclinicas.net/) · [Orbital O1](https://aerospace.historiasclinicas.net/#O1) · [Tailsitter](https://aerospace.historiasclinicas.net/#TS)
 
+## V16 · Maquetas derivadas de la colección
+
+[Orbital O1](https://aerospace.historiasclinicas.net/maquetas.html#O1) y [Tailsitter](https://aerospace.historiasclinicas.net/maquetas.html#TS) ilustran el flujo de los 19 modelos. En Maquetas la vista Concepto muestra la miniatura cerrada con pintura proyectada. Acabado permite variar el acento. Montada y Despiece identifican las dos mitades. Camas aplica los giros y traslaciones que usan los archivos STL y 3MF. La cuadrícula de 20 mm es una guía del visor. Los archivos no contienen texturas ni soportes.
+
+La escala 100 % corresponde a 120 mm en la dimensión mayor. Las dos caras de unión se orientan hacia la cama. Comprueba voladizos, soportes, espesor mínimo y espacio para el borde de adhesión en tu laminador. Los cálculos de material suponen relleno macizo. No se han impreso ni validado físicamente. El material y la escala son de exposición.
+
+La fuente es Aero.geometry en aero.js. build_display.py muestrea la envolvente de cada escena, une detalles aislados, rellena huecos, simplifica y divide el sólido por un plano longitudinal. La discretización engrosa bordes y fusiona componentes. No es una reproducción dimensional exacta del GLB. Para regenerar los archivos de models16 se requiere Node, Python, numpy, scipy, scikit-image, trimesh, fast-simplification y manifold3d. Ejecutar python build_display.py y node solid.test.cjs. Verificar las dos mitades de cada modelo antes de publicar.
+
+Las maquetas V16 sustituyen a las esculturas anteriores del catálogo. LAB conserva su muestrario. El kit didáctico V15 y el Estudio de banco son independientes.
+
 ## V15 · Montaje de exposición
 
-Los 19 códigos tienen una [vista de montaje](https://aerospace.historiasclinicas.net/#montaje/X4). Cada modelo incluye una silueta simplificada, piezas decorativas de electrónica y distintivos fijos. La barra recorre seis etapas. El ZIP de maqueta contiene diez STL en mm, cantidades, colores y una guía de pegado. Se conservan las marcas de impresión por navegador y modelo. Para CX se alternan los adornos 08 y 09. Los colores sirven de guía de acabado y no van embebidos en STL.
+Los 19 códigos tienen una [vista de montaje](https://aerospace.historiasclinicas.net/#kit15/X4). Cada modelo incluye una silueta simplificada, piezas decorativas de electrónica y distintivos fijos. La barra recorre seis etapas. El ZIP de maqueta contiene diez STL en mm, cantidades, colores y una guía de pegado. Se conservan las marcas de impresión por navegador y modelo. Para CX se alternan los adornos 08 y 09. Los colores sirven de guía de acabado y no van embebidos en STL.
 
 Los modelos H1, AF, Y3, X4, VTOL, X6 y X8 enlazan además a proyectos de banco independientes y permiten exportar un registro de compras. Solo X4, X6 y X8 cuentan con formularios de ensayo. Las maquetas estáticas no se convierten en chasis de vuelo. No se han realizado impresiones, pruebas de encaje, validación eléctrica ni ensayos de vuelo de estos kits.
 
@@ -32,7 +42,7 @@ Ejecuta `node balance.test.cjs` para comprobar la escala, las masas, la validaci
 
 El catálogo comparte un visor 3D con giro, zoom, vistas ortográficas, paletas y exportación GLB y PNG. El filtro agrupa por familia. Ver todos despliega los 19 modelos en la página. La URL identifica el modelo. La última selección y el acabado se guardan por navegador. Las flechas del teclado giran el modelo enfocado y la tecla Inicio restaura la cámara. La vista vertical cambia la orientación de observación, sin simular maniobras.
 
-Los GLB de visualización usan colores de vértice, material de doble cara y unidades conceptuales. Las superficies se solapan y no son sólidos mecánicos certificados. Los archivos STL y 3MF de las maquetas y el banco siguen siendo los diseños anteriores. Abrir un chasis de otra familia crea un proyecto nuevo para preservar las medidas actuales. El estudio mantiene el diseño mecánico y su ilustración de carcasa específica.
+Los GLB de visualización usan colores de vértice, material de doble cara y unidades conceptuales. Las superficies se solapan y no son sólidos mecánicos certificados. Maquetas usa los sólidos V16 y el banco conserva sus diseños mecánicos. Abrir un chasis de otra familia crea un proyecto nuevo para preservar las medidas actuales. El estudio mantiene el diseño mecánico y su ilustración de carcasa específica.
 
 ## Geometría y aire
 

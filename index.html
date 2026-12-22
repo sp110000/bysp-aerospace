@@ -54,7 +54,7 @@
               ><span>Acabado</span>
             </div>
             <p id="kitInfo"></p>
-            <button id="kitZip">↓ Maqueta · ZIP con 10 STL</button>
+            <button id="kitZip">↓ Kit didáctico simplificado · V15</button>
           </div>
           <div class="kitPaper">
             <div class="kicker">Lista de impresión</div>
@@ -143,7 +143,7 @@
           ><button id="recenter" aria-label="Restablecer vista">↺</button>
         </div>
       </div>
-      <button id="openKit">Montaje 3D · Maqueta y piezas →</button>
+      <button id="openKit">Maqueta del concepto · STL y 3MF →</button>
       <section id="engineering" aria-label="Ficha de ingeniería">
         <article id="study13" hidden>
           <div class="eyebrow">Ingeniería gráfica · Comparación visual</div>
@@ -281,9 +281,10 @@
         </div>
         <div id="shelf"></div>
         <div class="shelfFoot">
+          <button id="legacy15">Kit didáctico V15</button>
           <span
-            >Conceptos 3D · Los STL de banco y exposición son diseños
-            distintos</span
+            >Impresión de exposición · Los chasis de banco son
+            independientes</span
           ><button id="metrics12">Ficha de ingeniería →</button
           ><button id="work11"></button>
         </div>
@@ -304,7 +305,7 @@
         ><button id="import">Importar</button
         ><input hidden type="file" accept=".json" id="file" /><button id="json">
           Guardar JSON</button
-        ><button id="zip" class="primary">↓ ZIP · STL + 3MF</button>
+        ><button id="zip" class="primary">↓ ZIP de banco</button>
       </div>
       <details id="ops" class="panel">
         <summary>Telemetría e inventario</summary>
@@ -602,7 +603,7 @@
           <div class="viewport">
             <div class="vhead">
               <div class="modes" id="modes">
-                <button data-view="concept">Concepto</button
+                <button data-view="concept">Referencia</button
                 ><button data-view="shell">Carrocería</button
                 ><button data-view="full">Montado</button
                 ><button data-view="split">Despiece</button
@@ -632,8 +633,7 @@
               </select></label
             >
             <span id="artNote"
-              >Vista conceptual. Consulta las medidas del chasis en
-              Montado.</span
+              >El ZIP del Estudio contiene el chasis de banco. Para imprimir esta silueta, abre Maquetas.</span
             >
           </div>
           <div id="identity" hidden>
@@ -824,8 +824,8 @@
     <script src="flight-view.js?v=1100"></script>
     <script src="flow.js?v=1100"></script>
     <script src="studio.js?v=1200"></script>
-    <script src="kit.js?v=1500"></script>
-    <script src="assembly.js?v=1500"></script>
-    <script src="fleet.js?v=1500"></script>
+    <script src="kit.js?v=1600"></script>
+    <script src="assembly.js?v=1600"></script>
+    <script src="fleet.js?v=1600"></script>
   </body>
 </html>

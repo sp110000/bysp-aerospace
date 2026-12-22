@@ -86,10 +86,10 @@ function displayAssembly() {
     }
     $("kitTitle").textContent = Aero.catalog.find((a) => a[0] === code)[1];
     $("kitTag").textContent =
-      code + " / Maqueta estática · " + Aero.finishes[finish][0];
+      code + " / Kit simplificado V15 · " + Aero.finishes[finish][0];
     $("kitInfo").textContent =
       kit.caption +
-      ". Componentes macizos de exposición. Sin conexiones, movimiento ni capacidad de vuelo. El ZIP incluye la guía de pegado y la lista de piezas.";
+      ". Esquema didáctico independiente de la maqueta del concepto. Sin conexiones, movimiento ni capacidad de vuelo. El ZIP incluye la guía de pegado y la lista de piezas.";
     $("kitSummary").textContent =
       "Marca cada fila al imprimir todas sus copias. Las medidas están en mm.";
     $("kitParts").replaceChildren();
