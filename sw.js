@@ -1,4 +1,4 @@
-const id = "bysp-aero-v3.0.0",
+const id = "bysp-aero-v3.1.0",
   files = [
     "./",
     "./index.html",

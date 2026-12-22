@@ -88,3 +88,18 @@ for (const n of [1, 2, 3, 5]) {
       }
   console.log(n, total);
 }
+for (const span of [80, 120, 140, 180])
+  for (const pedestal of [18, 36, 60])
+    for (const plinth of [60, 78, 100]) {
+      const p = { ...defaults, n: 0, span, pedestal, plinth },
+        d = design(p);
+      assert.equal(d.parts.length, 7);
+      d.parts.forEach(check);
+      assert.equal(pack(p, d).flatMap((b) => b.list).length, 7);
+      assert.equal(d.title, "BySP Delta D1");
+      assert(d.parts.every((t) => t.volume > 0 && Number.isFinite(t.volume)));
+    }
+assert(
+  design({ ...defaults, n: 0, span: 180, bed: 100, depth: 100 }).errors.length,
+);
+console.log("D1: 36 configuraciones verificadas");

@@ -25,7 +25,23 @@ const schema = {
     ["qty", "Drones por lote", 1, 100, 1],
   ],
 };
+const displayFields = [
+  ["pedestal", "Altura de columna · mm", 18, 60, 1],
+  ["plinth", "Ancho de peana · mm", 60, 100, 1],
+];
 function fieldsFor(n) {
+  if (n === 0)
+    return {
+      geometry: [
+        ["span", "Ancho de maqueta · mm", 80, 180, 1],
+        ...displayFields,
+      ],
+      fix: [],
+      printer: schema.printer.map((f) =>
+        f[0] === "qty" ? ["qty", "Maquetas por lote", 1, 100, 1] : f,
+      ),
+    };
+
   const special = n === 1 || BSP.isWing(n);
   let geometry = schema.geometry;
   if (n === 3)
@@ -64,13 +80,14 @@ const fresh = (i = 1) => ({ ...BSP.defaults, name: "Proyecto " + i });
 function valid(p) {
   return (
     p &&
-    [1, 2, 3, 4, 5, 6, 8].includes(p.n) &&
+    [0, 1, 2, 3, 4, 5, 6, 8].includes(p.n) &&
     typeof p.name === "string" &&
     p.name.length <= 64 &&
     [
       ...Object.values(fieldsFor(p.n)).flat(),
       ...schema.geometry.slice(2),
       ...schema.fix,
+      ...displayFields.filter(([k]) => k in p),
       ["reach", "", 70, 100, 1],
     ]
       .filter(([k]) => p[k] !== undefined || k !== "reach" || p.n === 5)
@@ -162,6 +179,7 @@ function controls() {
   }
 }
 const glyph = {
+  0: '<path d="M0 -21 L7 -6 23 6 23 10 7 6 0 10 -7 6 -23 10 -23 6 -7 -6Z M0 -12V4 M0 10v6 M-10 17H10"/>',
   1: '<path d="M-14 7h20l13-9 5-1v6L7 10h-22q-13-1-5-9l6-5H0l6 11M-7-4v-9m-17 0h34M-14 10l-2 5m14-5 2 5m-20 0H4"/><circle cx="21" cy="0" r="5"/>',
   2: '<path d="M-3-13q3-12 6 0l1 7 20 6v5L4 3l-2 11 7 3v3H-9v-3l7-3-2-11-20 2V0l20-6Z"/>',
 };
@@ -173,7 +191,7 @@ glyph[5] =
       [-11, 11].map((y) => '<circle cx="' + x + '" cy="' + y + '" r="4"/>'),
     )
     .join("");
-for (let n of [1, 3, 4, 6, 8, 2, 5]) {
+for (let n of [1, 3, 4, 6, 8, 2, 5, 0]) {
   let b = btn("X" + n, () => {
     if (p.n === n) return;
     p.n = n;
@@ -206,8 +224,13 @@ for (let n of [1, 3, 4, 6, 8, 2, 5]) {
   b.innerHTML =
     svg +
     "</svg>" +
-    ({ 1: "Rotor único", 2: "Ala fija", 3: "Tricóptero", 5: "VTOL" }[n] ||
-      "X" + n);
+    ({
+      0: "Delta D1",
+      1: "Rotor único",
+      2: "Ala fija",
+      3: "Tricóptero",
+      5: "VTOL",
+    }[n] || "X" + n);
   b.title = BSP.families[n][0];
   b.setAttribute("aria-label", b.title);
   $("#types").append(b);
@@ -250,9 +273,11 @@ function scene() {
   } else {
     view.set(
       d.items.filter(
-        (x) => (mode !== "frame" && mode !== "bed") || x.id !== "buy",
+        (x) =>
+          (mode !== "frame" && mode !== "bed") ||
+          (d.display ? Number(x.id) <= 4 : x.id !== "buy"),
       ),
-      mode === "split" ? 35 : 0,
+      mode === "split" ? (d.display ? 20 : 35) : 0,
     );
     if (mode === "bed") label = "Camas pendientes";
   }
@@ -290,6 +315,24 @@ function download(name, b) {
 function project() {
   return JSON.stringify({ version: 3, drone: p }, null, 2);
 }
+function lamp() {
+  const enabled = $("#switch").checked,
+    R = Number($("#resistor").value);
+  const ma = enabled ? (1000 * (5 - 3)) / R : 0;
+  $("#reading").textContent =
+    ma.toFixed(2) + " mA · " + (ma * 3).toFixed(1) + " mW en el LED";
+  if (!d?.display) return;
+  d.items.find((t) => t.id === "07").color = !enabled
+    ? "#172336"
+    : R === 220
+      ? "#4af4c4"
+      : R === 470
+        ? "#24ab90"
+        : "#18605c";
+  scene();
+}
+$("#switch").onchange = lamp;
+$("#resistor").onchange = lamp;
 function update() {
   d = BSP.design(p);
   beds = Output.pack(p, d);
@@ -303,6 +346,15 @@ function update() {
   $("#count").textContent = d.parts.reduce((s, t) => s + t.qty, 0);
   $("#dimension").textContent = d.dimension;
   $("#family").textContent = d.title;
+  $("#fix").parentElement.hidden = !!d.display;
+  $("#lab").hidden = !d.display;
+  document
+    .querySelectorAll(".regular")
+    .forEach((e) => (e.hidden = !!d.display));
+  $('[data-view="frame"]').textContent = d.display ? "Sin peana" : "Chasis";
+  $("#unit").textContent = d.display ? "maqueta" : "dron";
+  $("#units").textContent = d.display ? "maqueta" : "dron";
+
   $("#notice").textContent = d.notice || "";
   $("#notice").hidden = !d.notice;
   $("#guide").textContent = (d.steps || []).join(" ");
@@ -323,7 +375,7 @@ function update() {
       : "✓ " +
         beds.length +
         (beds.length === 1 ? " cama" : " camas") +
-        " por dron · " +
+        (d.display ? " por maqueta · " : " por dron · ") +
         p.material) +
     (d.metric
       ? " · " + d.metric
@@ -383,13 +435,16 @@ function update() {
       return el;
     }),
   );
-  scene();
+  if (d.display) lamp();
+  else scene();
   save();
 }
 function select(i) {
   db.i = i;
   p = db.projects[i];
-  if (p.reach == null) p.reach = 84;
+  p.reach ??= 84;
+  p.pedestal ??= 36;
+  p.plinth ??= 78;
   $("#projects").replaceChildren(
     ...db.projects.map((v, i) => new Option(v.name || "Sin título", i)),
   );
@@ -467,7 +522,17 @@ $("#minus").onclick = () => view.zoom(0.8);
 $("#plus").onclick = () => view.zoom(1.25);
 $("#home").onclick = () => view.home(false, p.n);
 $("#top").onclick = () => view.home(true);
-select(db.i);
+function openDelta() {
+  if (location.hash !== "#delta-d1") return false;
+  const i = db.projects.findIndex((q) => q.n === 0);
+  if (i >= 0) select(i);
+  else
+    add({ ...fresh(), n: 0, span: BSP.presets[0][0], name: "BySP Delta D1" });
+  history.replaceState(null, "", location.pathname + location.search);
+  return true;
+}
+if (!openDelta()) select(db.i);
+window.addEventListener("hashchange", openDelta);
 if ("serviceWorker" in navigator)
   navigator.serviceWorker
     .register("./sw.js")

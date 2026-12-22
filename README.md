@@ -22,3 +22,7 @@ Publicar la raíz de main en GitHub Pages. Para desarrollo ejecutar python3 -m h
 - export.js exporta STL binario y 3MF Core. Compara dos ordenaciones de rectángulos con giros de 90 grados, separación y margen de 5 mm. No garantiza el mínimo de camas.
 - studio.js gestiona proyectos locales, lotes y controles.
 - Ejecutar node test.cjs y node verify.cjs con Node 20 o superior.
+
+## V3.1 · BySP Delta D1
+
+El enlace #delta-d1 abre la maqueta decorativa existente o crea un proyecto independiente sin modificar los diseños anteriores. Permite variar el ancho, la altura de la columna y el ancho de la peana. Las siete piezas se unen por contacto superficial con adhesivo adecuado al material. La simulación de LED de la peana solo ilustra corriente y potencia en un circuito ideal. No contiene sistemas de vuelo, electrónica física ni propulsión.

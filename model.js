@@ -77,8 +77,13 @@
       a[0] * b[1] - a[1] * b[0],
     ];
   };
-  const vol = (f) => f.reduce((v, t) => v + (normal(t)[2] * t[0][2]) / 2, 0);
+  const vol = (f) =>
+    f.reduce(
+      (v, t) => v + (normal(t)[2] * (t[0][2] + t[1][2] + t[2][2])) / 3 / 2,
+      0,
+    );
   const presets = {
+    0: [140, 6],
     1: [260, 2],
     2: [380, 4],
     3: [310, 6],
@@ -90,6 +95,8 @@
   const defaults = {
     n: 4,
     reach: 84,
+    pedestal: 36,
+    plinth: 78,
     span: 310,
     prop: 6,
     width: 21,
@@ -375,7 +382,166 @@
       dimension: n === 3 ? "Círculo de ejes" : "Entre motores",
     };
   }
+  // Escultura de sobremesa. Las piezas se presentan sobre caras planas.
+  function deltaDisplay(p) {
+    const k = p.span / 140,
+      H = p.pedestal,
+      parts = [],
+      items = [],
+      errors = [];
+    const density = { PLA: 1.24, PETG: 1.27, ASA: 1.07 }[p.material];
+    function add(label, f, color, x, y, z, explode) {
+      const id = String(parts.length + 1).padStart(2, "0");
+      const volume = vol(f),
+        part = {
+          label,
+          id,
+          f,
+          color,
+          qty: 1,
+          volume,
+          grams: (volume * density) / 1000,
+          ...bounds(f),
+        };
+      parts.push(part);
+      items.push({ id, color, f: move(f, x, y, z), explode });
+      const [w, d, h] = part.size;
+      if (
+        h > p.height ||
+        Math.min(w, d) > Math.min(p.bed, p.depth) - 10 + 1e-6 ||
+        Math.max(w, d) > Math.max(p.bed, p.depth) - 10 + 1e-6
+      )
+        errors.push(
+          label +
+            " fuera del volumen útil. Reduce la maqueta o ajusta la cama.",
+        );
+    }
+    function shape(outline, h) {
+      return extrude(
+        outline.map(([x, y]) => [x * k, y * k]),
+        h,
+      );
+    }
+    const right = [
+      [3, -54],
+      [9, -43],
+      [18, -20],
+      [34, -3],
+      [65, 18],
+      [70, 25],
+      [68, 34],
+      [38, 25],
+      [22, 22],
+      [12, 25],
+      [7, 32],
+    ];
+    const mirrored = (a) =>
+      a
+        .slice()
+        .reverse()
+        .map(([x, y]) => [-x, y]);
+    const base = 5 + H,
+      deck = base + 4;
+    add(
+      "Silueta Delta D1",
+      shape([...right, ...mirrored(right)], 4),
+      "#aedcff",
+      0,
+      0,
+      base,
+      0,
+    );
+    const dome = extrude(
+      disk(1, 0, 0, 32).map(([x, y]) => [9 * x * k, 24 * y * k]),
+      1,
+    );
+    // Cupula ornamental facetada de sección decreciente.
+    const rings = [1, 0.96, 0.83, 0.6, 0.32].map((scale, i) =>
+      disk(1, 0, 0, 32).map(([x, y]) => [
+        9 * k * scale * x,
+        24 * k * scale * y,
+        1 + k * i * 2.4,
+      ]),
+    );
+    const cap = dome.filter((t) => !t.every((v) => v[2] === 1));
+    for (let i = 0; i < 32; i++) {
+      const j = (i + 1) % 32;
+      for (let r = 1; r < rings.length; r++) {
+        let a = rings[r - 1],
+          b = rings[r];
+        cap.push([a[i], a[j], b[j]], [a[i], b[j], b[i]]);
+      }
+      cap.push([rings[4][i], rings[4][j], [0, 0, 1 + 10 * k]]);
+    }
+    add("Cúpula decorativa", cap, "#258afa", 0, -10 * k, deck, 1.3);
+    const stripe = [
+      [15, -13],
+      [29, 1],
+      [60, 22],
+      [48, 17],
+      [24, 6],
+      [15, -4],
+    ];
+    add(
+      "Relieve izquierdo",
+      shape(mirrored(stripe), 1.6),
+      "#326fc2",
+      0,
+      0,
+      deck,
+      0.6,
+    );
+    add("Relieve derecho", shape(stripe, 1.6), "#326fc2", 0, 0, deck, 0.6);
+    add("Columna", extrude(rect(14, 18, 0, 0, 3), H), "#6283b3", 0, 2, 5, -0.8);
+    add(
+      "Peana",
+      extrude(rect(p.plinth, 56, 0, 0, 10), 5),
+      "#345177",
+      0,
+      0,
+      0,
+      -1.8,
+    );
+    add(
+      "Indicador de la peana",
+      extrude(disk(4), 1.5),
+      "#4af4c4",
+      0,
+      -20,
+      5,
+      -1.6,
+    );
+    return {
+      parts,
+      items,
+      errors,
+      display: true,
+      dimension: "Ancho de maqueta",
+      grams: parts.reduce((s, t) => s + t.grams, 0),
+      metric: "Altura total " + (deck + 1 + 10 * k).toFixed(1) + " mm",
+      hardware: [
+        [
+          "Adhesivo para maquetas",
+          1,
+          "Compatible con el material elegido. Sin electrónica física.",
+        ],
+      ],
+      notice:
+        "Escultura estática sobre peana. La luz es una simulación educativa. Sin sistemas de vuelo.",
+      steps: [
+        "Imprime las siete piezas con su cara plana sobre la cama. Comprueba el encaje antes de pegar.",
+        "Centra la columna 05 en la peana 06 a 2 mm hacia atrás. Coloca el disco 07 sobre la peana a 20 mm del centro hacia el frente.",
+        "Orienta la punta de 01 hacia el disco. El eje de la columna queda a " +
+          (54 * k + 2).toFixed(1) +
+          " mm de la punta. Fija la cúpula 02 centrada a " +
+          (44 * k).toFixed(1) +
+          " mm de la punta y los relieves 03 y 04 en espejo según el visor.",
+      ],
+    };
+  }
+
   const families = {
+    0: ["BySP Delta D1", "D1"],
     1: ["Rotor único", "H1"],
     2: ["Ala fija", "AF"],
     3: ["Tricóptero", "Y3"],
@@ -386,7 +552,12 @@
   };
   const isWing = (n) => n === 2 || n === 5;
   function design(p) {
-    let d = isWing(p.n) || p.n === 1 ? airframe(p) : radial(p);
+    let d =
+      p.n === 0
+        ? deltaDisplay(p)
+        : isWing(p.n) || p.n === 1
+          ? airframe(p)
+          : radial(p);
     d.title = families[p.n][0];
     d.code = families[p.n][1];
     return d;

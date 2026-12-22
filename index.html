@@ -55,13 +55,13 @@
               <span id="dimension">Entre motores</span><b id="spanStat"></b>
             </div>
             <div>Masa impresa<b id="mass"></b></div>
-            <div>Material por dron<b id="cost"></b></div>
-            <div>Piezas por dron<b id="count"></b></div>
+            <div>Material por <span id="unit">dron</span><b id="cost"></b></div>
+            <div>Piezas por <span id="units">dron</span><b id="count"></b></div>
           </div>
           <div id="status" role="status"></div>
         </div>
         <aside>
-          <div class="eyebrow">PROYECTO · V3</div>
+          <div class="eyebrow">PROYECTO · V3.1</div>
           <input id="title" aria-label="Nombre del proyecto" maxlength="64" />
           <div class="tabs">
             <button data-tab="design">Diseño</button
@@ -73,6 +73,25 @@
             <div id="types"></div>
             <p id="notice" hidden></p>
             <div id="geometry"></div>
+            <details id="lab" hidden>
+              <summary>Laboratorio · LED de la peana</summary>
+              <p>
+                Simulación ideal de corriente continua. Fuente de 5 V y LED de 3
+                V en serie con una resistencia.
+              </p>
+              <label
+                >Luz virtual<input type="checkbox" checked id="switch"
+              /></label>
+              <label
+                >Resistencia<select id="resistor">
+                  <option value="220">220 Ω</option>
+                  <option value="470">470 Ω</option>
+                  <option value="1000">1 kΩ</option>
+                </select></label
+              >
+              <p>I = (5 V − 3 V) / R · P = 3 V × I</p>
+              <b id="reading"></b>
+            </details>
             <details>
               <summary>Montajes y tolerancias</summary>
               <div id="fix"></div>
@@ -84,7 +103,7 @@
             <p>
               La cama útil descuenta 5 mm por lado. Comprueba faldas, bordes,
               soportes y consumo en el laminador. El ZIP incluye las camas de un
-              dron. Repite el juego por unidad.
+              modelo. Repite el juego por unidad.
             </p>
           </section>
           <section id="bom" hidden>
@@ -102,7 +121,7 @@
       </div>
       <details class="panel">
         <summary>Cómo preparar la impresión y verificar el montaje</summary>
-        <p>
+        <p class="regular">
           1. Elige el tipo de aeronave y confirma las medidas de tus componentes
           reales. Las hélices, motores, batería y electrónica en la vista 3D son
           representaciones de referencia. Los patrones de motor son cuadrados.
@@ -110,16 +129,16 @@
         </p>
         <p id="guide" hidden></p>
         <p>
-          2. Ajusta el volumen útil de tu impresora, la holgura de los orificios
-          y el precio del material. Los valores de densidad son aproximados y el
-          precio inicial es ilustrativo. La masa y el costo suponen sólidos sin
+          2. Ajusta el volumen útil de tu impresora, las dimensiones y el precio
+          del material. Los valores de densidad son aproximados y el precio
+          inicial es ilustrativo. La masa y el costo suponen sólidos sin
           soportes, electrónica, energía ni mano de obra.
         </p>
         <p>
           3. Descarga el ZIP. Importa al 100 % en milímetros las camas completas
           (3MF o STL) o los archivos individuales, sin duplicarlos. Prueba
-          primero una pieza y revisa el ajuste con la tornillería y el motor. El
-          ZIP incluye las instrucciones de presentación en banco.
+          primero una pieza y revisa el ajuste. El ZIP incluye las instrucciones
+          de presentación en banco.
         </p>
         <p>
           4. Guarda una copia JSON para mover tu proyecto a otro dispositivo.
@@ -127,7 +146,7 @@
           el taller anterior.
         </p>
       </details>
-      <p class="note">
+      <p class="note regular">
         Prototipo de banco · Las comprobaciones cubren holguras nominales y
         volumen de impresión. No se han validado resistencia, cargas, propulsión
         ni vuelo. Usa hélices y equipos eléctricos comerciales. Verifica el

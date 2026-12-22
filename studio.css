@@ -445,7 +445,11 @@ p {
   height: 37px;
 }
 #types button:last-child {
-  grid-column: span 2;
+  color: #91dbff;
+}
+#reading {
+  color: #64e5c3;
+  font-size: 13px;
 }
 #notice {
   padding: 10px 12px;
