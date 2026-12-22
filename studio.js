@@ -1,6 +1,6 @@
 "use strict";
 const $ = (s) => document.querySelector(s),
-  view = viewer($("canvas")),
+  view = viewer($(".viewport canvas")),
   money = (x) => "$" + Math.round(x).toLocaleString("es-CO") + " COP";
 const schema = {
   geometry: [
@@ -833,4 +833,6 @@ showCleanup();
 window.addEventListener("hashchange", showCleanup);
 
 $("#poster").onclick = () =>
-  requestAnimationFrame(() => Colombia.poster($("canvas"), d.code, d.title));
+  requestAnimationFrame(() =>
+    Colombia.poster($(".viewport canvas"), d.code, d.title),
+  );

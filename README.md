@@ -1,4 +1,26 @@
-# BySP Aerospace OS V10
+# BySP Aerospace OS V11
+
+[Explorar los 17 conceptos](https://aerospace.historiasclinicas.net/) · [Orbital O1](https://aerospace.historiasclinicas.net/#O1) · [Tailsitter](https://aerospace.historiasclinicas.net/#TS)
+
+## Colección y navegación
+
+El catálogo comparte un visor 3D con giro, zoom, vistas ortográficas, paletas y exportación GLB y PNG. El filtro agrupa por familia. Ver todos despliega los 17 modelos en la página. La URL identifica el modelo. La última selección y el acabado se guardan por navegador. Las flechas del teclado giran el modelo enfocado y la tecla Inicio restaura la cámara. La vista vertical de O1 y TS cambia la orientación de observación, sin simular maniobras.
+
+Los GLB de visualización usan colores de vértice, material de doble cara y unidades conceptuales. Las superficies se solapan y no son sólidos mecánicos certificados. Los archivos STL y 3MF de las maquetas y el banco siguen siendo los diseños anteriores. Abrir un chasis de otra familia crea un proyecto nuevo para preservar las medidas actuales. El estudio mantiene el diseño mecánico y su ilustración de carcasa específica.
+
+## Geometría y aire
+
+- aero.js construye secciones de fuselaje con máximo espesor adelantado, alas con distribución polinómica de espesor de cuatro cifras con borde de salida cerrado y una curva de combadura independiente, carenados y conductos. Orbital combina una pareja de arcos unidos en punta. Tailsitter incorpora una planta en delta y derivas por encima y por debajo. Las hélices son ilustrativas.
+- flight-view.js genera mallas indexadas, normales y colores, renderiza con WebGL 2 o un visor Canvas de respaldo y exporta glTF binario. fleet.js comparte la selección y los acabados entre vistas.
+- flow.js aproxima la función de corriente estacionaria para un fluido ideal, incompresible e irrotacional en una malla de 240 × 130. La proyección lateral se trata como obstáculo impermeable con función de corriente constante. Se fija flujo uniforme en el contorno exterior y se relaja la ecuación de Laplace con SOR hasta un cambio inferior a 0,0001 o 850 iteraciones. Las curvas son isolíneas. El color destaca las líneas centrales y no representa presión ni velocidad.
+- El área es otra operación. Se rasteriza la silueta frontal en una cuadrícula común y se normaliza por la de 0°. Buscar mínimo compara 11 orientaciones entre −15° y 15° cada 3°. La resolución de píxel limita las diferencias pequeñas. El mínimo de sombra frontal no determina el mínimo de arrastre. No se calculan sustentación, viscosidad, separación, turbulencia, rotación de hélices, estabilidad, escala física ni interacción tridimensional. La validación necesita requisitos de misión, CFD 3D y ensayos instrumentados.
+- Como referencias de interfaz se estudiaron [eCalc](https://www.ecalc.ch/xcoptercalc.php), [FlyEval](https://flyeval.com/), [OpenVSP](https://openvsp.org/learn.shtml) y [AirShaper](https://airshaper.com/). El visor y sus geometrías son propios.
+
+## Pruebas
+
+Ejecutar con Node 20 o posterior `node aero.test.cjs && node test.cjs && node verify.cjs && node trials.test.cjs && node operations.test.cjs`. Si se define BYSP_OUT con una carpeta existente, la prueba del catálogo exporta allí los 17 GLB Colombia. Para probar localmente, usar `python3 -m http.server 8080 --bind 127.0.0.1` y abrir http://127.0.0.1:8080/.
+
+## V10
 
 [Simulación SITL, telemetría, inventario y trazabilidad](OPERACIONES.md)
 
