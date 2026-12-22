@@ -288,9 +288,7 @@
       (bed, i) => (files["camas/cama_" + (i + 1) + ".3mf"] = threeMF(bed, d)),
     );
     files["LEEME.txt"] = [
-      "BySP Aerospace OS · " +
-        d.title +
-        (d.display ? " · Maqueta estática" : " · Prototipo de banco"),
+      "BySP Aerospace OS · " + d.title + " · Prototipo de banco",
       "Unidades en milímetros. El STL no contiene unidades. Importar al 100 %.",
       "Elegir UNA opción para cada modelo: imprimir todas las camas una vez (3MF o STL, no ambos) o usar los STL individuales según sus cantidades. Repetir " +
         p.qty +
@@ -323,23 +321,17 @@
           t.size.map((x) => x.toFixed(1)).join(" × ") +
           " mm",
       ),
-      d.display
-        ? "Presentación de la maqueta"
-        : "Comprobación de encaje en seco, sin energía ni hélices:",
+      "Comprobación de encaje en seco, sin energía ni hélices:",
       d.notice || "",
-      d.display
-        ? "El indicador es decorativo. La simulación del LED se realiza en la PWA."
-        : "Confirmar medidas de los componentes reales. Holgura diametral de los orificios M3 " +
-          p.play +
-          " mm.",
+      "Confirmar medidas de los componentes reales. Holgura diametral de los orificios M3 " +
+        p.play +
+        " mm.",
       ...(d.steps || [
         "Alinear la base 01, los brazos 02 y la placa 03. Las ranuras de las cintas quedan abajo. Pasar las cintas antes de cerrar el conjunto.",
         "Presentar las patas 04 bajo las uniones externas y verificar la tornillería. Aislar los contactos de la batería de extremos y bordes. Ajustar el apoyo de espuma a las cabezas.",
         "Presentar la torre y la cubierta 05. Comprobar interferencias con cableado, disipación, tornillos, periféricos y componentes reales. Las figuras comerciales son ilustrativas.",
       ]),
-      d.display
-        ? "Maqueta sin propulsión ni electrónica física. Usar un laminador para generar el G-code."
-        : "No incluye hélices impresas, configuración eléctrica, G-code ni validación de vuelo. Los márgenes geométricos no garantizan resistencia, estabilidad, empuje ni seguridad. No volar sin revisión de ingeniería y ensayos independientes.",
+      "No incluye hélices impresas, configuración eléctrica, G-code ni validación de vuelo. Los márgenes geométricos no garantizan resistencia, estabilidad, empuje ni seguridad. No volar sin revisión de ingeniería y ensayos independientes.",
     ].join("\r\n");
     return zip(files);
   }

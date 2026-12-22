@@ -23,12 +23,8 @@ Publicar la raíz de main en GitHub Pages. Para desarrollo ejecutar python3 -m h
 - studio.js gestiona proyectos locales, lotes y controles.
 - Ejecutar node test.cjs y node verify.cjs con Node 20 o superior.
 
-## V3.1 · BySP Delta D1
-
-El enlace #delta-d1 abre la maqueta decorativa existente o crea un proyecto independiente sin modificar los diseños anteriores. Permite variar el ancho, la altura de la columna y el ancho de la peana. Las siete piezas se unen por contacto superficial con adhesivo adecuado al material. La simulación de LED de la peana solo ilustra corriente y potencia en un circuito ideal. No contiene sistemas de vuelo, electrónica física ni propulsión.
-
 ## V4
-La ruta #delta-d2 abre la escultura estática D2 Concept. Se personalizan el tamaño, la base, el acabado virtual y el emblema. El ZIP contiene STL, 3MF, inventario, proyecto JSON V4 e instrucciones. Se siguen leyendo proyectos V2 y V3.
+El ZIP contiene STL, 3MF, inventario, proyecto JSON V4 e instrucciones. Se siguen leyendo proyectos V2 y V3.
 
 El registro de banco de los modelos civiles permite anotar masas y observaciones por proyecto. Las estimaciones de material suponen piezas macizas. Estos datos no certifican carga ni vuelo.
 

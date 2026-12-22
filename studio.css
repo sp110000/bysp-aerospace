@@ -444,13 +444,6 @@ p {
   width: 44px;
   height: 37px;
 }
-#types button:last-child {
-  color: #91dbff;
-}
-#reading {
-  color: #64e5c3;
-  font-size: 13px;
-}
 #notice {
   padding: 10px 12px;
   background: #172639;
@@ -464,39 +457,13 @@ p {
     font-size: 10px;
   }
 }
-:is(#deltaLink, #delta2Link) {
-  padding: 8px 12px;
-  border: 1px solid #398eed;
-  background: #15365e;
-  color: #cce9ff;
-  border-radius: 9px;
-  font-weight: 650;
-  white-space: nowrap;
-}
-:is(#deltaLink, #delta2Link).selected,
-:is(#deltaLink, #delta2Link):hover {
-  background: #379fff;
-  color: #061422;
-}
 @media (max-width: 540px) {
   header {
     gap: 8px;
   }
-  :is(#deltaLink, #delta2Link) {
-    margin-left: auto;
-  }
   .brand {
     letter-spacing: -0.6px;
   }
-}
-#types button[data-n="9"] {
-  grid-column: 1/-1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 1px;
-  font-size: 13px;
 }
 #records {
   padding-left: 18px;
@@ -510,7 +477,4 @@ p {
 }
 #term {
   max-width: 55%;
-}
-#types button[data-n="9"] svg {
-  margin: 0;
 }
