@@ -232,15 +232,34 @@ const FlightView = (() => {
         { mat: t, cx, cy, scale: s } = project(m, yaw, pitch, w, h, zoom);
       ctx.clearRect(0, 0, w, h);
       const points = [],
-        faces = [];
+        image = ctx.createImageData(w, h),
+        pixels = image.data,
+        depth = new Float32Array(w * h).fill(-Infinity);
       for (let i = 0; i < m.pos.length; i += 3) {
         const x = m.pos[i],
           y = m.pos[i + 1],
           z = m.pos[i + 2];
+        const nx = m.norm[i],
+          ny = m.norm[i + 1],
+          nz = m.norm[i + 2];
+        const vx = t[0] * nx + t[3] * ny,
+          vy = t[1] * nx + t[4] * ny + t[7] * nz,
+          vz = t[2] * nx + t[5] * ny + t[8] * nz;
+        const diffuse =
+          0.45 +
+          0.53 *
+            Math.max(0, Math.sign(vz) * (-vx * 0.5 + vy * 0.72 + vz * 0.48));
+        const shine =
+          0.23 * (1 - Math.abs(vz)) ** 3 +
+          0.25 *
+            Math.max(0, Math.sign(vz) * (-vx * 0.3 + vy * 0.45 + vz * 0.84)) **
+              32;
         points.push([
           w / 2 + (s * (x * t[0] + y * t[3] - cx)) / 2,
           h / 2 - (s * (x * t[1] + y * t[4] + z * t[7] - cy)) / 2,
           x * t[2] + y * t[5] + z * t[8],
+          diffuse,
+          shine,
         ]);
       }
       for (let i = 0; i < m.idx.length; i += 3) {
@@ -248,39 +267,34 @@ const FlightView = (() => {
           a = points[j],
           b = points[m.idx[i + 1]],
           c = points[m.idx[i + 2]];
-        const n = BSP.normal([a, b, c]),
-          f =
-            0.47 +
-            0.64 *
-              Math.max(
-                0,
-                (Math.sign(n[2]) * (-n[0] * 0.46 - n[1] * 0.64 + n[2] * 0.6)) /
-                  (Math.hypot(...n) || 1),
-              );
-        faces.push([
-          a[2] + b[2] + c[2],
-          a,
-          b,
-          c,
-          "rgb(" +
-            [0, 1, 2]
-              .map((k) => Math.round(255 * f * m.col[j * 3 + k]))
-              .join(",") +
-            ")",
-        ]);
+        const [x, y, z] = a,
+          [u, v, q] = b,
+          [l, h2, r] = c;
+        const det = (v - h2) * (x - l) + (l - u) * (y - h2);
+        if (Math.abs(det) < 1e-9) continue;
+        const x0 = Math.max(0, Math.floor(Math.min(x, u, l))),
+          x1 = Math.min(w - 1, Math.ceil(Math.max(x, u, l)));
+        const y0 = Math.max(0, Math.floor(Math.min(y, v, h2))),
+          y1 = Math.min(h - 1, Math.ceil(Math.max(y, v, h2)));
+        for (let py = y0; py <= y1; py++)
+          for (let px = x0; px <= x1; px++) {
+            const A = ((v - h2) * (px - l) + (l - u) * (py - h2)) / det;
+            if (A < 0) continue;
+            const B = ((h2 - y) * (px - l) + (x - l) * (py - h2)) / det,
+              C = 1 - A - B;
+            if (B < 0 || C < 0) continue;
+            const at = py * w + px,
+              d = A * z + B * q + C * r;
+            if (d <= depth[at]) continue;
+            depth[at] = d;
+            const f = A * a[3] + B * b[3] + C * c[3],
+              gloss = A * a[4] + B * b[4] + C * c[4];
+            for (let k = 0; k < 3; k++)
+              pixels[4 * at + k] = 255 * (f * m.col[j * 3 + k] + gloss);
+            pixels[4 * at + 3] = 255;
+          }
       }
-      ctx.lineWidth = 0.68;
-      ctx.lineJoin = "round";
-      for (const [, a, b, c, col] of faces.sort((x, y) => x[0] - y[0])) {
-        ctx.beginPath();
-        ctx.moveTo(...a);
-        ctx.lineTo(...b);
-        ctx.lineTo(...c);
-        ctx.closePath();
-        ctx.fillStyle = ctx.strokeStyle = col;
-        ctx.fill();
-        ctx.stroke();
-      }
+      ctx.putImageData(image, 0, 0);
     };
   }
   return { renderer, glb, mesh };
