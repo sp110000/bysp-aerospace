@@ -137,6 +137,63 @@
     model = FlightView.mesh(Aero.geometry(selected, color));
     queue();
   }
+  let sheetView, paintSheet;
+  function studySheet() {
+    if (!sheetView) {
+      sheetView = document.createElement("canvas");
+      sheetView.width = 552;
+      sheetView.height = 362;
+      paintSheet = FlightView.renderer(sheetView);
+    }
+    const out = $("sheet13"),
+      g = out.getContext("2d");
+    g.fillStyle = "#eff4fa";
+    g.fillRect(0, 0, out.width, out.height);
+    g.fillStyle = "#112440";
+    g.font = "bold 37px Arial";
+    g.fillText("BySP Aerospace", 42, 66);
+    g.font = "25px Arial";
+    g.fillText(
+      "ESTUDIOS DE FORMA     /     " + finishes[color][0].toUpperCase(),
+      1170,
+      62,
+    );
+    const views = [
+      [-0.88, 0.52, "Perspectiva"],
+      [0, Math.PI / 2, "Planta"],
+      [-Math.PI / 2, 0, "Perfil"],
+    ];
+    ["D18", "L19"].forEach((id, i) => {
+      const m =
+        id === selected ? model : FlightView.mesh(Aero.geometry(id, color));
+      const y = 105 + 483 * i;
+      g.fillStyle = "#174997";
+      g.font = "bold 31px Arial";
+      g.fillText(byCode.get(id)[1], 42, y + 32);
+      views.forEach(([a, b, label], j) => {
+        const x = 42 + j * 582;
+        g.fillStyle = "#fff";
+        g.fillRect(x, y + 50, 552, 401);
+        paintSheet(m, a, b, 0.96);
+        g.drawImage(sheetView, x, y + 50);
+        g.fillStyle = "#34496b";
+        g.font = "23px Arial";
+        g.fillText(label, x + 22, y + 428);
+      });
+    });
+    $("mesh13").textContent =
+      byCode.get(selected)[1] +
+      " · " +
+      (model.pos.length / 3).toLocaleString("es-CO") +
+      " vértices · " +
+      (model.idx.length / 3).toLocaleString("es-CO") +
+      " triángulos · " +
+      finishes[color][0];
+  }
+  $("export13").onclick = () =>
+    $("sheet13").toBlob((blob) =>
+      download("BySP-D18-L19-" + finishes[color][0] + ".png", blob),
+    );
   function activate(code, scroll = true) {
     selected = code;
     baseArea = undefined;
@@ -151,9 +208,20 @@
     $("modelName").textContent = title;
     $("modelText").textContent = description;
     $("modelCategory").textContent = code + "  /  " + category;
-    $("work11").textContent = types[code]
-      ? "Abrir chasis de banco →"
-      : "Abrir maqueta de exposición →";
+    const study = Aero.isStudy(code);
+    $("physical12").hidden = study;
+    $("study13").hidden = !study;
+    document.querySelector('[data-angle="flow"]').hidden = study;
+    $("metrics12").textContent = study
+      ? "Comparar siluetas →"
+      : "Ficha de ingeniería →";
+    $("work11").textContent = study
+      ? code === "D18"
+        ? "Ver Línea L19 →"
+        : "Ver Delta D18 →"
+      : types[code]
+        ? "Abrir chasis de banco →"
+        : "Abrir maqueta de exposición →";
     document.querySelector('[data-angle="up"]').hidden = !["TS", "O1"].includes(
       code,
     );
@@ -169,7 +237,7 @@
     }
     applyColor();
     if (document.body.dataset.screen === "ingenieria")
-      openEngineering(code, model);
+      study ? studySheet() : openEngineering(code, model);
     setAngle("3d");
     try {
       localStorage.setItem("bsp.fleet11", code);
@@ -221,7 +289,15 @@
   }
   for (const category of new Set(catalog.map((r) => r[2])))
     group.add(new Option(category, category));
-  group.onchange = rebuild;
+  const latest = Array.from(group.options).find(
+    (el) => el.value === "Estudios de forma",
+  );
+  latest.textContent = "Nuevos · D18 y L19";
+  group.insertBefore(latest, group.options[1]);
+  group.onchange = () => {
+    rebuild();
+    window.scrollTo(0, 0);
+  };
   for (const i of [3, 0, 1, 2]) {
     const [label, base, trim] = finishes[i],
       el = document.createElement("button");
@@ -265,6 +341,11 @@
     location.hash = "ingenieria/" + selected;
   };
   $("work11").onclick = () => {
+    if (Aero.isStudy(selected)) {
+      activate(selected === "D18" ? "L19" : "D18");
+      window.scrollTo(0, 0);
+      return;
+    }
     if (types[selected]) {
       if (p.n !== types[selected]) {
         add({
@@ -399,6 +480,10 @@
       }
     }
     window.scrollTo(0, 0);
+    if (hash === "ingenieria" && Aero.isStudy(selected))
+      requestAnimationFrame(() =>
+        $("study13").scrollIntoView({ block: "start" }),
+      );
   }
   try {
     const last = localStorage.getItem("bsp.fleet11");

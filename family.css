@@ -598,3 +598,18 @@ body.show-design .surfaces,
   flex-wrap: wrap;
   gap: 8px;
 }
+#fleet #study13 {
+  max-width: 1180px;
+  margin: auto;
+}
+#fleet #sheet13 {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 18px auto;
+  cursor: default;
+  touch-action: auto;
+}
+#fleet #physical12[hidden] {
+  display: none;
+}

@@ -11,7 +11,7 @@ main{padding-top:18px}#stock{margin-top:20px;padding:18px;border:1px solid #3945
 aside{padding:17px}label{margin-top:9px}#add{margin-top:8px;width:100%}
 #price{width:126px}#install[hidden]{display:none}#install{color:#bcfa65}
 @media(max-width:760px){strong{font-size:15px}button,select{padding:8px;font-size:13px}section{height:315px}header{flex-wrap:wrap}#status{font-size:11px}#tools{gap:5px}footer{flex-wrap:wrap}}
-</style><link rel="stylesheet" href="fleet.css?v=1100"><link rel="stylesheet" href="family.css?v=1200">
+</style><link rel="stylesheet" href="fleet.css?v=1100"><link rel="stylesheet" href="family.css?v=1300">
 <body class="workshop">
 <header><div><div class="eyebrow" id="partFamily"></div><h1>Taller de piezas</h1></div><small id="status" role="status">Local</small><button hidden id="install">Instalar</button></header>
 <main><div class="toolbar"><div id="tools"><select id="projects" aria-label="Proyectos"></select><button id="new">+ Proyecto</button></div><div id="tools2"><button id="save">Exportar JSON</button> <button id="open">Importar</button><input type="file" id="file" accept=".json" hidden></div></div>
@@ -22,4 +22,4 @@ aside{padding:17px}label{margin-top:9px}#add{margin-top:8px;width:100%}
 <label class="row">COP por kg<input type="number" min="1" max="99999999" id="price" value="80000"></label>
 <div class="row"><output></output><output id="cost"></output></div><div class="row"><small>Masa maciza</small><small>Material estimado</small></div><button id="export">↓ Descargar STL</button><button id="add">+ Añadir al inventario</button><button id="toBalance">Llevar a Ingeniería →</button></aside></article>
 <p id="note"></p><div id="stock"><div class="row"><h2>Inventario del proyecto</h2><span id="total"></span></div><div id="list"></div></div><p>Precio inicial ilustrativo. Ajusta el valor por kilo al de tu proveedor. La estimación supone una pieza sólida y excluye soportes, energía y mano de obra. Exporta JSON para conservar una copia de este proyecto con sus piezas.</p><p>Prototipos de banco sin validación para vuelo. Medidas en mm. Verifica la escala, el ajuste y el consumo real en el laminador. Los cambios se guardan en este navegador.</p></main>
-<script src="aero.js?v=1100"></script><script src="family.js?v=1200"></script><script src="app.js?v=1200"></script></body></html>
+<script src="aero.js?v=1300"></script><script src="family.js?v=1200"></script><script src="app.js?v=1300"></script></body></html>
