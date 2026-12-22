@@ -7,10 +7,11 @@ function partsWorkspace() {
     beds,
     code,
     mode;
-  const modes = ["Despiece", "Armado", "Interior", "Propulsión", "Camas"];
+  const modes = ["Armado", "Despiece", "Interior", "Camas"];
   for (const [id, name] of Aero.catalog)
     el("Model").add(new Option(id + " · " + name, id));
-  el("Model").onchange = () => (location.hash = "estudio/" + el("Model").value);
+  el("Model").onchange = () =>
+    (location.hash = document.body.dataset.screen + "/" + el("Model").value);
   el("Back").onclick = () => (location.hash = code);
   el("Plus").onclick = () => camera.zoom(1.2);
   el("Minus").onclick = () => camera.zoom(1 / 1.2);
@@ -60,35 +61,23 @@ function partsWorkspace() {
       info =
         "Posiciones del 3MF y del STL de cama. Comprueba soportes y adhesión en el laminador.";
     } else {
-      const demo = choice === "Propulsión",
-        inside = choice === "Interior",
+      const inside = choice === "Interior",
         split = choice === "Despiece";
-      list = model.parts
-        .filter((p) =>
-          demo
-            ? p.sample
-            : inside
-              ? ["Interior", "Electrónica"].includes(p.group)
-              : !p.sample,
-        )
+      list = model.items
+        .filter((p) => !inside || ["Interior", "Electrónica"].includes(p.group))
         .map((p) => {
-          const offset = p.vec.map(
-            (x) => x * model.scale * (split ? 38 : inside ? 12 : demo ? 10 : 0),
+          const delta = p.vec.map(
+            (x) => x * model.scale * (split ? 38 : inside ? 12 : 0),
           );
           return {
-            ...p,
-            f: BSP.move(p.mesh, ...offset),
-            stripe: p.group === "Estructura" ? "#cc1235" : null,
-            wing: p.label.startsWith("Ala"),
+            ...Master.paint(p, Aero.finishes[Family.color()]),
+            f: BSP.move(p.mesh, ...delta),
           };
         });
       caption = choice + " · " + list.length + " piezas";
-      info = demo
-        ? "Motor y ventilador en relieve. Muestras comunes fuera del conjunto, sin giro ni empuje. Los rotores fijos integrados se identifican en la lista."
-        : inside
-          ? "Bandeja, batería, controladora y regulador. Los sólidos ilustran su posición relativa. No reproducen medidas comerciales."
-          : "Las bandas de color ayudan a identificar la geometría y se omiten en el STL. " +
-            Modules.note;
+      info = inside
+        ? "Volúmenes de referencia sin conexiones ni medidas comerciales."
+        : Modules.note;
     }
     el("Label").textContent = caption;
     el("Info").textContent = info;
@@ -99,13 +88,20 @@ function partsWorkspace() {
     const controls = ["Scale", "Width", "Height"].map(el);
     const valid = controls.every((t) => t.value && t.validity.valid);
     el("Zip").disabled = true;
+    el("Save").disabled = !valid;
     if (!valid) {
       el("Check").textContent =
         "Revisa escala (50–200 %), cama (60–600 mm) y altura (20–600 mm).";
       return;
     }
     const [scale, width, height] = controls.map((t) => +t.value);
-    model = Modules.read(code, source, scale * 0.006);
+    Master.configure(code, [scale, width, height]);
+    model = Master.staticModel(code);
+    for (const part of model.parts)
+      Object.assign(part, Master.paint(part, Aero.finishes[Family.color()]));
+    el("Tabs").children[2].disabled = !model.parts.some(
+      (t) => t.group === "Interior",
+    );
     el("Rows").replaceChildren();
     for (const group of [
       "Estructura",
@@ -144,6 +140,7 @@ function partsWorkspace() {
     el("Bed").replaceChildren();
     try {
       beds = Modules.pack(model, width, height);
+      Master.check(model, beds);
       beds.forEach((b, i) =>
         el("Bed").add(new Option("Cama " + (i + 1) + " / " + beds.length, i)),
       );
@@ -174,33 +171,31 @@ function partsWorkspace() {
     el(name).oninput = () => {
       if (source) refresh();
     };
-  return async (id, type) => {
+  return async (id, page) => {
     const current = ++key;
     code = id;
-    mode = "Despiece";
+    mode = page === "taller" ? "Camas" : "Armado";
     source = null;
     el("Grid").hidden = true;
-    el("Bench").hidden = !type;
-    el("Scope").textContent = type
-      ? "Proyecto independiente con componentes comerciales y dimensiones propias. El ZIP base usa los valores predeterminados del banco. Para personalizarlo, abre Chasis de banco."
-      : "Este modelo aún no tiene un chasis de banco dimensionado. El despiece sirve para estudiar la forma y la distribución interna.";
-    el("Template").hidden = !type;
-    el("Template").onclick = () =>
-      download("BySP-" + id + "-Banco.zip", Modules.bench(type));
     el("Model").value = id;
     el("Title").textContent = Aero.catalog.find((r) => r[0] === id)[1];
+    const supply = document.getElementById("supply18");
+    document.getElementById("staticSupply").append(supply);
+    delete supply.dataset.project;
     sourcing18(id);
-    el("Status").textContent = "Cargando archivo visual…";
+    document.getElementById("staticNotice").textContent =
+      "Estudio estático · Sin chasis de banco ni ensayos físicos asociados a " +
+      id +
+      ".";
+    el("Status").textContent = "Cargando piezas…";
     try {
-      const response = await fetch("./modules17/" + id + ".bin");
-      if (!response.ok) throw Error("Descarga fallida");
-      const data = await response.arrayBuffer();
+      await Master.load(id);
       if (current !== key) return;
-      source = data;
-      for (const name of ["Scale", "Width", "Height"])
-        if (!el(name).value || !el(name).validity.valid)
-          el(name).value = el(name).defaultValue;
-      el("Grid").hidden = !document.getElementById("archive18").open;
+      source = true;
+      Master.config(id).forEach(
+        (v, i) => (el(["Scale", "Width", "Height"][i]).value = v),
+      );
+      el("Grid").hidden = false;
       el("Status").textContent = "";
       refresh();
       el("Rows").scrollTop = 0;

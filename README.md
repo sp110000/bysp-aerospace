@@ -1,6 +1,14 @@
-# BySP Aerospace OS V18
+# BySP Aerospace OS V19
 
 [Explorar los 19 conceptos](https://aerospace.historiasclinicas.net/) · [Orbital O1](https://aerospace.historiasclinicas.net/#O1) · [Tailsitter](https://aerospace.historiasclinicas.net/#TS)
+
+## V19 · Proyecto activo
+
+El registro de master.js selecciona una sola geometría por código. Colección, GLB, Ingeniería y Estudio usan las instancias montadas. Taller y los ZIP usan las piezas de ese conjunto con sus cantidades. Los artículos comerciales se muestran en el montaje y en Compras, separados de las piezas impresas. La referencia exterior aprobada se consulta en una ventana sin exportación.
+
+H1, AF, Y3, X4, VTOL, X6 y X8 utilizan el proyecto paramétrico local de cada familia. La ruta #chasis abre el proyecto seleccionado. Taller comparte el editor y abre sus camas. Los útiles independientes siguen en taller.html. Las doce familias estáticas comparten escala y geometría entre sus vistas. No tienen banco operativo asociado. Los sólidos de muestra externos quedan fuera de su inventario.
+
+Ejecutar `node master.test.cjs` para comprobar procedencia y cantidades de los 19 conjuntos. La coherencia del software no acredita resistencia, montaje físico o vuelo.
 
 ## V18 · Fabricación y compras
 

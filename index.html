@@ -14,13 +14,14 @@
     <link rel="stylesheet" href="family.css?v=1300" />
     <link rel="stylesheet" href="parts.css?v=1700" />
     <link rel="stylesheet" href="supply18.css?v=1800" />
+    <link rel="stylesheet" href="master.css?v=1900" />
   </head>
   <body class="collection">
     <section id="fleet" aria-label="Colección 3D">
       <section id="assembly" hidden aria-label="Estudio de componentes">
-        <div class="partLine"><div><div class="kicker">ESTUDIO / HARDWARE</div><h1 id="partTitle"></h1></div>
-        <select id="partModel" aria-label="Modelo"></select><button id="partBack">Ver concepto ↗</button><button id="partBench">Chasis de banco →</button></div>
-        <div id="supply18"></div>
+        <div class="partLine"><div><div class="kicker">ESTUDIO / GEOMETRÍA ESTÁTICA</div><h1 id="partTitle"></h1></div>
+        <select id="partModel" aria-label="Modelo"></select><button id="partBack">Colección ↗</button></div>
+        <p id="staticNotice"></p>
         <div id="partStatus" role="status"></div>
         <div id="partGrid" hidden>
         <div>
@@ -33,12 +34,10 @@
         <p id="partInfo"></p>
         <div class="partLine"><label>Escala (%) <input type="number" id="partScale" min="50" max="200" value="100"></label><label>Cama (mm) <input type="number" id="partWidth" min="60" max="600" value="220"></label><label>Altura (mm) <input type="number" id="partHeight" min="20" max="600" value="220"></label></div>
         <p id="partCheck" role="status"></p>
-        <div id="partPrototype"><strong>Chasis de banco</strong><p id="partScope"></p>
-        <button id="partTemplate">↓ Chasis base e inventario</button></div>
         </div>
         <div id="partPaper"><div class="partLine"><strong id="partTotal"></strong><button id="partZip">↓ ZIP · STL + 3MF</button></div>
         <p>Selecciona una pieza para aislarla y ver sus medidas.</p>
-        <div id="partRows"></div></div></div>
+        <div id="partRows"></div></div></div><div id="staticSupply"><div id="supply18"></div></div>
       </section>
       <div id="sky">
         <div id="skyInfo">
@@ -112,7 +111,8 @@
           ><button id="recenter" aria-label="Restablecer vista">↺</button>
         </div>
       </div>
-      <button id="openKit">Abrir en Estudio · Hardware →</button>
+      <dialog id="art19"><form method="dialog"><button>Cerrar ×</button></form><strong id="artTitle19"></strong><canvas width="1000" height="620"></canvas><p>Objetivo de diseño industrial. La geometría exportable corresponde al proyecto activo.</p></dialog>
+      <button id="artBtn19">Diseño exterior aprobado</button><button id="openKit">Abrir proyecto →</button>
       <section id="engineering" aria-label="Ficha de ingeniería">
         <article id="study13" hidden>
           <div class="eyebrow">Ingeniería gráfica · Comparación visual</div>
@@ -136,7 +136,7 @@
             <div class="eyebrow">01 · Geometría</div>
             <h2>Escala y distribución</h2>
             <label
-              >Ancho de referencia · mm<input
+              >Ancho del modelo · mm<input readonly
                 required
                 type="number"
                 step="any"
@@ -252,8 +252,7 @@
         <div class="shelfFoot">
 
           <span
-            >Estudio de componentes · Los chasis de banco son
-            independientes</span
+            >Las compras se cuentan aparte de las piezas impresas.</span
           ><button id="metrics12">Ficha de ingeniería →</button
           ><button id="work11"></button>
         </div>
@@ -263,11 +262,17 @@
     <header>
       <div>
         <div class="eyebrow" id="screenFamily"></div>
-        <h1 id="screenTitle"></h1><button id="returnParts">← Componentes</button>
+        <h1 id="screenTitle"></h1><button id="returnParts">← Colección</button>
       </div>
       <small id="saved" role="status"></small>
     </header>
     <main>
+      <div id="project19">
+        <select id="family19" aria-label="Modelo de la colección"></select>
+        <strong id="counts19"></strong>
+        <button id="go19">Fabricación y compras ↓</button>
+        <a href="./taller.html">Útiles auxiliares ↗</a>
+      </div>
       <div class="bar">
         <select id="projects" aria-label="Proyectos"></select
         ><button id="new">＋ Nuevo</button><button id="copy">Duplicar</button
@@ -572,9 +577,7 @@
           <div class="viewport">
             <div class="vhead">
               <div class="modes" id="modes">
-                <button data-view="concept">Referencia</button
-                ><button data-view="shell">Carrocería</button
-                ><button data-view="full">Montado</button
+                <button data-view="full">Montado</button
                 ><button data-view="split">Despiece</button
                 ><button data-view="frame">Chasis</button
                 ><button data-view="bed">Camas</button>
@@ -602,7 +605,7 @@
               </select></label
             >
             <span id="artNote"
-              >El ZIP del Estudio contiene el chasis de banco. Consulta las piezas de la silueta en Componentes.</span
+              >El ZIP incluye las piezas impresas. Consulta el hardware comercial en Comprar.</span
             >
           </div>
           <div id="identity" hidden>
@@ -633,7 +636,7 @@
             <h3 id="family">Configuración</h3>
             <div id="types"></div>
             <a class="galleryLink" href="#coleccion"
-              >Ver los demás conceptos 3D →</a
+              >Ver la colección 3D →</a
             >
             <p id="notice" hidden></p>
             <div id="geometry"></div>
@@ -721,7 +724,7 @@
           <small id="total"></small>
         </div>
         <div id="pieces"></div>
-      </div>
+      </div><div id="projectSupply"></div>
       <details class="panel">
         <summary id="limpiar">Limpiar referencias locales</summary>
         <p>
@@ -787,17 +790,19 @@
     <script src="operations.js?v=1000"></script>
     <script src="ops-ui.js?v=1000"></script>
     <script src="aero.js?v=1400"></script>
-    <script src="family.js?v=1700"></script>
+    <script src="family.js?v=1900"></script>
     <script src="balance.js?v=1200"></script>
-    <script src="engineering.js?v=1200"></script>
+    <script src="engineering.js?v=1900"></script>
     <script src="flight-view.js?v=1100"></script>
     <script src="flow.js?v=1100"></script>
-    <script src="studio.js?v=1200"></script>
-    <script src="modules.js?v=1700"></script>
+    <script src="modules.js?v=1900"></script>
+    <script src="master.js?v=1900"></script>
+    <script src="studio.js?v=1900"></script>
+
     <script src="telemetry18.js?v=1800"></script>
     <script src="hardware18.js?v=1800"></script>
-    <script src="sourcing18.js?v=1800"></script>
-    <script src="parts-ui.js?v=1800"></script>
-    <script src="fleet.js?v=1700"></script>
+    <script src="sourcing18.js?v=1900"></script>
+    <script src="parts-ui.js?v=1900"></script>
+    <script src="fleet.js?v=1900"></script>
   </body>
 </html>

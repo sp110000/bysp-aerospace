@@ -214,13 +214,14 @@ function engineering() {
       )
         return;
       state = {
-        width: data.input.width,
+        width: model.bounds[3] - model.bounds[0],
         parts: data.input.parts.map((r) =>
           Object.fromEntries(fields.map((k) => [k, r[k]])),
         ),
       };
       clear();
-      q("engWidth").value = state.width;
+      state.width = model.bounds[3] - model.bounds[0];
+      q("engWidth").value = +state.width.toFixed(3);
       persist();
       render();
     } catch {
@@ -228,22 +229,22 @@ function engineering() {
     }
   };
   q("engImport").onclick = () => q("engLoad").click();
-  return (id, m) => {
+  return (id, m, variant) => {
     code = id;
     model = m;
-    key = "bysp.engineering." + code;
+    key =
+      "bysp.engineering." +
+      code +
+      (variant === "static" || variant <= 0 ? "" : "." + variant);
     let data;
     try {
       data = JSON.parse(localStorage.getItem(key));
     } catch {}
     state = Balance.valid(data) ? data : { width: 500, parts: [] };
-    q("engWidth").value = state.width;
+    state.width = model.bounds[3] - model.bounds[0];
+    q("engWidth").value = +state.width.toFixed(3);
     clear();
-    msg(
-      data
-        ? "Ficha de " + code
-        : "Ancho inicial ilustrativo · ajusta la escala.",
-    );
+    msg(data ? "Ficha de " + code : "Dimensiones del proyecto activo.");
     try {
       const transfer = JSON.parse(sessionStorage.getItem("bysp.transfer"));
       if (transfer?.code === id && transfer.name && transfer.g > 0) {

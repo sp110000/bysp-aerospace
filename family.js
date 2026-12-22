@@ -37,7 +37,7 @@ const Family = (() => {
   for (const [key, title] of links) {
     const el = document.createElement("a");
     el.href =
-      key === "taller"
+      !home && key === "taller"
         ? "./" + key + ".html"
         : (home ? "" : "./") + "#" + key;
     el.dataset.section = key;
@@ -63,13 +63,13 @@ const Family = (() => {
     if (document.getElementById("screenTitle"))
       document.getElementById("screenTitle").textContent =
         {
-          estudio: "Estudio de chasis",
+          estudio: "Estudio",
+          taller: "Taller de piezas",
           banco: "Banco de ensayos",
           inventario: "Operaciones",
           limpiar: "Datos locales",
         }[key] || title;
   }
-  if (!home)
-    page("taller");
+  if (!home) page("taller");
   return { page, active, remember, color };
 })();
