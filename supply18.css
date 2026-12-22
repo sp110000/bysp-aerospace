@@ -1,0 +1,125 @@
+#supply18 {
+  margin: 18px auto;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #dce4ee;
+  padding: clamp(12px, 2vw, 26px);
+  line-height: 1.55;
+}
+.h18bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.h18bar strong {
+  font-size: 19px;
+  letter-spacing: -0.6px;
+}
+.h18bar span {
+  background: #fff3d9;
+  color: #744908;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.h18bar button {
+  margin-left: auto;
+}
+.h18grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+.h18grid > div {
+  background: #f1f6fc;
+  border-radius: 10px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+.h18grid b {
+  display: block;
+  color: #194e89;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+#supply18 details {
+  border: 0;
+  border-top: 1px solid #dde6f1;
+  background: white;
+  color: #132c49;
+  padding: 12px 0;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#supply18 summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 650;
+  color: #132c49;
+}
+#supply18 details[open] summary {
+  margin-bottom: 10px;
+}
+#supply18 a {
+  color: #135493;
+}
+#supply18 input {
+  max-width: 100%;
+  padding: 8px;
+  margin: 4px 0;
+  background: #f4f8fe;
+  border: 1px solid #d8e1ed;
+  color: #142d4c;
+}
+#supply18 table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  color: inherit;
+  background: white;
+}
+#supply18 :is(th, td) {
+  padding: 6px;
+  text-align: left;
+  background: #f3f7fc;
+  color: #142d4c;
+  white-space: normal;
+}
+#report18 {
+  overflow-x: auto;
+  margin: 10px auto;
+}
+@media (max-width: 1050px) {
+  .h18grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 570px) {
+  .h18grid {
+    grid-template-columns: 1fr;
+  }
+  .h18bar button {
+    margin: 0;
+  }
+}
+#supply18 details .h18bar strong {
+  font-size: 14px;
+  letter-spacing: 0;
+  flex: 1 0 155px;
+}
+#supply18 details .h18bar input {
+  width: 84px;
+  margin-left: 5px;
+}
+#supply18 details .h18grid label input {
+  display: block;
+  width: 100%;
+}
+#supply18 #electrical18 {
+  color: #754915;
+  background: #fff6e5;
+  padding: 10px;
+}
