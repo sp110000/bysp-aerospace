@@ -53,7 +53,7 @@
     }
     files["Referencia-ensamblada.3mf"] = O.threeMF({ list: poses }, d);
     files["Montaje.txt"] = [
-      "BySP Aerospace · C19 · Diana terrestre",
+      "BySP Aerospace · Diana terrestre",
       "Dimensiones en mm. Panel de " +
         side +
         " por lado, conjunto de " +

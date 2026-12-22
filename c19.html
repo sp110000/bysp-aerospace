@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>C19 · BySP Aerospace</title
+  ><link rel="icon" href="bysp-delta.svg" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f2f6fb;
+      color: #142843;
+      font:
+        15px/1.5 Arial,
+        sans-serif;
+    }
+    main {
+      max-width: 1360px;
+      margin: auto;
+      padding: 2vw 4vw;
+    }
+    a {
+      color: #15509c;
+      text-decoration: none;
+    }
+    header,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+      padding: 14px 0 24px;
+      font-weight: bold;
+    }
+    header b:before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 16px;
+      margin-right: 8px;
+      background: linear-gradient(#ffcd00 50%, #003893 50% 75%, #ce1126 75%);
+    }
+    article {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+    }
+    section {
+      padding: 20px;
+      background: white;
+      border: 1px solid #dce4ed;
+      border-radius: 18px;
+      min-width: 0;
+    }
+    section:first-child {
+      background: radial-gradient(white, #e4edf7);
+    }
+    h1 {
+      font-size: clamp(24px, 3.4vw, 46px);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+      margin: 8px 0 14px;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 4px 0 14px;
+    }
+    small {
+      font: 600 12px monospace;
+      color: #295588;
+      letter-spacing: 0.08em;
+    }
+    canvas {
+      width: 100%;
+      height: clamp(320px, 54vh, 680px);
+      touch-action: none;
+      cursor: grab;
+    }
+    button {
+      border: 1px solid #d6e0ee;
+      padding: 11px;
+      background: white;
+      border-radius: 10px;
+      color: #162b46;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"],
+    #zip {
+      background: #10243f;
+      color: white;
+    }
+    #zip {
+      width: 100%;
+      margin: 12px 0;
+    }
+    #parts button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 5px 0;
+    }
+    p,
+    li {
+      font-size: 14px;
+      color: #425a75;
+    }
+    .alert {
+      background: #fff4dc;
+      padding: 12px;
+      border-radius: 10px;
+      color: #724617;
+    }
+    details {
+      padding: 12px 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+    @media (max-width: 800px) {
+      article {
+        grid-template-columns: 100%;
+      }
+      section {
+        padding: 12px;
+      }
+      canvas {
+        height: 42vh;
+      }
+      button {
+        font-size: 12px;
+        padding: 9px;
+      }
+    }
+  </style>
+  <main>
+    <header><a href="./">◀ BySP Aerospace</a><b>Colombia</b></header>
+    <article>
+      <section>
+        <small>C19 / REV. A · CUADRICÓPTERO CIVIL</small>
+        <h1>Cartografía e inspección</h1>
+        <nav id="modes"></nav>
+        <canvas aria-label="Ensamble 3D giratorio"></canvas>
+        <nav>
+          <button id="home">↺ Vista</button><button id="in">+</button
+          ><button id="out">−</button><span id="label"></span>
+        </nav>
+      </section>
+      <section>
+        <small>DISEÑO MECÁNICO / BYSP</small>
+        <h2>12 piezas · 6 referencias</h2>
+        <p>
+          310 mm entre motores opuestos. Carenado desmontable y adaptador
+          inferior para presentar la cámara.
+        </p>
+        <p class="alert">
+          Solo montaje en seco. Sin validación de vuelo. La cámara, la
+          electrónica y la propulsión representan espacios previstos.
+        </p>
+        <div id="parts"></div>
+        <button id="zip">↓ Descargar STL, 3MF e inventario</button
+        ><small id="stats"></small>
+        <details>
+          <summary>Montaje sin energía ni hélices</summary>
+          <ol id="steps"></ol>
+        </details>
+        <details>
+          <summary>Compras por verificar</summary>
+          <ul id="buy"></ul>
+        </details>
+      </section>
+    </article>
+  </main>
+  <script src="earcut.min.js?v=800"></script>
+  <script src="model.js?v=900"></script>
+  <script src="export.js?v=2000"></script>
+  <script src="view.js?v=1600"></script>
+  <script src="c19-skin.js"></script>
+  <script src="c19.js"></script>
+  <script>
+    const q = (id) => document.getElementById(id),
+      { d, beds, bundle } = civilQuad(BSP, Output, C19Skin),
+      view = viewer(document.querySelector("canvas"));
+    const body = d.items.filter((x) => x.id !== "buy"),
+      assembly = d.items.flatMap((t) => {
+        if (t.id !== "05") return [t];
+        const colors = ["#f8fbff", "#a0abbb", "#da1032", "#f5f7fb", "#18273c"];
+        const groups = colors.map((color) => ({
+          ...t,
+          color,
+          metal: true,
+          f: [],
+        }));
+        for (const tri of t.f) {
+          const y = tri.reduce((s, p) => s + p[1], 0) / 3;
+          groups[y < -32 ? 0 : y < -8 ? 1 : y < 12 ? 2 : y < 51 ? 3 : 4].f.push(
+            tri,
+          );
+        }
+        return groups;
+      });
+    function mode(parent, title, items, dist = 0, plan = false) {
+      const b = document.createElement("button");
+      b.textContent = title;
+      b.onclick = () => {
+        document
+          .querySelectorAll("button[aria-pressed]")
+          .forEach((x) => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        view.set(items, dist);
+        view.home(plan, "display");
+        q("label").textContent = title;
+      };
+      q(parent).append(b);
+    }
+    mode("modes", "Montado", assembly);
+    mode("modes", "Despiece", assembly, 36);
+    mode(
+      "modes",
+      "Chasis",
+      body.filter((t) => t.id !== "05"),
+    );
+    beds.forEach((b, i) =>
+      mode(
+        "modes",
+        "Cama " + (i + 1),
+        b.list.map((x) => ({
+          ...d.parts.find((t) => t.id === x.id),
+          f: x.f,
+          explode: 0,
+        })),
+        0,
+        true,
+      ),
+    );
+    d.parts.forEach((t) =>
+      mode("parts", t.id + " · " + t.label + " × " + t.qty, [
+        { ...t, explode: 0 },
+      ]),
+    );
+    q("stats").textContent =
+      beds.length +
+      " camas · 220 × 220 mm · " +
+      Math.round(d.grams) +
+      " g PETG macizo estimado";
+    for (const [id, rows] of [
+      ["buy", d.hardware.map(([a, n, b]) => n + " × " + a + " · " + b)],
+      ["steps", d.steps],
+    ])
+      for (const text of rows) {
+        const li = document.createElement("li");
+        li.textContent = text;
+        q(id).append(li);
+      }
+    q("home").onclick = () => view.home(false, "display");
+    q("in").onclick = () => view.zoom(1.2);
+    q("out").onclick = () => view.zoom(1 / 1.2);
+    q("zip").onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(bundle());
+      a.download = "BySP-C19-A.zip";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    };
+    q("modes").firstChild.click();
+  </script>
+</html>
