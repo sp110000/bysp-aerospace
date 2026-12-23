@@ -6,32 +6,9 @@ piezas salían de una malla de vóxeles, con facetas visibles.
 """
 import struct,subprocess,numpy as np,manifold3d as mf,trimesh,pathlib
 from scipy.spatial import cKDTree
+from tools._solidos import solido,barra
 M=mf.Manifold
 SUP=None
-def solido(s):
- g=np.array(s['filas'])[:,:-1]
- if s['toro']:g=g[:-1]
- r,m=g.shape[:2];v=list(g.reshape(-1,3));t=[]
- for i in range(r if s['toro'] else r-1):
-  for j in range(m):
-   a,b,c,d=i*m+j,(i+1)%r*m+j,(i+1)%r*m+(j+1)%m,i*m+(j+1)%m
-   t+=[(a,b,c),(a,c,d)]
- if not s['toro']:
-  for i,paso in ((0,1),(r-1,-1)):
-   v.append(g[i].mean(0))
-   t+=[(len(v)-1,i*m+j,i*m+(j+1)%m)[::paso] for j in range(m)]
- u,inv=np.unique(np.array(v).round(4),axis=0,return_inverse=True)
- t=inv.reshape(-1)[np.array(t)]
- t=t[(t[:,0]!=t[:,1])&(t[:,1]!=t[:,2])&(t[:,0]!=t[:,2])]
- q=u[t]
- if np.einsum('ij,ij->',q[:,0],np.cross(q[:,1],q[:,2]))<0:t=t[:,::-1]
- a=M(mf.Mesh(u.astype('f'),t.astype('I')))
- assert a.volume()>0,a.status()
- return a
-def barra(p,q,r):
- d=np.array(q)-p;l=np.linalg.norm(d)
- giro=[0,np.degrees(np.arccos(d[2]/l)),np.degrees(np.arctan2(d[1],d[0]))]
- return M.cylinder(l,r,r,20).rotate(giro).translate(list(map(float,p)))
 def load(c):
  global SUP
  if SUP is None:SUP=json.loads(subprocess.check_output(['node',str(pathlib.Path(__file__).parent/'tools/superficies.cjs')]))
@@ -109,7 +86,8 @@ def build(code):
   half={'O1':48.5,'TS':30,'L19':20,'D18':33,'DF':32,'AV':22,'OR':23}.get(code,21)
   right,a=sl(a,0,half+.143)
   a,left=sl(a,0,-half-.143)
-  for side,w in [('izq.',left),('der.',right)]:
+  # Con el morro en -y y z arriba, +x es la izquierda de la aeronave.
+  for side,w in [('der.',left),('izq.',right)]:
    if code=='TS':
     upper,w=sl(w,2,28.1)
     w,lower=sl(w,2,-11.2)

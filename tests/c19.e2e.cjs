@@ -228,7 +228,12 @@ async function humo(navegador, base) {
       await p.goto(base + u);
       await p.waitForTimeout(1500);
       if (u === "/#estudio/X4")
-        assert.equal(await p.locator("#systems18 p").count(), 6);
+        assert.equal(await p.locator("#systems18 p").count(), 7);
+      if (u === "/#estudio/X4")
+        assert.equal(
+          await p.getAttribute("#systems18 a", "href"),
+          "./sistemas.html#X4",
+        );
       assert.deepEqual(e, [], u);
       await ctx.close();
     }),

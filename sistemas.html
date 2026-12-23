@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sistemas de la flota · BySP Aerospace</title>
+  <link rel="icon" href="bysp-delta.svg" />
+  <link rel="stylesheet" href="ficha.css?v=2400" />
+  <main>
+    <header><a href="./">◀ BySP Aerospace</a><b>Colombia</b></header>
+    <article>
+      <section class="fijo">
+        <small id="rev">SISTEMAS DE LA FLOTA</small>
+        <h1 id="title">Cargando</h1>
+        <nav>
+          <select id="model" aria-label="Modelo"></select>
+          <button id="prev" aria-label="Modelo anterior">←</button
+          ><button id="next" aria-label="Modelo siguiente">→</button>
+        </nav>
+        <nav id="modes" style="margin-top: 8px"></nav>
+        <canvas role="img" aria-label="Vista 3D de la aeronave y sus equipos"></canvas>
+        <nav>
+          <button id="home">↺ Vista</button
+          ><button id="in" aria-label="Acercar">+</button
+          ><button id="out" aria-label="Alejar">−</button
+          ><label
+            >Corte
+            <input id="cut" type="range" min="5" max="100" value="100" /></label
+          ><span id="label" role="status"></span>
+        </nav>
+        <p>
+          <span class="tag estimacion">Ámbar</span> equipo sin producto elegido o
+          sin medida publicada. El espacio y la masa están reservados.
+        </p>
+      </section>
+      <section>
+        <small>EQUIPOS</small>
+        <h2 id="count"></h2>
+        <p id="size"></p>
+        <p class="alert">
+          Diseño preliminar. Sin banco, simulación ni vuelo. No es una lista de
+          compra aprobada.
+        </p>
+        <div id="detail" role="status">Selecciona un equipo para verlo aislado.</div>
+        <div id="parts"></div>
+        <div class="acciones">
+          <button id="glb">↓ Modelo 3D · GLB</button
+          ><button id="csv">↓ Lista de equipos · CSV</button>
+        </div>
+      </section>
+    </article>
+    <section id="systems">
+      <small>CÁLCULO</small>
+      <h2>Resultados del dimensionado</h2>
+      <p>
+        <span class="tag estimacion">Estimación</span> Cuentas de escritorio con
+        fichas publicadas.
+      </p>
+      <div class="table"><table id="results"></table></div>
+      <h3>Lo que hay que resolver</h3>
+      <ul id="findings"></ul>
+      <details open>
+        <summary>Salidas de la controladora</summary>
+        <p>
+          Función de ArduPilot propuesta para cada salida. Revisar a mano. No es
+          un archivo para cargar en la placa.
+        </p>
+        <div class="table"><table id="outputs"></table></div>
+      </details>
+      <details>
+        <summary>Hipótesis</summary>
+        <ul id="assumptions"></ul>
+      </details>
+      <details>
+        <summary>Qué se ha comprobado</summary>
+        <p>
+          Con sólidos: los equipos interiores quedan dentro del casco, no chocan
+          entre sí ni con el casco, y las hélices giran sin tocar nada. No se ha
+          comprobado cableado, sujeción, resistencia, temperatura ni la
+          estructura interna de las alas.
+        </p>
+      </details>
+    </section>
+  </main>
+  <script src="earcut.min.js?v=800"></script>
+  <script src="model.js?v=2400"></script>
+  <script src="aero.js?v=2400"></script>
+  <script src="view.js?v=2300"></script>
+  <script src="flight-view.js?v=2300"></script>
+  <script src="core/acabado.js?v=2300"></script>
+  <script src="core/componentes.js?v=2400"></script>
+  <script src="projects/flota/cascos.js?v=2400"></script>
+  <script src="projects/flota/equipos.js?v=2400"></script>
+  <script src="projects/flota/conjunto.js?v=2400"></script>
+  <script src="sistemas-ui.js?v=2400"></script>
+</html>

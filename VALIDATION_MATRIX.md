@@ -13,6 +13,9 @@ Clases: CONCEPTO, ESTIMACIÓN, SIMULACIÓN, MEDICIÓN, VALIDACIÓN FÍSICA. Una 
 | Paso de los cables de motor | Mazo de 5,4 × 1,8 mm contra 72 sólidos | `tools/interferencias_c19.py` | Digital, sección estimada | Cumple |
 | El acabado no altera piezas | Geometría, área y bandera en 19 aeronaves y C19 | `tests/acabado.test.cjs` | Digital | Cumple |
 | Cálculo de sistemas del C19 | Tabla del fabricante coherente, cuentas independientes, propagación | `tests/sistemas.test.cjs` | Estimación | Cumple como software. Sin banco |
+| Equipos de la flota dentro del casco, sin choques y hélices libres | Booleanas en 17 modelos | `tools/cascos_flota.py --check` | Digital | Cumple. Sin cables ni soportes |
+| Cálculo de equipos de la flota | Tablas, masas, salidas, sólidos cerrados | `tests/equipos.test.cjs` | Estimación | Cumple como software. Sin banco |
+| Página de sistemas | Chromium, escritorio y Pixel 7 emulado | `tests/sistemas.e2e.cjs` | Digital | Cumple |
 | Propagación de parámetros | Variante de cuatro parámetros | `tools/cad_c19.py --variante` | Digital | Cumple |
 | El comparador CAD detecta errores | Siete sabotajes | `tools/test_cad_c19.py` | Digital | Cumple |
 | Interferencias en variante | Booleanas con cuatro parámetros distintos | `tools/interferencias_c19.py --variante` | Digital | Cumple |

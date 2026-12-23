@@ -1,5 +1,10 @@
 # Limitaciones conocidas
 
+- Los equipos de la flota son un diseño de escritorio. No están diseñados la estructura de las alas, los soportes, el cableado ni la refrigeración. El tamaño real es una propuesta.
+- VTOL: margen estático negativo en crucero. AV: necesita lastre en el morro. TW: cuatro motores en línea, sin control de cabeceo en vertical. OR: sin dato de sustentación. DF, OR, CX y AE: sin mezcla estándar de ArduPilot comprobada. TW: sin función de motor asignada.
+- Algunas piezas no tienen producto o medida publicada: hélices, Pitot, sensores de ángulo y revoluciones, transmisiones de CX y TA, batido de OR. Aparecen en ámbar o marcadas en la lista.
+- Los precios de los equipos de la flota no se han consultado.
+
 - El C19 es un montaje en seco. Nada aquí acredita resistencia, vuelo o cartografía.
 - La tornillería usa valores nominales de catálogo. El tramo de tornillo que sobresale de la tuerca no está modelado. El alivio deja 3,5 mm sobre ella.
 - La plataforma del GNSS reserva 25 × 25 mm: la medida del AN122 no está publicada. La cámara es un volumen ilustrativo.

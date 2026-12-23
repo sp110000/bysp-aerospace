@@ -9,6 +9,7 @@ Referencia en NEXT_SESSION.md. C19 en revisión E, **M1 · Modelo digital**. No 
 | Interferencias | 72 sólidos, tornillería nominal de seis uniones y ruta de cables de motor | Resto del cableado, antenas, cintas, tornillos de motor y torre |
 | Madurez | Reglas y pruebas. Visible en el C19 | Interfaz de carga de evidencia |
 | Visor C19 | Seis vistas, siete piezas, corte, expediente | Selección directa, transparencia, teclado para girar |
+| Equipos de la flota | 17 modelos con catálogo, 3D, colocación, masas, salidas y ajuste geométrico | Estructura, soportes, cableado, precios, banco |
 | Motor Lab, Electronics Lab, Simulación | No existen | Todo |
 
 Holgura digital mínima entre carenado y unión interior: 0,99 mm. Masa impresa estimada, maciza en PETG: 308,1 g. Subtotal parcial de compras: 2 215 520 COP, consulta del 22 dic 2026.

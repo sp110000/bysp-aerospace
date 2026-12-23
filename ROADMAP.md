@@ -8,11 +8,11 @@
 | 3 Ensamblajes | Iniciada: interferencias y uniones | Torre, motor, cintas y selección en el visor |
 | 4 Manufactura | Iniciada: STL y 3MF verificados | Cupón de tolerancia M3 y registro de impresión |
 | 5 Inventario | Iniciada: códigos y campos sin dato visibles | Presupuestos de 1, 5, 10, 50 y 100 con precios cotizados |
-| 6 Electronics Lab | Sin iniciar | |
+| 6 Electronics Lab | Iniciada: catálogo de equipos de la flota | Medir los equipos comprados |
 | 7 Motor Lab | Sin iniciar | |
 | 8 Simulación | Sin iniciar | |
 | 9 Migración C19 | Iniciada | Enlazar C19 en Colección con el mismo registro |
-| 10 Otros conceptos | Sin iniciar | |
+| 10 Otros conceptos | Iniciada: tamaño y equipos de 17 modelos | Estructura y soportes de un modelo |
 | 11 Experiencia | Sin iniciar | |
 | 12 Validación integral | Iniciada: recorrido del C19 | Recorrido de Estudio, Taller y Banco |
 | 13 Documentación | Al día en esta sesión | |

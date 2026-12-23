@@ -12,7 +12,7 @@ function sourcing18(id, project) {
  ${
    limited
      ? ""
-     : `<details id="systems18"><summary>Arquitectura de sistemas · sin dimensionar</summary>${SistemasFlota.filas(
+     : `<details id="systems18"><summary>Motores, energía, electrónica y mandos</summary><p><a href="./sistemas.html#${id}"><strong>Ver los equipos en 3D y su cálculo ↗</strong></a></p>${SistemasFlota.filas(
          id,
        )
          .map(([a, b]) => "<p><strong>" + a + "</strong> · " + b + "</p>")

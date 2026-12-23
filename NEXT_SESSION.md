@@ -2,7 +2,12 @@
 
 Fecha: 2026-12-23. `main` en `6b5ef92`, fusión de la pull request 18, desplegada y verificada: 113 archivos idénticos, recorrido completo en producción y actualización de un visitante con caché antigua.
 
+La rama `claude/modest-thompson-bc2gwr` añade los equipos de la flota y los fuselajes nuevos. Falta pull request, fusión y despliegue, que decide el usuario.
+
 ## Hecho
+
+- `sistemas.html`: equipos en 3D, cálculo y salidas de 17 modelos. Datos en `projects/flota/equipos.js`.
+- Fuselajes de `modules17/` desde superficies exactas. Ejes de `aero.js`: morro en −y, izquierda en +x.
 
 - C19 revisión D: carenado desde superficies exactas, a 0,036 mm del sólido como máximo.
 - Acabado BySP Acero con bandera de Colombia y cóndor en las 19 aeronaves y el C19 (`core/acabado.js`). Solo afecta al visor y al GLB.
@@ -26,7 +31,8 @@ Fecha: 2026-12-23. `main` en `6b5ef92`, fusión de la pull request 18, desplegad
 1. Imprimir un brazo de la revisión E y medirlo. Ensayar vibración y temperatura en banco.
 2. Elegir cámara. Condiciona masa, disparo y el contacto abierto con U4.
 3. Banco del motor con la Gemfan 5136, para sustituir la extrapolación.
-4. Fijar masa y tamaño reales de las diez maquetas de 160 mm antes de dimensionarlas.
+4. Elegir un modelo de la flota y diseñar su estructura, soportes y cableado. El X4 es el más sencillo.
+5. Corregir la posición del ala o de los motores del VTOL: margen estático negativo.
 
 ## Espera a una persona
 
@@ -36,4 +42,4 @@ Fecha: 2026-12-23. `main` en `6b5ef92`, fusión de la pull request 18, desplegad
 
 ## Comprobar
 
-`node pruebas.cjs --e2e` · `python build_c19.py --check` · `python tools/cad_c19.py --check` y `--variante` · `python tools/interferencias_c19.py`
+`node pruebas.cjs --e2e` · `python tools/cascos_flota.py --check` · `python build_c19.py --check` · `python tools/cad_c19.py --check` y `--variante` · `python tools/interferencias_c19.py`

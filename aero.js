@@ -126,10 +126,30 @@ const Aero = (() => {
   ];
   const { sin, cos, PI, sqrt } = Math,
     T = PI * 2;
+  // Semiespesor y curvatura del ala en la fracción t de la cuerda. Con minimo
+  // el borde se redondea. Sin él es el perfil puro.
+  function perfil(t, depth, minimo = 0) {
+    const foil =
+      5 *
+      (0.2969 * sqrt(t) -
+        0.126 * t -
+        0.3516 * t * t +
+        0.2843 * t ** 3 -
+        0.1036 * t ** 4);
+    return [
+      Math.max(
+        depth * foil,
+        minimo * Math.min(1, sqrt(t / 0.04), sqrt((1 - t) / 0.02)),
+      ),
+      depth * 0.11 * sin(PI * t),
+    ];
+  }
   // Con recoge, cada superficie se entrega por separado y con un espesor mínimo
-  // imprimible. build_modules.py las une como sólidos exactos.
-  function geometry(code, finish = 3, lite = false, recoge) {
-    const minimo = recoge ? 1.1 : 0;
+  // imprimible. build_modules.py las une como sólidos exactos. ajuste.limpio
+  // quita hélices y motores decorativos. ajuste.ala y ajuste.fuselaje informan
+  // de las leyes de forma a projects/flota/equipos.js.
+  function geometry(code, finish = 3, lite = false, recoge, ajuste = {}) {
+    const minimo = ajuste.minimo ?? (recoge ? 1.1 : 0);
     const [, white, red, light] = finishes[finish],
       carbon = "#18253a",
       steel = "#a4afba",
@@ -198,6 +218,7 @@ const Aero = (() => {
     }
     // The central fairing and its graphics share a continuous display surface.
     function fairing(l, w, h, z = 0) {
+      ajuste.fuselaje?.({ l, w, h, z });
       function skin(t, phi, lift = 0) {
         const r =
           t < -0.57
@@ -289,6 +310,7 @@ const Aero = (() => {
               ? red
               : white;
     function wing(s, span, station, paint, base = 0) {
+      ajuste.ala?.({ s, span, station, base });
       // Cosine spacing resolves the rounded leading edge and the thin trailing edge.
       grid(
         40,
@@ -296,20 +318,8 @@ const Aero = (() => {
         (u, v) => {
           const [lead, chord, z, depth, bank = 0] = station(u),
             t = (1 - cos(T * v)) / 2;
-          const foil =
-            5 *
-            (0.2969 * sqrt(t) -
-              0.126 * t -
-              0.3516 * t * t +
-              0.2843 * t ** 3 -
-              0.1036 * t ** 4);
-          // Borde redondeado con el espesor mínimo. Sin recoge es el perfil puro.
-          const medio = Math.max(
-            depth * foil,
-            minimo * Math.min(1, sqrt(t / 0.04), sqrt((1 - t) / 0.02)),
-          );
-          const q =
-            medio * (v < 0.5 ? 1 : -1) + depth * 0.11 * sin(PI * t);
+          const [medio, curva] = perfil(t, depth, minimo),
+            q = medio * (v < 0.5 ? 1 : -1) + curva;
           return [
             s * (base + span * u + q * sin(bank)),
             lead + t * chord,
@@ -362,6 +372,7 @@ const Aero = (() => {
         });
     }
     function prop(x, y, z, r, axis = 0, count = 3, phase = 0) {
+      if (ajuste.limpio) return;
       const map = (a, b, c) =>
         axis === 1
           ? [x + a, y - c, z + b]
@@ -451,6 +462,7 @@ const Aero = (() => {
       );
     }
     function motor(x, y, z, r, phase = 0) {
+      if (ajuste.limpio) return;
       body(x, y, z, 8, 12, 8, (u, v) =>
         v > 0.5 ? carbon : u < 0.3 ? red : white,
       );
@@ -687,6 +699,6 @@ const Aero = (() => {
       metal: true,
     }));
   }
-  return { catalog, finishes, geometry, isStudy };
+  return { catalog, finishes, geometry, isStudy, perfil };
 })();
 if (typeof module === "object") module.exports = Aero;

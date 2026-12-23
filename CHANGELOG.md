@@ -1,5 +1,13 @@
 # Cambios
 
+## Equipos y fuselajes de la flota · 2026-12-23
+- `sistemas.html`: motores, hélices, baterías, electrónica, sensores y mandos de 17 aeronaves en 3D, con ficha por equipo, cálculo, salidas propuestas de ArduPilot, GLB y CSV. Todo es ESTIMACIÓN.
+- `projects/flota/equipos.js`: catálogo con fuente por dato, tamaño real propuesto, colocación y cálculo. `core/componentes.js`: geometría de cada equipo.
+- `tools/cascos_flota.py`: casco hueco, tapa y superficies móviles. Comprueba con sólidos que los equipos quedan dentro, no chocan y las hélices giran libres.
+- Los fuselajes de `modules17/` salen de las superficies exactas de `aero.js`. Desaparece el escalonado.
+- Corregido: «izquierda» y «derecha» estaban intercambiadas en las semialas. El Estudio contaba zonas de color como piezas.
+- `projects/flota/sistemas.js` coincide con los equipos: DF con hélices en conducto, H1 con un solo motor, TR y TW con cola en V.
+
 ## C19 E · 2026-12-23
 - Brazo 02: 9 mm con dos nervios de 8 mm y canal de cables. Flecha estimada a empuje máximo de 1,1 mm, antes 5,5 mm. Exige PC Blend para girar motores con carga.
 - Carenado 05: cuatro pasos de cable. En D la pared cerraba el camino entre el motor y el variador.

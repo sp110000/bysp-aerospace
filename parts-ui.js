@@ -74,7 +74,11 @@ function partsWorkspace() {
             f: BSP.move(p.f, ...delta),
           };
         });
-      caption = choice + " · " + list.length + " piezas";
+      // El acabado divide cada pieza por colores. Se cuentan las piezas.
+      const total = model.items.filter(
+        (p) => !inside || ["Interior", "Electrónica"].includes(p.group),
+      ).length;
+      caption = choice + " · " + total + " piezas";
       info = inside
         ? "Volúmenes de referencia sin conexiones ni medidas comerciales."
         : Modules.note;
