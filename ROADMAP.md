@@ -10,7 +10,7 @@
 | 5 Inventario | Iniciada: códigos y campos sin dato visibles | Presupuestos de 1, 5, 10, 50 y 100 con precios cotizados |
 | 6 Electronics Lab | Iniciada: catálogo, conexiones y programa de sensores | Revisar y fabricar la placa BySP-IMU-1 |
 | 7 Motor Lab | Sin iniciar | |
-| 8 Simulación | Iniciada: XFOIL y CalculiX en el Cóndor S1 | Contraste con OpenVSP y análisis de flameo |
+| 8 Simulación | Iniciada: XFOIL y CalculiX en el Cóndor S1 | Contraste con OpenVSP y flameo de cola y timones |
 | 9 Migración C19 | Iniciada | Enlazar C19 en Colección con el mismo registro |
 | 10 Otros conceptos | Iniciada: tamaño, equipos y montaje de 19 modelos | Estructura y soportes de un modelo |
 | 11 Experiencia | Sin iniciar | |

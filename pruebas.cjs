@@ -20,6 +20,7 @@ const largas = [
   "tests/c19.e2e.cjs",
   "tests/sistemas.e2e.cjs",
   "tests/condor.e2e.cjs",
+  "tests/condor-flameo.test.cjs",
   "solid.test.cjs",
 ];
 const cola = lista

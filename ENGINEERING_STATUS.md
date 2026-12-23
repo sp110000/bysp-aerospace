@@ -11,7 +11,7 @@ Referencia en NEXT_SESSION.md. C19 en revisión E, **M1 · Modelo digital**. No 
 | Visor C19 | Seis vistas, siete piezas, corte, expediente | Selección directa, transparencia, teclado para girar |
 | Equipos de la flota | 19 modelos con catálogo, 3D, colocación, masas, salidas, armado, conexiones y ajuste geométrico | Estructura, soportes, cableado, precios, banco |
 | Equipos por separado | 33 fichas con despiece y conexiones | Medidas físicas e interior real |
-| Cóndor S1 | Modelo 3D, masas, vuelo, energía, estructura preliminar, materiales, taller y presupuesto. M1 | Flameo, torsión, uniones, CFD, STEP, cotizaciones y todo ensayo |
+| Cóndor S1 | Modelo 3D, masas, vuelo, energía, estructura preliminar, flameo del ala, materiales, taller y presupuesto. M1 | Contrapeso del alerón, flameo de cola, uniones, CFD, STEP, cotizaciones y todo ensayo |
 | Sensores BySP | Calibración, ruido, trama, circuito impreso y cálculo MEMS | Revisión humana, placa fabricada, sensor y registros reales |
 | Motor Lab, Electronics Lab, Simulación | No existen | Todo |
 
