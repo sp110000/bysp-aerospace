@@ -4,7 +4,7 @@ Referencia de código: `4b144be` en la rama `claude/modest-thompson-bc2gwr`. Com
 
 **Hecho.** Auditoría, registro maestro del C19, revisión C con la colisión del carenado resuelta, verificador de paquetes, control de madurez, interferencias, recorrido en navegador e integración continua.
 
-**Pruebas.** 16 de 16 en Node, recorrido de escritorio y móvil, `--check` e interferencias correctos en local. Ninguna falla pendiente. Revisa el resultado de la primera ejecución de `.github/workflows/pruebas.yml`.
+**Pruebas.** 16 de 16 en Node, recorrido de escritorio y móvil, `--check` e interferencias correctos en local. Ninguna falla pendiente. Integración continua correcta en la [ejecución 51235366692](https://github.com/sp110000/bysp-aerospace/actions/runs/51235366692).
 
 **Decisiones.** ADR 0001 aceptada. ADR 0002 propone build123d.
 

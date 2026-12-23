@@ -14,7 +14,7 @@ Base auditada: `fbd1def` (ingeniería en `94613a9`). Alcance real: lectura compl
 | 6 | Media | Las arandelas inferiores del adaptador tocan el volumen ilustrativo de cámara (14,9 mm³ en total). | Mismo control | Abierto hasta elegir cámara |
 | 7 | Media | El tornillo M3 exterior sujeta 68 mm. Longitud poco habitual y sin proveedor. | BOM C14 | Abierto |
 | 8 | Media | La altura de la torre FC/ESC se publica como 16,1 y 18,3 mm. El modelo supone 18,8 mm. El eje del V2207 aparece como 4 y 5 mm. El patrón 16 × 16 no figura en las fichas consultadas. | Fichas de vendedores y manual | Abierto, medir |
-| 9 | Media | Sin integración continua. | Sin `.github/workflows` | Añadida, pendiente de su primera ejecución |
+| 9 | Media | Sin integración continua. | Sin `.github/workflows` | Añadida. [Primera ejecución correcta](https://github.com/sp110000/bysp-aerospace/actions/runs/51235366692) |
 | 10 | Baja | `c19.html`, `campo.html` y `taller.html` se servían desde caché aunque hubiera versión nueva. | `sw.js` | Corregido |
 | 11 | Baja | Banda roja dentada en el visor: se coloreaban triángulos largos enteros. | Capturas | Corregido, solo presentación |
 | 12 | Baja | Código sin uso en producción: `gallery.js`, `mini.js`, `assembly.js`, `kit.css`. `kit.js` y `solid.js` solo se usan en pruebas. Unas 1450 líneas. | Búsqueda de referencias | Abierto. No se borra sin acuerdo |
