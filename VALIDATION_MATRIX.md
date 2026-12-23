@@ -4,12 +4,15 @@ Clases: CONCEPTO, ESTIMACIÓN, SIMULACIÓN, MEDICIÓN, VALIDACIÓN FÍSICA. Una 
 
 | Requisito | Comprobación | Evidencia | Clase | Resultado |
 |---|---|---|---|---|
-| 7 referencias, 13 piezas, 2 camas | Reapertura del ZIP | `c19.test.cjs` | Digital | Cumple |
+| 9 referencias, 16 piezas, 2 camas | Reapertura del ZIP | `c19.test.cjs` | Digital | Cumple |
 | Mallas cerradas y un cuerpo por STL | Aristas opuestas y componentes | `core/paquete.js`, contraste manual con trimesh | Digital | Cumple |
 | BOM = STL = camas = ensamble | Conteo cruzado | `tests/paquete.test.cjs`, 23 daños detectados | Digital | Cumple |
 | Sin interferencias nuevas | Booleanas | `tools/interferencias_c19.py` | Digital | Cumple, un contacto abierto con la cámara |
 | Cubierta publicada = registro | Diferencia simétrica | `build_c19.py --check` | Digital | Cumple |
-| STEP = STL publicado | Relectura, volumen, diferencia simétrica y distancia | `tools/cad_c19.py --check` | Digital | Cumple. Separación máxima 0,127 mm en el carenado, por faceteado del STL |
+| STEP = STL publicado | Relectura, volumen, diferencia simétrica y distancia | `tools/cad_c19.py --check` | Digital | Cumple. Separación máxima 0,036 mm en el carenado, por faceteado del STL |
+| Paso de los cables de motor | Mazo de 5,4 × 1,8 mm contra 72 sólidos | `tools/interferencias_c19.py` | Digital, sección estimada | Cumple |
+| El acabado no altera piezas | Geometría, área y bandera en 19 aeronaves y C19 | `tests/acabado.test.cjs` | Digital | Cumple |
+| Cálculo de sistemas del C19 | Tabla del fabricante coherente, cuentas independientes, propagación | `tests/sistemas.test.cjs` | Estimación | Cumple como software. Sin banco |
 | Propagación de parámetros | Variante de cuatro parámetros | `tools/cad_c19.py --variante` | Digital | Cumple |
 | El comparador CAD detecta errores | Siete sabotajes | `tools/test_cad_c19.py` | Digital | Cumple |
 | Interferencias en variante | Booleanas con cuatro parámetros distintos | `tools/interferencias_c19.py --variante` | Digital | Cumple |

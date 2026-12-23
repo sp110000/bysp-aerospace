@@ -6,7 +6,7 @@ python tools/cad_c19.py --variante  otros parámetros cambian sólidos y mallas 
 
 Cada STEP se vuelve a leer del disco antes de compararlo con la malla que exporta
 el sitio. En las piezas planas, la diferencia de volumen debe ser exactamente la de
-los círculos facetados del STL. En el carenado se acota el desvío de superficie.
+los círculos facetados del STL. En el carenado se acota la distancia entre superficies.
 """
 import json, math, pathlib, subprocess, sys, tempfile, unicodedata
 from datetime import datetime
@@ -21,12 +21,11 @@ from nanocct.BRepGProp import BRepGProp
 from nanocct.GProp import GProp_GProps
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(RAIZ))
-from build_c19 import cubierta, perfil
 
 DESTINO = RAIZ / "projects/c19/step"
 BASE = (Align.CENTER, Align.CENTER, Align.MIN)
-VARIANTE = {"diametroMotores": 330, "pata": 60, "brazo": 8, "unionInterior": 44}
+TOLERANCIA = 0.04  # mm entre el sólido 05 y la malla que exporta el sitio.
+VARIANTE = {"diametroMotores": 330, "pata": 60, "brazo": 10, "unionInterior": 44}
 
 
 def definicion(cambios):
@@ -75,6 +74,11 @@ def plana(t):
             for q in t.get("calados", []) + ([t["ventana"]] if "ventana" in t else []):
                 Polygon(*rectangulo(*q), align=None, mode=Mode.SUBTRACT)
         extrude(amount=t["alto"])
+        if "refuerzos" in t:
+            with BuildSketch(Plane.XY.offset(t["alto"])):
+                for q in t["refuerzos"]:
+                    Polygon(*rectangulo(*q), align=None)
+            extrude(amount=t["altoRefuerzo"])
     return pieza.part
 
 
@@ -113,6 +117,10 @@ def carenado(P):
     for ang in P["angulos"]:
         x, y = (P["unionInterior"] * f(math.radians(ang)) for f in (math.cos, math.sin))
         s -= Pos(x, y, -1) * Cylinder(a["radio"], a["alto"] + 1, align=BASE)
+    (x0, x1), (y0, y1), h = c["pasoCable"]["x"], c["pasoCable"]["y"], c["pasoCable"]["alto"]
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            s -= Pos(sx * (x0 + x1) / 2, sy * (y0 + y1) / 2, -1) * Box(x1 - x0, y1 - y0, h + 1, align=BASE)
     return s
 
 
@@ -148,29 +156,15 @@ def faceta(r, n):
     return r * r * (math.pi - n / 2 * math.sin(2 * math.pi / n))
 
 
-def triangulada(s, tol=0.004):
-    v, f = s.tessellate(tol, 0.05)
-    return trimesh.Trimesh([tuple(p) for p in v], f, process=False)
-
-
-def lejania(puntos, malla):
-    """Mayor distancia de los puntos a una superficie triangulada."""
-    return trimesh.proximity.closest_point(malla, np.asarray(puntos, float))[1].max()
-
-
-def faceteado(P):
-    """Flecha entre el perfil facetado del sitio y las superficies exactas."""
-    c = P["carenado"]
-    m = [c[k] for k in ("semilargo", "semiancho", "alto")]
-    pieles = [huso(*(x - g for x in m), c["nariz"], c["cola"]) for g in (0, c["pared"])]
-    t = perfil(c)
-    # Los vértices del arte aprobado deben estar sobre la superficie exacta.
-    caras = Compound(children=[Compound(p.faces()) for p in pieles])
-    assert max(caras.distance_to(Vertex(*map(float, p))) for p in t.vertices[::12]) < 1e-3
-    return lejania(
-        np.vstack([t.triangles_center, t.vertices[t.edges_unique].mean(1)]),
-        trimesh.util.concatenate([triangulada(p) for p in pieles]),
-    )
+def separacion(s, tm):
+    """Mayor distancia entre el sólido exacto y la malla, en los dos sentidos."""
+    # Ida: vértices y centros de cara, medidos contra las superficies sin teselar.
+    caras = Compound(s.faces())
+    puntos = np.vstack([tm.vertices, tm.triangles_center])[::7]
+    ida = max(caras.distance_to(Vertex(*map(float, p))) for p in puntos)
+    # Vuelta: puntos del sólido contra los triángulos.
+    v = np.array([tuple(p) for p in s.tessellate(0.005, 0.05)[0]])
+    return ida, trimesh.proximity.closest_point(tm, v)[1].max()
 
 
 def comparar(t, P, s, web):
@@ -179,15 +173,13 @@ def comparar(t, P, s, web):
     caja = max(abs(a - b) for a, b in zip(cad.bounding_box(), web.bounding_box()))
     dif = (cad - web).volume() + (web - cad).volume()
     if t.get("carenado"):
-        flecha = faceteado(P)
         # Distancia entre fronteras en los dos sentidos: detecta tanto un detalle
         # que falta en el sólido como uno que falta en la malla.
         m = web.to_mesh()
         tm = trimesh.Trimesh(m.vert_properties[:, :3], m.tri_verts, process=False)
-        exacta = triangulada(s)
-        ida, vuelta = lejania(tm.vertices, exacta), lejania(exacta.vertices, tm)
-        assert max(ida, vuelta) < flecha + 0.01 and caja < 0.02, (ida, vuelta, flecha, caja)
-        return f"separación máxima {max(ida, vuelta):.3f} mm, flecha del faceteado {flecha:.3f}, volumen {volumen(s) - web.volume():+.1f} mm³"
+        ida, vuelta = separacion(s, tm)
+        assert max(ida, vuelta) < TOLERANCIA and caja < 0.02, (ida, vuelta, caja)
+        return f"separación máxima {max(ida, vuelta):.3f} mm, tolerancia de malla {TOLERANCIA}, volumen {volumen(s) - web.volume():+.1f} mm³"
     pie = "cilindro" in t
     m3 = P["taladro"] / 2
     borde = t["alto"] * faceta(t["cilindro"], 24) if pie else 0
@@ -235,8 +227,13 @@ def revisar(r, carpeta, cambios):
     for t in r["piezas"]:
         cuerpos = import_step(str(carpeta / archivo(t))).solids()
         assert len(cuerpos) == 1 and cuerpos[0].is_valid, archivo(t)
-        # La cubierta web es fija. Una variante se compara con su generador.
-        web = cubierta(P) if t.get("carenado") and cambios else malla_web(r["mallas"][t["id"]])
+        web = malla_web(r["mallas"][t["id"]])
+        if t.get("carenado") and cambios:
+            # c19-skin.js es fijo. La variante usa su generador.
+            sys.path.insert(0, str(RAIZ))
+            from build_c19 import cubierta
+
+            web = cubierta(P)
         print(f"  {t['id']} {t['nombre']}: {comparar(t, P, cuerpos[0], web)}")
         vol[t["id"]] = volumen(cuerpos[0])
     conjunto = import_step(str(carpeta / "C19-ensamble.step")).solids()
@@ -277,8 +274,8 @@ if __name__ == "__main__":
                 A, B = malla_cad(solido(t, r["P"])), malla_cad(solido(u, v["P"]))
                 if (A - B).volume() + (B - A).volume() < 0.01:
                     iguales.append(t["id"])
-        # Placas, brazo, pata y carenado dependen de lo cambiado. 06 y 07 no.
-        assert iguales == ["06", "07"], iguales
+        # Placas, brazo, pata y carenado dependen de lo cambiado. 06 a 09 no.
+        assert iguales == ["06", "07", "08", "09"], iguales
         print("Parámetros propagados", VARIANTE)
     else:
         sys.exit("Uso: cad_c19.py [--check | --variante]")

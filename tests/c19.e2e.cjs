@@ -76,14 +76,14 @@ async function recorrer(navegador, nombre, opciones, base) {
   );
   await p.goto(base + "/c19.html");
   assert.match(await p.textContent("#rev"), new RegExp("REV. " + R.revision));
-  assert.equal(await p.textContent("#count"), "13 piezas · 7 referencias");
+  assert.equal(await p.textContent("#count"), "16 piezas · 9 referencias");
   assert.equal(await p.textContent("#level"), "M1 · Modelo digital");
   // Cada vista y cada pieza dibuja algo distinto a la anterior.
   let previa = null;
   for (const grupo of ["#modes", "#parts"]) {
     const botones = p.locator(grupo + " button"),
       n = await botones.count();
-    assert.equal(n, grupo === "#modes" ? 6 : 7);
+    assert.equal(n, grupo === "#modes" ? 6 : 9);
     for (let i = 0; i < n; i++) {
       const b = botones.nth(i);
       await b.click();
@@ -146,7 +146,17 @@ async function recorrer(navegador, nombre, opciones, base) {
   const [d] = await Promise.all([p.waitForEvent("download"), p.click("#zip")]);
   assert.equal(d.suggestedFilename(), `BySP-C19-${R.revision}.zip`);
   const r = verificar(new Uint8Array(fs.readFileSync(await d.path())), {
-    piezas: { "01": 1, "02": 4, "03": 1, "04": 4, "05": 1, "06": 1, "07": 1 },
+    piezas: {
+      "01": 1,
+      "02": 4,
+      "03": 1,
+      "04": 4,
+      "05": 1,
+      "06": 1,
+      "07": 1,
+      "08": 1,
+      "09": 2,
+    },
     cama: [220, 220, 250],
     camas: 2,
     ensamble: true,
@@ -181,6 +191,18 @@ async function recorrer(navegador, nombre, opciones, base) {
       path: path.join(capturas, nombre + "-pagina.png"),
       fullPage: true,
     });
+  assert.equal(await p.locator("#flight tr").count(), 4);
+  assert((await p.locator("#findings li").count()) >= 5);
+  // Los desplegables se abrieron al principio del recorrido.
+  assert.equal(await p.locator("#systems details[open]").count(), 5);
+  for (const id of ["blocks-sys", "sources", "wiring", "masses", "params"])
+    assert((await p.locator(`#${id} :is(li, tr)`).count()) > 4, id);
+  assert(
+    await p.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth + 1,
+    ),
+    "desborde horizontal",
+  );
   assert.deepEqual(errores, []);
   await ctx.close();
 }
@@ -205,6 +227,8 @@ async function humo(navegador, base) {
       );
       await p.goto(base + u);
       await p.waitForTimeout(1500);
+      if (u === "/#estudio/X4")
+        assert.equal(await p.locator("#systems18 p").count(), 6);
       assert.deepEqual(e, [], u);
       await ctx.close();
     }),

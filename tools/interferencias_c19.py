@@ -9,14 +9,14 @@ import itertools, json, pathlib, subprocess, sys
 import manifold3d as mf, numpy as np
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-VARIANTE = {"diametroMotores": 330, "pata": 60, "brazo": 8, "placa": 4}
+VARIANTE = {"diametroMotores": 330, "pata": 60, "brazo": 10, "placa": 4}
 UMBRAL = 0.01  # mm³. Por debajo es redondeo de caras coincidentes.
 datos = json.loads(
     subprocess.check_output(
         ["node", "-e", """
 const R=require('./projects/c19/registro').con(JSON.parse(process.argv[1]));
 const {d}=require('./c19')(require('./model').BSP,require('./export').Output,require('./c19-skin'),R);
-console.log(JSON.stringify({abiertas:R.interferenciasAbiertas,items:d.items.map(t=>({
+console.log(JSON.stringify({cable:R.cable,abiertas:R.interferenciasAbiertas,items:d.items.map(t=>({
  clave:t.union||(t.id==='buy'?t.label:t.id),nombre:t.label||d.parts.find(p=>p.id===t.id).label,f:t.f}))}))""",
          json.dumps(VARIANTE if "--variante" in sys.argv else {})],
         cwd=RAIZ,
@@ -45,6 +45,18 @@ for (a, na, A), (b, nb, B) in itertools.combinations(piezas, 2):
     else:
         nuevas += 1
         print(f"INTERFERENCIA {na} [{a}] × {nb} [{b}] · {v:.2f} mm³")
+# Mazo de cada motor: envolvente convexa entre puntos sucesivos de su ruta.
+c = datos["cable"]
+for sx, sy in itertools.product((-1, 1), repeat=2):
+    disco = [
+        mf.Manifold.cylinder(c["alto"], c["radio"], c["radio"], 32).translate([sx * x, sy * y, z]) for x, y, z in c["ruta"]
+    ]
+    tramos = [mf.Manifold.batch_hull(p) for p in itertools.pairwise(disco)]
+    for clave, nombre, m in piezas:
+        v = sum((t ^ m).volume() for t in tramos)
+        if v > UMBRAL:
+            nuevas += 1
+            print(f"INTERFERENCIA cable ({sx},{sy}) × {nombre} [{clave}] · {v:.2f} mm³")
 obsoletas = [sorted(p) for p, v in abiertas.items() if v == 0]
 for p, v in abiertas.items():
     print("Abierta conocida:", " × ".join(sorted(p)), f"· {v:.2f} mm³")

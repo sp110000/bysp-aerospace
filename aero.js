@@ -121,7 +121,8 @@ const Aero = (() => {
     ["Polar", "#eef5ff", "#1574fa", "#59ddff"],
     ["Grafito", "#465771", "#0ed9b5", "#bcfff5"],
     ["Titanio", "#b8bdc8", "#fb6327", "#ffd49b"],
-    ["Colombia", "#f7f9ff", "#e20d2d", "#67d9ff"],
+    // El quinto campo activa core/acabado.js: acero, cóndor y bandera.
+    ["Acero · Colombia", "#f7f9ff", "#e20d2d", "#67d9ff", "acero"],
   ];
   const { sin, cos, PI, sqrt } = Math,
     T = PI * 2;

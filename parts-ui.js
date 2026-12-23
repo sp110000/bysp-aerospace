@@ -63,15 +63,15 @@ function partsWorkspace() {
     } else {
       const inside = choice === "Interior",
         split = choice === "Despiece";
-      list = model.items
+      list = Master.dress(model, Aero.finishes[Family.color()])
         .filter((p) => !inside || ["Interior", "Electrónica"].includes(p.group))
         .map((p) => {
           const delta = p.vec.map(
             (x) => x * model.scale * (split ? 38 : inside ? 12 : 0),
           );
           return {
-            ...Master.paint(p, Aero.finishes[Family.color()]),
-            f: BSP.move(p.mesh, ...delta),
+            ...p,
+            f: BSP.move(p.f, ...delta),
           };
         });
       caption = choice + " · " + list.length + " piezas";

@@ -1,5 +1,22 @@
 # Cambios
 
+## C19 E · 2026-12-23
+- Brazo 02: 9 mm con dos nervios de 8 mm y canal de cables. Flecha estimada a empuje máximo de 1,1 mm, antes 5,5 mm. Exige PC Blend para girar motores con carga.
+- Carenado 05: cuatro pasos de cable. En D la pared cerraba el camino entre el motor y el variador.
+- Piezas nuevas 08 y 09: plataforma y torres del GNSS, detrás del carenado y por encima de él.
+- La ruta del mazo de cada motor está en el registro y se comprueba contra todos los sólidos.
+- Incompatible con los brazos y la cubierta de D.
+
+## Sistemas · 2026-12-23
+- `projects/c19/sistemas.js`: propulsión, electrónica, sensores, masas, centro de masas, autonomía, brazo, conexiones y ajustes del C19, con fuente por dato. Sección nueva en `c19.html` y `Sistemas.txt` en el paquete. Todo es ESTIMACIÓN.
+- `projects/flota/sistemas.js`: arquitectura sin dimensionar de 17 plataformas, visible en el Estudio y en la matriz CSV. D18 y L19 siguen sin motorización.
+
+## C19 D y acabado común · 2026-12-23
+- La malla 05 se construye con vértices sobre las superficies exactas del sólido. Separación máxima 0,036 mm, antes 0,127 mm.
+- `core/acabado.js`: acero a la vista, morro blanco con bandera de Colombia, matrícula, cóndor rojo y rótulo BySP en las 19 aeronaves y el C19. Inspirado en la composición del Zhuque-3, sin su emblema ni su rótulo. Solo afecta al visor y al GLB.
+- Guía de pintura con medidas en el paquete del C19.
+- Sección 14 retirada de `CLAUDE.md` a petición del responsable del proyecto.
+
 ## C19 C · Sólidos STEP · 2026-12-23
 - Siete piezas y ensamble de 13 sólidos en `projects/c19/step/`, con descarga en el visor. La geometría de la revisión C no cambia.
 - Contornos, taladros y posiciones de las piezas en el registro.
