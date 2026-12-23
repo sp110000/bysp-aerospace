@@ -1,5 +1,11 @@
 # Cambios
 
+## Cóndor S1, revisión A1 · 2026-12-23
+- Flameo, divergencia, inversión de alerón y torsión del ala, en la pestaña Estructuras. Se calcula en segundo plano con las hipótesis que edites.
+- Corregida VD: 198 km/h según CS 22.335(f), no 169. La estructura no cambia.
+- Hallazgo: el S1 necesita contrapeso en los alerones. Sin él, el flameo aparece a 222 km/h y hay que analizar hasta 237.
+- CalculiX contrasta también la rigidez a torsión.
+
 ## Cóndor S1 Solar, revisión A · 2026-12-23
 - Categoría nueva: aeronaves eléctricas solares tripuladas. Página `condor.html` con 15 pestañas y acceso desde la portada.
 - Arquitectura principal de sándwich de carbono. La jaula tubular S1-T queda como variante, con masa y costo propios.

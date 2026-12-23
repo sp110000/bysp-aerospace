@@ -18,6 +18,8 @@ s.listen(0, async () => {
     await p.keyboard.press("Tab"); const y0 = await p.evaluate(() => Condor.vista.est.yaw); await p.focus("#lienzo"); await p.keyboard.press("ArrowRight"); a.notEqual(await p.evaluate(() => Condor.vista.est.yaw), y0);
     // Todas las pestañas: contenido, sin «undefined» ni NaN.
     for (const k of await p.locator('[role="tab"]').evaluateAll((l) => l.map((q) => q.dataset.t))) { await p.click(`[data-t="${k}"]`); const t = await p.textContent("#panel"); a.ok(t.length > 150, k); a.doesNotMatch(t, /undefined|NaN|\[object|null/, k); a.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, k + " desborda"); }
+    // Flameo en segundo plano, sin bloquear la página.
+    await p.click('[data-t="estructuras"]'); await p.waitForSelector('#flameoFin[data-fin="true"]', { timeout: 90000 }); const fl = await p.textContent("#panel"); a.match(fl, /Por debajo de 1,2 VD/); a.match(fl, /Hace falta equilibrar/); a.doesNotMatch(fl, /undefined|NaN|null|Infinity/);
     // Editar, recalcular y conservar tras recargar.
     const e0 = await st(); await p.click('[data-t="general"]'); await p.fill('[data-p="bateria"]', "15"); await p.keyboard.press("Tab"); const e1 = await st(); a.ok(e1.masa > e0.masa && e1.km > e0.km); await p.fill('[data-p="b"]', "999"); await p.keyboard.press("Tab"); a.equal((await st()).P.b, 26, "se limita al rango");
     await p.click('[data-t="presupuesto"]'); await p.fill('[data-precio="helice"]', "9000000"); await p.keyboard.press("Tab"); a.equal((await st()).precios.helice, 9e6); await p.reload(); a.equal((await st()).P.bateria, 15); a.equal((await st()).precios.helice, 9e6);

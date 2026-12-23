@@ -243,7 +243,7 @@
     let jau = null, nd = nLimite;
     let m = R.base.piloto + 220, mAla = 75, l, t, filas;
     for (let i = 0; i < 25; i++) {
-      nd = Math.max(nLimite, cargas(P, m, G).nB);
+      { const q = cargas(P, m, G); nd = Math.max(nLimite, q.nB, q.nD); }
       l = larguero(P, m, mAla, G, nd);
       if (tubular) jau = jaula(P, G, ((m - mAla) * g * nd) / 4);
       t = tubo(P, m, G, w);
@@ -311,12 +311,24 @@
     return { Vh, Vv: (G.Sv * lh) / (P.S * P.b), xpn: G.xCA + G.cma * (Vh * (at / aw) * (1 - de) * 0.95 - 0.04) };
   }
 
+  // CS 22.335(f), categoría U: VD no menor que 18·∛(W/S/CDmin) km/h ni que 1,35·VH.
+  // VH con la continua inferior del motor al nivel del mar y el rendimiento de hélice de crucero.
+  function picado(P, m, A, G) {
+    let cdMin = Infinity, vh = 0;
+    for (let V = 16; V < 90; V += 0.5) {
+      const q = vuelo({ ...P, forzada: 0 }, m, V, A, G);
+      cdMin = Math.min(cdMin, q.total - q.CD.inducida);
+      if (vuelo(P, m, V, A, G).potencia <= R.motor.continua[0] * 1000 * P.etaHelice) vh = V;
+    }
+    return { cdMin, vh, vd1: (18 * Math.cbrt((m * g) / P.S / 10 / cdMin)) / 3.6, vd2: 1.35 * vh };
+  }
+
   // ---- Cargas: envolvente de CS-22 como referencia de cálculo ----
   function cargas(P, m, G) {
     const A = aire(0), Vs = perdida(P, m, A, G), Va = Vs * Math.sqrt(nLimite), a = ala(G.AR, P.estrecha).pendiente,
-      mu = (2 * m) / P.S / (A.rho * (P.S / P.b) * a), k = (0.88 * mu) / (5.3 + mu), Vd = 1.5 * Va,
+      mu = (2 * m) / P.S / (A.rho * (P.S / P.b) * a), k = (0.88 * mu) / (5.3 + mu), D = picado(P, m, A, G), Vd = Math.max(D.vd1, D.vd2, Va),
       rafaga = (U, V) => 1 + ((k / 2) * A.rho * U * V * a) / ((m * g) / P.S);
-    return { Vs, Va, Vd, k, nB: rafaga(15, Va), nD: rafaga(7.5, Vd) };
+    return { Vs, Va, Vd, vh: D.vh, vd1: D.vd1, vd2: D.vd2, cdMin: D.cdMin, k, nB: rafaga(15, Va), nD: rafaga(7.5, Vd) };
   }
 
   function estructura(P, B = masas(P)) {
@@ -338,7 +350,7 @@
         ...(B.jaula ? [f(`Pandeo de la barra más larga de ${B.jaula.seccion} in`, B.jaula.carga / 1000, B.jaula.euler / 1000, "kN", "Euler, un cuarto de la carga suspendida por barra")] : []),
       ],
       flecha1g: B.larguero.flecha1g, flechaLimite: B.larguero.flechaLimite,
-      pendiente: ["Flameo y divergencia", "Torsión del ala", "Impacto y protección del ocupante", "Uniones y pasadores", "Fatiga, humedad y daño por impacto"],
+      pendiente: ["Flameo de cola, timones y tubo de cola", "Resistencia del ala a torsión", "Impacto y protección del ocupante", "Uniones y pasadores", "Fatiga, humedad y daño por impacto"],
     };
   }
 

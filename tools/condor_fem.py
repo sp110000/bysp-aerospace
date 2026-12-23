@@ -9,15 +9,17 @@ carbono UD dentro de la piel, alma sándwich al 30 % de la cuerda, costillas
 rígidas en su plano solo por la malla. Raíz empotrada. Sustentación de la línea
 sustentadora menos el peso del ala, aplicada en el alma. Sin costillas interiores,
 torsión aerodinámica, uniones, contacto ni no linealidad.
+Un segundo cálculo une la punta a un cuerpo rígido y aplica par y fuerza unitarios:
+da la rigidez a torsión y a flexión que usa el análisis de flameo.
 Resultado: SIMULACIÓN de contraste. No demuestra resistencia ni sirve para volar.
 """
 from concurrent.futures import ThreadPoolExecutor
 import json, math, pathlib, re, subprocess, sys, tempfile
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "projects/condor/fem.js"
-JS = """const R=require('./projects/condor/registro'),C=require('./projects/condor/calculo'),M=require('./projects/condor/materiales');
-const P=R.base,B=C.masas(P),L=B.larguero;console.log(JSON.stringify({b:P.b,cr:B.G.cr,ct:B.G.ct,est:L.est,dy:L.dy,nd:B.nd,m:B.total,mAla:B.mAla,S:P.S,
-tela:M.ver('carbonoTela'),ud:M.ver('carbonoUD'),nuc:M.ver(P.nucleo),viga:{limite:L.flechaLimite,g1:L.flecha1g},carga:L.est.map(e=>C.ala(B.G.AR,P.estrecha).carga(e.y/(P.b/2)))}))"""
+JS = """const R=require('./projects/condor/registro'),C=require('./projects/condor/calculo'),M=require('./projects/condor/materiales'),A=require('./projects/condor/aeroelastica');
+const P=R.base,B=C.masas(P),L=B.larguero;const s=A.propiedades(P,B,{continuo:true}),l=P.b/2;let gi=0,fl=0;for(let i=0;i<400;i++){const y=(i+.5)*l/400,q=s(y);gi+=l/400/q.GJ;fl+=(l-y)**2*l/400/q.EI}console.log(JSON.stringify({b:P.b,cr:B.G.cr,ct:B.G.ct,est:L.est,dy:L.dy,nd:B.nd,m:B.total,mAla:B.mAla,S:P.S,
+tela:M.ver('carbonoTela'),ud:M.ver('carbonoUD'),nuc:M.ver(P.nucleo),torsion:{giro:100*gi,flecha:100*fl},viga:{limite:L.flechaLimite,g1:L.flecha1g},carga:L.est.map(e=>C.ala(B.G.AR,P.estrecha).carga(e.y/(P.b/2)))}))"""
 
 
 def naca(x, arriba, t=0.15, m=0.04, p=0.4):
@@ -27,7 +29,7 @@ def naca(x, arriba, t=0.15, m=0.04, p=0.4):
     return (x - yt * math.sin(d), yc + yt * math.cos(d)) if arriba else (x + yt * math.sin(d), yc - yt * math.cos(d))
 
 
-def modelo(D, ny):
+def modelo(D, ny, punta_rigida=False):
     # Contorno en nudos de esquina: borde de salida, arriba, borde de ataque, abajo.
     xs = [1, .85, .7, .55, .43, .3375, .30, .2625, .18, .1, .04, 0]
     medio = lambda a, b: ((math.sqrt(a) + math.sqrt(b)) / 2) ** 2
@@ -87,6 +89,10 @@ def modelo(D, ny):
     cl = "*CLOAD\n" + "\n".join(f"{i},3,{v:.5f}" for i, v in f.items())
     o += ["*STEP", "*STATIC", cl, "*NODE PRINT, NSET=PUNTA", "U", "*NODE PRINT, NSET=RAIZ, TOTALS=ONLY", "RF", "*END STEP",
           "*STEP", "*BUCKLE", "2", cl, "*END STEP"]
+    if punta_rigida:
+        o = o[:o.index("*STEP")]; bordes = [i for i, p in nodos.items() if p[1] > s - 1e-9]; r1 = len(nodos) + 1; z = nodos[punta][2]
+        o += ["*NODE", f"{r1},0,{s},{z}", f"{r1+1},0,{s},{z}", "*NSET, NSET=BORDE"] + [str(i) for i in bordes] + [f"*NSET, NSET=REF\n{r1},{r1+1}", f"*RIGID BODY, NSET=BORDE, REF NODE={r1}, ROT NODE={r1+1}"]
+        for c in (f"{r1+1},2,100.", f"{r1},3,100."): o += ["*STEP", "*STATIC", "*CLOAD, OP=NEW", c, "*NODE PRINT, NSET=REF", "U", "*END STEP"]
     return "\n".join(o) + "\n", len(nodos), e, sum(f.values())
 
 
@@ -103,6 +109,15 @@ def corre(D, ny):
         return {"tramos": ny, "nudos": nn, "elementos": ne, "flecha": round(float(u[3]), 4), "fuerza": round(F, 1), "reaccion": round(-float(rf[3]), 1), "pandeo": [round(float(x), 3) for x in pan]}
 
 
+def torsion(D, ny):
+    with tempfile.TemporaryDirectory() as d:
+        p = pathlib.Path(d); (p / "ala.inp").write_text(modelo(D, ny, True)[0])
+        r = subprocess.run(["ccx", "-i", "ala"], cwd=d, capture_output=True, text=True, timeout=280); t = (p / "ala.dat").read_text()
+        u = [[float(x) for x in l.split()] for l in t.splitlines() if re.match(r"^\s+\d+\s+[-\d.]+E", l)]
+        assert len(u) == 4, r.stdout[-1500:] + t
+        return {"tramos": ny, "giro": round(abs(u[1][2]), 6), "flecha": round(u[2][3], 5)}
+
+
 if __name__ == "__main__":
     D = json.loads(subprocess.run(["node", "-e", JS], cwd=RAIZ, capture_output=True, text=True, check=True).stdout)
     mallas = [corre(D, n) for n in ((24,) if "--check" in sys.argv else (24, 48, 96, 144))]
@@ -110,9 +125,13 @@ if __name__ == "__main__":
         v = json.loads(re.search(r"= (\{.*\});", SALIDA.read_text())[1]); a = next(x for x in v["mallas"] if x["tramos"] == 24)
         assert abs(a["flecha"] - mallas[0]["flecha"]) < .01 * abs(a["flecha"]), (a, mallas[0])
         assert abs(v["viga"] - D["viga"]["limite"]) < .01 * v["viga"], "El cálculo cambió: regenerar fem.js"
+        t, w = torsion(D, 24), v["torsion"]; b = next(x for x in w["mallas"] if x["tramos"] == 24)
+        assert abs(t["giro"] - b["giro"]) < .01 * b["giro"], (t, b)
+        assert abs(w["viga"]["giro"] - D["torsion"]["giro"]) < .01 * w["viga"]["giro"], "La rigidez cambió: regenerar fem.js"
         print("CalculiX repetido: coincide con el archivo")
     else:
-        d = {"programa": "CalculiX 2.21", "elemento": "S8R compuesto", "n": round(D["nd"], 3), "masa": round(D["m"], 1), "viga": round(D["viga"]["limite"], 4), "mallas": mallas}
+        d = {"programa": "CalculiX 2.21", "elemento": "S8R compuesto", "n": round(D["nd"], 3), "masa": round(D["m"], 1), "viga": round(D["viga"]["limite"], 4), "mallas": mallas,
+             "torsion": {"carga": 100, "viga": {k: round(x, 6) for k, x in D["torsion"].items()}, "mallas": [torsion(D, n) for n in (24, 48, 96)]}}
         assert all(abs(m["reaccion"] - m["fuerza"]) < 0.04 * m["fuerza"] for m in mallas), mallas
         SALIDA.write_text("// Generado por tools/condor_fem.py con CalculiX. No editar a mano.\n(function (root) {\n  const api = " + json.dumps(d) + ";\n  if (typeof module === \"object\") module.exports = api;\n  else root.FemCondor = api;\n})(typeof window === \"object\" ? window : globalThis);\n")
         print(json.dumps(d, indent=1))

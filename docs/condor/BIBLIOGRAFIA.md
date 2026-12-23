@@ -64,3 +64,10 @@ Consultada el 22 y 23 de diciembre de 2026.
 
 - Texto vigente de los RAC de Aerocivil: la descarga oficial falló.
 - Laminado, núcleo y uniones del Sunseeker II: no están publicados en las fuentes encontradas.
+
+## Flameo
+
+- [EASA CS-22, enmienda 3](https://www.easa.europa.eu/hu/downloads/131414/en): CS 22.335(f) y CS 22.629.
+- [NASA TM 81351, Balakrishnan y Edwards, 1980](https://ntrs.nasa.gov/api/citations/19800023822/downloads/19800023822.pdf): sección con alerón, tablas 1 y 2.
+- Theodorsen, NACA TR 496 (1935), y R. T. Jones, NACA TR 681 (1940): formulación. Aplicada de conocimiento general, sin descargar los originales.
+- Goland, 1945: ala uniforme de comparación. Datos de uso habitual en la literatura, sin descargar el original.
