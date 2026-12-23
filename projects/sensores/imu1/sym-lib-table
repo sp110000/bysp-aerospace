@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "BySP") (type "KiCad") (uri "${KIPRJMOD}/BySP.kicad_sym") (options "") (descr "Placa IMU BySP"))
+)

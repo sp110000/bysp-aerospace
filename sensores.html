@@ -4,7 +4,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Sensores BySP · Giroscopio, acelerómetro e IMU</title>
   <link rel="icon" href="bysp-delta.svg" />
-  <link rel="stylesheet" href="ficha.css?v=2400" />
+  <link rel="stylesheet" href="ficha.css?v=2410" />
   <main>
     <header><a href="./">◀ BySP Aerospace</a><b>Colombia</b></header>
     <p class="enlaces"><a href="sistemas.html">Aeronaves equipadas</a><a href="componentes.html#IMU1">Equipos por separado</a></p>
@@ -47,9 +47,21 @@
       <small>S1 · PLACA</small>
       <h2>Placa IMU BySP con chip comercial</h2>
       <p>
-        Conexiones según la ficha del ICM-42688-P. Falta dibujar el circuito
-        impreso. El puerto SPI3 con CS2 está libre en la controladora elegida.
+        Placa BySP-IMU-1, revisión A, de 20 × 20 mm y dos caras. Usa el puerto
+        SPI3 con CS2, libre en la controladora elegida. La flecha X va hacia el
+        morro. Todavía no se ha fabricado ni ensayado.
       </p>
+      <div class="dos">
+        <figure><img src="projects/sensores/imu1/cara_superior.svg" alt="Cara superior con el chip en el centro y el conector abajo" loading="lazy" width="400" height="400" /><figcaption>Cara superior</figcaption></figure>
+        <figure><img src="projects/sensores/imu1/cara_inferior.svg" alt="Cara inferior, plano de tierra con los nombres del conector" loading="lazy" width="400" height="400" /><figcaption>Cara inferior</figcaption></figure>
+      </div>
+      <div class="acciones">
+        <a class="boton" href="projects/sensores/imu1/BySP-IMU-1-fabricacion.zip" download>↓ Archivos de fabricación</a
+        ><a class="boton" href="projects/sensores/imu1/BySP-IMU-1.kicad_sch" download>↓ Esquema KiCad</a
+        ><a class="boton" href="projects/sensores/imu1/BySP-IMU-1.kicad_pcb" download>↓ Placa KiCad</a
+        ><a class="boton" href="projects/sensores/imu1/esquema.svg" target="_blank">Ver esquema ↗</a>
+      </div>
+      <details open><summary>Cómo se arma y se conecta</summary><ol id="boardSteps"></ol></details>
       <div class="table"><table id="net"></table></div>
       <h3>Materiales</h3>
       <div class="table"><table id="bom"></table></div>
@@ -94,6 +106,6 @@
   <script src="export.js?v=2200"></script>
   <script src="core/imu.js?v=2400"></script>
   <script src="core/mems.js?v=2400"></script>
-  <script src="projects/sensores/registro.js?v=2400"></script>
-  <script src="sensores-ui.js?v=2400"></script>
+  <script src="projects/sensores/registro.js?v=2410"></script>
+  <script src="sensores-ui.js?v=2410"></script>
 </html>

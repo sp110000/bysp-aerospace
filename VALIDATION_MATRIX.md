@@ -17,6 +17,7 @@ Clases: CONCEPTO, ESTIMACIÓN, SIMULACIÓN, MEDICIÓN, VALIDACIÓN FÍSICA. Una 
 | Cálculo de equipos de la flota | Tablas, masas, salidas, sólidos cerrados | `tests/equipos.test.cjs` | Estimación | Cumple como software. Sin banco |
 | Armado y conexiones | Cada equipo se monta una vez, energía y hélices en orden, salidas sin repetir | `tests/montaje.test.cjs` | Digital | Cumple. Sin montaje real |
 | Calibración de IMU | Errores conocidos, Allan con solución exacta, trama bit a bit | `tests/sensores.test.cjs` | Digital, datos sintéticos | Cumple. Sin registros reales |
+| Placa BySP-IMU-1 | Esquema y placa iguales al registro, reglas de diseño de KiCad | `tools/placa_imu.py --check` | Digital | Cumple. Sin revisión humana ni placa fabricada |
 | Páginas de sistemas, equipos y sensores | Chromium, escritorio y Pixel 7 emulado | `tests/sistemas.e2e.cjs` | Digital | Cumple |
 | Propagación de parámetros | Variante de cuatro parámetros | `tools/cad_c19.py --variante` | Digital | Cumple |
 | El comparador CAD detecta errores | Siete sabotajes | `tools/test_cad_c19.py` | Digital | Cumple |

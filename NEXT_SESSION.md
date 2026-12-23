@@ -34,7 +34,7 @@ La rama `claude/modest-thompson-bc2gwr` añade los equipos de la flota y los fus
 2. Elegir cámara. Condiciona masa, disparo y el contacto abierto con U4.
 3. Banco del motor con la Gemfan 5136, para sustituir la extrapolación.
 4. Elegir un modelo de la flota y diseñar su estructura, soportes y cableado. El X4 es el más sencillo.
-5. Dibujar el circuito impreso de la IMU BySP en KiCad desde `projects/sensores/registro.js`.
+5. Revisión humana de la placa BySP-IMU-1 (`projects/sensores/imu1/`) y cotización de fabricación. Se regenera con `python3 tools/placa_imu.py` y se comprueba con `--check` (KiCad 7).
 6. Elegir placa de distribución con medida de corriente para O1, VTOL, TW, Y3, X4, X6, X8, H1, CX y TA.
 7. Corregir la posición del ala o de los motores del VTOL: margen estático negativo.
 

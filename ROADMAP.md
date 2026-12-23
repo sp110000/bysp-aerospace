@@ -8,7 +8,7 @@
 | 3 Ensamblajes | Iniciada: interferencias y uniones | Torre, motor, cintas y selección en el visor |
 | 4 Manufactura | Iniciada: STL y 3MF verificados | Cupón de tolerancia M3 y registro de impresión |
 | 5 Inventario | Iniciada: códigos y campos sin dato visibles | Presupuestos de 1, 5, 10, 50 y 100 con precios cotizados |
-| 6 Electronics Lab | Iniciada: catálogo, conexiones y programa de sensores | Circuito impreso de la IMU BySP |
+| 6 Electronics Lab | Iniciada: catálogo, conexiones y programa de sensores | Revisar y fabricar la placa BySP-IMU-1 |
 | 7 Motor Lab | Sin iniciar | |
 | 8 Simulación | Sin iniciar | |
 | 9 Migración C19 | Iniciada | Enlazar C19 en Colección con el mismo registro |

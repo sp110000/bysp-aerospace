@@ -154,6 +154,9 @@ servidor.listen(0, async () => {
     const cubo = (await baja("#cube"))[1];
     assert.equal(cubo.length, 84 + 50 * cubo.readUInt32LE(80));
     for (const b of ["#netCsv", "#hwFile"]) assert((await baja(b))[1].length > 100);
+    for (const a of await p.locator("#board a[href]").all()) assert.equal((await p.request.get(url + (await a.getAttribute("href")))).status(), 200);
+    await p.locator("#board img").first().scrollIntoViewIfNeeded();
+    await p.waitForFunction(() => [...document.querySelectorAll("#board img")].every((i) => i.complete && i.naturalWidth));
     const kHz = await p.textContent("#accelOut");
     await p.fill("#accel-viga", "3");
     assert.notEqual(await p.textContent("#accelOut"), kHz);
