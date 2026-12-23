@@ -11,6 +11,11 @@ Clases: CONCEPTO, ESTIMACIÓN, SIMULACIÓN, MEDICIÓN, VALIDACIÓN FÍSICA. Una 
 | Cubierta publicada = registro | Diferencia simétrica | `build_c19.py --check` | Digital | Cumple |
 | STEP = STL publicado | Relectura, volumen, diferencia simétrica y distancia | `tools/cad_c19.py --check` | Digital | Cumple. Separación máxima 0,036 mm en el carenado, por faceteado del STL |
 | Paso de los cables de motor | Mazo de 5,4 × 1,8 mm contra 72 sólidos | `tools/interferencias_c19.py` | Digital, sección estimada | Cumple |
+| Cóndor: física contra casos conocidos | ISA, Glauert, suma solar, equilibrio y balance de energía | `tests/condor.test.cjs` | Digital | Cumple |
+| Cóndor: perfil | Repetición de XFOIL | `tools/condor_xfoil.py --check` | SIMULACIÓN | Repetible |
+| Cóndor: ala | CalculiX, cuatro mallas | `tools/condor_fem.py --check` | SIMULACIÓN | Flecha convergida. Pandeo sin converger, 1,54 |
+| Cóndor: alcance de 500 km | Vuelo minuto a minuto | `projects/condor/calculo.js` | SIMULACIÓN | No cumple con cielo medio |
+| Cóndor: página | Pestañas, capas, edición y descargas | `tests/condor.e2e.cjs` | Digital | Cumple |
 | El acabado no altera piezas | Geometría, área y bandera en 19 aeronaves y C19 | `tests/acabado.test.cjs` | Digital | Cumple |
 | Cálculo de sistemas del C19 | Tabla del fabricante coherente, cuentas independientes, propagación | `tests/sistemas.test.cjs` | Estimación | Cumple como software. Sin banco |
 | Equipos de la flota dentro del casco, sin choques y hélices libres | Booleanas en 19 modelos | `tools/cascos_flota.py --check` | Digital | Cumple. Sin cables ni soportes |

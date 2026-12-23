@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cóndor S1 Solar · BySP Aerospace</title>
+  <link rel="icon" href="bysp-delta.svg" />
+  <link rel="stylesheet" href="ficha.css?v=2410" />
+  <link rel="stylesheet" href="condor.css?v=2500" />
+  <main>
+    <header><a href="./">◀ BySP Aerospace</a><b>Colombia</b></header>
+    <div class="titular">
+      <div>
+        <small>AERONAVES ELÉCTRICAS SOLARES TRIPULADAS</small>
+        <h1 id="nombre">Cóndor S1 Solar</h1>
+        <p id="rol"></p>
+      </div>
+      <div class="variante" id="variante" role="group" aria-label="Arquitectura"></div>
+    </div>
+    <p class="alert" id="aviso">Concepto digital, madurez M1. No es apto para volar ni está certificado. Los resultados son estimaciones y simulaciones, sin ensayos.</p>
+    <div class="cuerpo">
+      <nav id="tabs" role="tablist" aria-label="Secciones del proyecto"></nav>
+      <div class="contenido">
+        <section id="escena" class="escena">
+          <canvas id="lienzo" tabindex="0" role="img" aria-label="Modelo 3D del Cóndor. Arrastra para girar, flechas para girar con el teclado, más y menos para acercar"></canvas>
+          <p id="sin3d" class="alert" hidden>Este navegador no ofrece WebGL2 y no puede mostrar el modelo. Los cálculos y las descargas siguen disponibles.</p>
+          <div class="sobre"><button id="acercar" aria-label="Acercar">+</button><button id="alejar" aria-label="Alejar">−</button><button id="completa" aria-label="Pantalla completa">⛶</button><button id="foto" aria-label="Guardar imagen">↓</button></div>
+          <div class="barra" id="vistas" role="group" aria-label="Vistas"></div>
+          <div class="barra" id="capas" role="group" aria-label="Mostrar u ocultar"></div>
+          <div class="barra regla"><label>Despiece <input id="despiece" type="range" min="0" max="1" step="0.01" value="0" /></label><label>Corte <input id="corte" type="range" min="0" max="100" value="100" /></label><button id="todo">Mostrar todo</button></div>
+          <p id="pieza" role="status">Toca una pieza para ver qué es.</p>
+        </section>
+        <div id="panel" role="tabpanel" tabindex="-1"></div>
+      </div>
+    </div>
+  </main>
+  <script src="model.js?v=2400"></script>
+  <script src="earcut.min.js?v=800"></script>
+  <script src="core/acabado.js?v=2500"></script>
+  <script src="flight-view.js?v=2300"></script>
+  <script src="export.js?v=2200"></script>
+  <script src="projects/condor/materiales.js?v=2500"></script>
+  <script src="projects/condor/registro.js?v=2500"></script>
+  <script src="projects/condor/polares.js?v=2500"></script>
+  <script src="projects/condor/fem.js?v=2500"></script>
+  <script src="projects/condor/taller.js?v=2500"></script>
+  <script src="projects/condor/calculo.js?v=2500"></script>
+  <script src="projects/condor/geometria.js?v=2500"></script>
+  <script src="estudio3d.js?v=2500"></script>
+  <script src="condor-ui.js?v=2500"></script>
+</html>
