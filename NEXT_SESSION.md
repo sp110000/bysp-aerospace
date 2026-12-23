@@ -1,6 +1,6 @@
 # Continuidad
 
-Fecha: 2026-12-23. Rama `claude/modest-thompson-bc2gwr`, sobre `main` en `3da9ad8`. Pull request 18 abierta. Sin despliegue.
+Fecha: 2026-12-23. `main` en `6b5ef92`, fusión de la pull request 18, desplegada y verificada: 113 archivos idénticos, recorrido completo en producción y actualización de un visitante con caché antigua.
 
 ## Hecho
 
