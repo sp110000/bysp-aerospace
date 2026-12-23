@@ -66,6 +66,11 @@ def cubierta(P):
     for q in P["angulos"]:
         x, y = (P["unionInterior"] * t(math.radians(q)) for t in (math.cos, math.sin))
         s -= cilindro(a["alto"] + 1, a["radio"], 64, x, y)
+    # Pasos de los cables de motor.
+    (x0, x1), (y0, y1), h = c["pasoCable"]["x"], c["pasoCable"]["y"], c["pasoCable"]["alto"]
+    for x in (x0, -x1):
+        for y in (y0, -y1):
+            s -= M.cube([x1 - x0, y1 - y0, h + 1]).translate([x, y, -1])
     return s
 
 

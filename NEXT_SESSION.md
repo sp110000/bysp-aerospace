@@ -1,6 +1,6 @@
 # Continuidad
 
-Fecha: 2026-12-23. Rama `claude/modest-thompson-bc2gwr`, sobre `main` en `3da9ad8`. Sin pull request ni despliegue.
+Fecha: 2026-12-23. Rama `claude/modest-thompson-bc2gwr`, sobre `main` en `3da9ad8`. Pull request 18 abierta. Sin despliegue.
 
 ## Hecho
 
@@ -9,7 +9,12 @@ Fecha: 2026-12-23. Rama `claude/modest-thompson-bc2gwr`, sobre `main` en `3da9ad
 - Sección 14 de `CLAUDE.md` retirada a petición del usuario.
 - Sistemas del C19 (`projects/c19/sistemas.js`) y arquitectura de 17 plataformas (`projects/flota/sistemas.js`).
 
+- C19 revisión E: brazo nervado de 9 mm, pasos de cable en el carenado y plataforma del GNSS. Ruta de cables comprobada contra los sólidos.
+
 ## Decisiones
+
+- El brazo pasa a PC Blend antes de girar motores con carga: 113 °C frente a 92 °C medidos por T-Motor en el motor.
+- La plataforma admite 25 × 25 mm porque el vendedor del AN122 no publica medidas.
 
 - La tabla de T-Motor empieza en unos 550 gf por motor. El vuelo estacionario pide unos 200 gf y se extrapola con T^1,5.
 - Se omite la fila del 65 % con T5143S: repite la corriente del 60 %.
@@ -18,7 +23,7 @@ Fecha: 2026-12-23. Rama `claude/modest-thompson-bc2gwr`, sobre `main` en `3da9ad
 
 ## Siguiente
 
-1. Revisión E del C19: brazo más rígido y resistente al calor, soporte del GNSS y paso de cables.
+1. Imprimir un brazo de la revisión E y medirlo. Ensayar vibración y temperatura en banco.
 2. Elegir cámara. Condiciona masa, disparo y el contacto abierto con U4.
 3. Banco del motor con la Gemfan 5136, para sustituir la extrapolación.
 4. Fijar masa y tamaño reales de las diez maquetas de 160 mm antes de dimensionarlas.
@@ -26,7 +31,7 @@ Fecha: 2026-12-23. Rama `claude/modest-thompson-bc2gwr`, sobre `main` en `3da9ad
 ## Espera a una persona
 
 - Revisión de los STEP en CAD (M2) y medidas de los componentes comprados.
-- Proveedor del tornillo M3 para sujetar 68 mm.
+- Proveedor del tornillo M3 para sujetar 70 mm.
 - Permiso para retirar `gallery.js`, `mini.js`, `assembly.js` y `kit.css`, sin uso.
 
 ## Comprobar

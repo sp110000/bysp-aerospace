@@ -1,5 +1,12 @@
 # Cambios
 
+## C19 E · 2026-12-23
+- Brazo 02: 9 mm con dos nervios de 8 mm y canal de cables. Flecha estimada a empuje máximo de 1,1 mm, antes 5,5 mm. Exige PC Blend para girar motores con carga.
+- Carenado 05: cuatro pasos de cable. En D la pared cerraba el camino entre el motor y el variador.
+- Piezas nuevas 08 y 09: plataforma y torres del GNSS, detrás del carenado y por encima de él.
+- La ruta del mazo de cada motor está en el registro y se comprueba contra todos los sólidos.
+- Incompatible con los brazos y la cubierta de D.
+
 ## Sistemas · 2026-12-23
 - `projects/c19/sistemas.js`: propulsión, electrónica, sensores, masas, centro de masas, autonomía, brazo, conexiones y ajustes del C19, con fuente por dato. Sección nueva en `c19.html` y `Sistemas.txt` en el paquete. Todo es ESTIMACIÓN.
 - `projects/flota/sistemas.js`: arquitectura sin dimensionar de 17 plataformas, visible en el Estudio y en la matriz CSV. D18 y L19 siguen sin motorización.

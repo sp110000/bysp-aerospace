@@ -35,10 +35,13 @@ def con(ruta, valor):
 
 
 rechaza("quilla sin un taladro", "01", cambia("01", lambda t: t["taladros"].pop()))
-rechaza("brazo 0,1 mm más alto", "02", cambia("02", lambda t: t.update(alto=7.1)))
+rechaza("brazo 0,1 mm más alto", "02", cambia("02", lambda t: t.update(alto=9.1)))
 rechaza("taladro de brazo 0,1 mm mayor", "02", cambia("02", lambda t: t["taladros"][0].__setitem__(2, 1.75)))
 rechaza("taladro desplazado 1 mm", "02", cambia("02", lambda t: t["taladros"][0].__setitem__(0, 44)))
 rechaza("carenado sin alivios de la revisión C", "05", p=con(["alivio", "alto"], 0.001))
+rechaza("brazo sin un nervio", "02", cambia("02", lambda t: t["refuerzos"].pop()))
+rechaza("nervio 0,2 mm más alto", "02", cambia("02", lambda t: t.update(altoRefuerzo=8.2)))
+rechaza("carenado sin pasos de cable", "05", p=con(["pasoCable", "alto"], 0.001))
 rechaza("carenado con dos entradas de aire", "05", p=con(["entradas", "y"], [34, 40]))
 rechaza("pared de 2,3 mm", "05", p=con(["pared"], 2.3))
 print("Comparador CAD comprobado")

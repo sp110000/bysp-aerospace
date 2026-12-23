@@ -12,7 +12,7 @@ const { d, beds, bundle, total, shopping, p, esperado } = require("./c19")(
 );
 (async () => {
   assert.equal(d.errors.length, 0);
-  // Referencia de la entrega: 7 referencias, 13 piezas, 2 camas.
+  // Referencia de la entrega: 9 referencias, 16 piezas, 2 camas.
   assert.deepEqual(Object.fromEntries(d.parts.map((t) => [t.id, t.qty])), {
     "01": 1,
     "02": 4,
@@ -21,9 +21,11 @@ const { d, beds, bundle, total, shopping, p, esperado } = require("./c19")(
     "05": 1,
     "06": 1,
     "07": 1,
+    "08": 1,
+    "09": 2,
   });
   assert.equal(beds.length, 2);
-  assert.equal(beds.flatMap((x) => x.list).length, 13);
+  assert.equal(beds.flatMap((x) => x.list).length, 16);
   for (const t of d.parts)
     assert.equal(d.items.filter((x) => x.id === t.id).length, t.qty);
   assert.equal(total, 2215520);
@@ -43,13 +45,14 @@ const { d, beds, bundle, total, shopping, p, esperado } = require("./c19")(
   }
   // Una tuerca y una cabeza por punto de unión. Las de brazo cuadran con la BOM.
   const puntos = R.uniones.map((u) => R.puntos(u).length);
-  assert.deepEqual(puntos, [4, 4, 4, 4, 2]);
-  assert.equal(d.items.filter((x) => x.union).length, 2 * 18);
+  assert.deepEqual(puntos, [4, 4, 4, 4, 2, 2]);
+  assert.equal(d.items.filter((x) => x.union).length, 2 * 20);
   const cant = (id) => R.pendientes.find((t) => t.id.endsWith(id)).cantidad;
   assert.equal(cant("C15"), 8);
   assert.equal(cant("C16"), 16);
   assert.equal(cant("C21"), 8);
   assert.equal(cant("C18"), 2);
+  assert.equal(cant("C22"), 2);
   const ids = [...R.compras, ...R.pendientes].map((t) => t.id);
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(R.historial.at(-1).revision, R.revision);
@@ -58,10 +61,10 @@ const { d, beds, bundle, total, shopping, p, esperado } = require("./c19")(
   const bytes = new Uint8Array(await bundle().arrayBuffer());
   const informe = verificar(bytes, esperado);
   assert.deepEqual(informe.errores, []);
-  assert.equal(informe.piezas.length, 7);
+  assert.equal(informe.piezas.length, 9);
   if (process.argv[2]) require("fs").writeFileSync(process.argv[2], bytes);
   console.log(
-    `C19 ${R.revision} · ${informe.piezas.length} referencias · 13 piezas · ${informe.camas} camas · ${d.grams.toFixed(1)} g macizo · paquete verificado`,
+    `C19 ${R.revision} · ${informe.piezas.length} referencias · 16 piezas · ${informe.camas} camas · ${d.grams.toFixed(1)} g macizo · paquete verificado`,
   );
 })().catch((e) => {
   console.error(e);

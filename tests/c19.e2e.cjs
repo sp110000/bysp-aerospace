@@ -76,14 +76,14 @@ async function recorrer(navegador, nombre, opciones, base) {
   );
   await p.goto(base + "/c19.html");
   assert.match(await p.textContent("#rev"), new RegExp("REV. " + R.revision));
-  assert.equal(await p.textContent("#count"), "13 piezas · 7 referencias");
+  assert.equal(await p.textContent("#count"), "16 piezas · 9 referencias");
   assert.equal(await p.textContent("#level"), "M1 · Modelo digital");
   // Cada vista y cada pieza dibuja algo distinto a la anterior.
   let previa = null;
   for (const grupo of ["#modes", "#parts"]) {
     const botones = p.locator(grupo + " button"),
       n = await botones.count();
-    assert.equal(n, grupo === "#modes" ? 6 : 7);
+    assert.equal(n, grupo === "#modes" ? 6 : 9);
     for (let i = 0; i < n; i++) {
       const b = botones.nth(i);
       await b.click();
@@ -146,7 +146,17 @@ async function recorrer(navegador, nombre, opciones, base) {
   const [d] = await Promise.all([p.waitForEvent("download"), p.click("#zip")]);
   assert.equal(d.suggestedFilename(), `BySP-C19-${R.revision}.zip`);
   const r = verificar(new Uint8Array(fs.readFileSync(await d.path())), {
-    piezas: { "01": 1, "02": 4, "03": 1, "04": 4, "05": 1, "06": 1, "07": 1 },
+    piezas: {
+      "01": 1,
+      "02": 4,
+      "03": 1,
+      "04": 4,
+      "05": 1,
+      "06": 1,
+      "07": 1,
+      "08": 1,
+      "09": 2,
+    },
     cama: [220, 220, 250],
     camas: 2,
     ensamble: true,

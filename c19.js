@@ -76,6 +76,7 @@ function civilQuad(B, O, skin, R) {
     U3: [3.8, 0.8],
     U4: [0.4, -2.4],
     U5: [2, 0.8],
+    U6: [6, 0.8],
   };
   for (const u of R.uniones)
     for (const [x, y] of R.puntos(u))
@@ -103,11 +104,9 @@ function civilQuad(B, O, skin, R) {
   // Sólidos de malla de cada pieza. tools/cad_c19.py construye los mismos en STEP.
   function malla(t) {
     if (t.carenado) return cover;
-    const foot = t.cilindro;
-    return B.extrude(
-      foot ? B.disk(foot) : (t.contorno ?? B.rect(...t.rectangulo)),
-      t.alto,
-      [
+    const foot = t.cilindro,
+      fuera = foot ? B.disk(foot) : (t.contorno ?? B.rect(...t.rectangulo)),
+      huecos = [
         ...(t.ventana ? [B.rect(...t.ventana)] : []),
         ...t.taladros.map(([x, y, r]) =>
           foot || r !== P.taladro / 2
@@ -116,7 +115,25 @@ function civilQuad(B, O, skin, R) {
         ),
         ...(t.calados ?? []).map((q) => B.rect(...q)),
       ],
-    );
+      base = B.extrude(fuera, t.alto, huecos);
+    if (!t.refuerzos) return base;
+    // Los nervios nacen de la cara superior. Esa cara se triangula con su huella
+    // como hueco y cada nervio aporta paredes y tapa, sin caras internas.
+    const plano = (z) => (f) => f.every((q) => q[2] === z),
+      huellas = t.refuerzos.map((q) => B.rect(...q)),
+      cara = B.extrude(fuera, t.alto, [...huecos, ...huellas]);
+    return [
+      ...base.filter((f) => !plano(t.alto)(f)),
+      ...cara.filter(plano(t.alto)),
+      ...huellas.flatMap((h) =>
+        B.move(
+          B.extrude(h, t.altoRefuerzo).filter((f) => !plano(0)(f)),
+          0,
+          0,
+          t.alto,
+        ),
+      ),
+    ];
   }
   d.parts = [];
   for (const t of R.piezas) {
@@ -229,6 +246,7 @@ function civilQuad(B, O, skin, R) {
   d.steps = [
     "01 y 02 · Presentar cuatro brazos en X sobre la quilla. Hacer coincidir los pares de taladros.",
     "03 y 04 · Cerrar con el puente. Presentar las patas por la cara inferior en las uniones exteriores.",
+    "08 y 09 · Colocar las dos torres en los taladros de cola y cerrar con la plataforma. Sujetar el GNSS con dos bridas de nailon, con la flecha hacia el morro. Orientar la brújula en los ajustes.",
     "07 · Presentar el marco en los dos agujeros traseros del puente. Verificar aislamiento, antenas y retención antes de cerrar.",
     "06 · Alinear el adaptador bajo la nariz de la quilla. El volumen de cámara es ilustrativo.",
     "05 · Apoyar las orejas del carenado sobre el puente. Comprobar los cuatro orificios laterales sin forzar.",
@@ -247,8 +265,8 @@ function civilQuad(B, O, skin, R) {
 0 a ${mm(Z.morro)} blanco · ${mm(Z.franja[0])} a ${mm(Z.franja[1])} franja blanca con ${R.codigo} · ${mm(Z.popa)} a ${2 * L} grafito · resto acero satinado
 Bandera de Colombia de ${t.bandera.ancho.toFixed(1).replace(".", ",")} × ${t.bandera.alto.toFixed(1).replace(".", ",")} mm con centro a ${mm(Z.bandera)}. Rojo hacia el morro.
 Cóndor rojo de ${mm(Z.emblema[0])} a ${mm(Z.emblema[1])}. Rótulo BySP AEROSPACE transversal, centrado a ${mm(R.acabado.rotuloTransversal)}, delante de las entradas de aire.
-01 y 04 grafito · 02 blanco con banda roja · 03 acero satinado · 06 y 07 rojo
-Colores de pantalla: acero ${A.color.acero}, blanco ${A.color.blanco}, grafito ${A.color.grafito}, rojo ${A.color.rojo}, bandera #ffcd00 #003893 #ce1126. Falta elegir pinturas y comprobar su adherencia. Prototipo mecánico sin validación de vuelo.`;
+01 y 04 grafito · 02 blanco con banda roja · 03, 08 y 09 acero satinado · 06 y 07 rojo
+Colores de pantalla: acero ${A.color.acero}, blanco ${A.color.blanco}, grafito ${A.color.grafito}, rojo ${A.color.rojo}, bandera #ffcd00 #003893 #ce1126. Falta elegir pinturas y comprobar su adherencia. Prototipo mecánico sin validación de vuelo. No usar pintura metálica sobre 08 ni sobre el GNSS.`;
   }
   const S =
       typeof SistemasC19 === "undefined"
@@ -267,7 +285,10 @@ Colores de pantalla: acero ${A.color.acero}, blanco ${A.color.blanco}, grafito $
 03 · Paso de fijaciones 30,5 mm. ESC 44 × 45,6 × 8 y FC 39,4 × 41,6 × 7,8 mm con orificios de 4 mm. Alturas y centrado supuestos. Revisar USB, condensador, soldaduras y ventilación con la tapa puesta.
 https://www.speedybee.com/speedybee-f405-v4-bls-55a-30x30-fc-esc-stack/
 07 · Ventana de 24,5 × 17,2 mm para placa 23,7 × 16,3. Comprobar conectores y retención. El marco solo guía lateralmente.
-06 · Cámara provisional. GNSS aún sin alojamiento. El cálculo de interferencias incluye tornillería nominal de brazos, carenado, adaptador y marco. No incluye cableado, antenas, cintas ni tornillos de motor o torre. Las arandelas inferiores del adaptador tocan el volumen ilustrativo de cámara.
+02 · Brazo de 9 mm con canal de 15 mm entre nervios para los tres cables del motor. No mezclar con brazos de D. PETG solo para el montaje en seco. Para girar motores con carga, PC Blend.
+05 · Cuatro pasos de cable de 5 mm de alto junto a los alivios interiores. Proteger el cable del canto.
+08 y 09 · Plataforma del GNSS sobre dos torres de 50 mm. Admite hasta 25 × 25 mm. Medida del AN122 sin publicar.
+06 · Cámara provisional. El cálculo de interferencias incluye tornillería nominal de brazos, carenado, adaptador y marco. No incluye cableado, antenas, cintas ni tornillos de motor o torre. Las arandelas inferiores del adaptador tocan el volumen ilustrativo de cámara.
 Antes de cualquier vuelo faltan pruebas de resistencia y vibraciones, balance, compatibilidad eléctrica, consumo y temperatura bajo carga, empuje, control y pérdida de enlace. Sin validación de cartografía ni vuelo.`,
 
       "Referencia/Ensamble.3mf": O.threeMF(

@@ -25,7 +25,7 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 DESTINO = RAIZ / "projects/c19/step"
 BASE = (Align.CENTER, Align.CENTER, Align.MIN)
 TOLERANCIA = 0.04  # mm entre el sólido 05 y la malla que exporta el sitio.
-VARIANTE = {"diametroMotores": 330, "pata": 60, "brazo": 8, "unionInterior": 44}
+VARIANTE = {"diametroMotores": 330, "pata": 60, "brazo": 10, "unionInterior": 44}
 
 
 def definicion(cambios):
@@ -74,6 +74,11 @@ def plana(t):
             for q in t.get("calados", []) + ([t["ventana"]] if "ventana" in t else []):
                 Polygon(*rectangulo(*q), align=None, mode=Mode.SUBTRACT)
         extrude(amount=t["alto"])
+        if "refuerzos" in t:
+            with BuildSketch(Plane.XY.offset(t["alto"])):
+                for q in t["refuerzos"]:
+                    Polygon(*rectangulo(*q), align=None)
+            extrude(amount=t["altoRefuerzo"])
     return pieza.part
 
 
@@ -112,6 +117,10 @@ def carenado(P):
     for ang in P["angulos"]:
         x, y = (P["unionInterior"] * f(math.radians(ang)) for f in (math.cos, math.sin))
         s -= Pos(x, y, -1) * Cylinder(a["radio"], a["alto"] + 1, align=BASE)
+    (x0, x1), (y0, y1), h = c["pasoCable"]["x"], c["pasoCable"]["y"], c["pasoCable"]["alto"]
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            s -= Pos(sx * (x0 + x1) / 2, sy * (y0 + y1) / 2, -1) * Box(x1 - x0, y1 - y0, h + 1, align=BASE)
     return s
 
 
@@ -265,8 +274,8 @@ if __name__ == "__main__":
                 A, B = malla_cad(solido(t, r["P"])), malla_cad(solido(u, v["P"]))
                 if (A - B).volume() + (B - A).volume() < 0.01:
                     iguales.append(t["id"])
-        # Placas, brazo, pata y carenado dependen de lo cambiado. 06 y 07 no.
-        assert iguales == ["06", "07"], iguales
+        # Placas, brazo, pata y carenado dependen de lo cambiado. 06 a 09 no.
+        assert iguales == ["06", "07", "08", "09"], iguales
         print("Parámetros propagados", VARIANTE)
     else:
         sys.exit("Uso: cad_c19.py [--check | --variante]")

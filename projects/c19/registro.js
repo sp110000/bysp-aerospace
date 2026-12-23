@@ -24,7 +24,7 @@
   });
   const registro = {
     codigo: "C19",
-    revision: "D",
+    revision: "E",
     fecha: "2026-12-23",
     titulo: "C19 · Inspección y cartografía",
     alcance: "Montaje en seco. Sin validación de vuelo.",
@@ -35,7 +35,10 @@
       pata: 55,
       helicePulgadas: 5.1,
       placa: 3,
-      brazo: 7,
+      brazo: 9,
+      // Dos nervios sobre el brazo. El canal entre ellos guía los cables.
+      nervio: { desde: 69, hastaMotor: 16, ancho: 3, y: 9, alto: 8 },
+      gnss: { x: 22.5, y: 69, centro: 88, torre: 50, placa: 3 },
       taladro: 3.4,
       angulos: [45, 135, 225, 315],
       unionInterior: 43,
@@ -52,6 +55,8 @@
         entradas: { y: [34, 40, 46], ancho: 28, paso: 2.6, z: 23 },
         // Alivio para arandela Ø7 y tuerca M3 en las cuatro uniones interiores.
         alivio: { radio: 4.5, alto: 8 },
+        // Cuatro pasos bajos para los cables de motor, junto a los alivios.
+        pasoCable: { x: [27, 34], y: [18, 29], alto: 5 },
       },
     },
     // Envolventes nominales. DIN 125 M3: Ø7 × 0,5. DIN 985 M3: 5,5 entre caras × 4.
@@ -98,6 +103,11 @@
       },
       Aislante: { size: [42, 80, 6], origen: "estimacion" },
       "Cámara provisional": { size: [21, 22, 21], origen: "estimacion" },
+      "GNSS máximo": {
+        size: [25, 25, 13],
+        origen: "estimacion",
+        nota: "El vendedor del AN122 no publica medidas. Reserva para el módulo comparable más grande encontrado, de 25 × 25 mm.",
+      },
       "Barrido nominal": { size: [129.54, 129.54, 0.6], origen: "estimacion" },
     },
     // Contactos conocidos que siguen abiertos. Uno nuevo hace fallar el control.
@@ -159,7 +169,7 @@
         "GNSS Quescan AN122 Mini",
         1,
         75000,
-        "Sin soporte. Falta medir la placa completa",
+        "Va en la plataforma 08 con dos bridas. Falta medir la placa completa",
         md + "gps-m10-an122-mini-quescan/",
         { fabricante: "Quescan" },
       ),
@@ -207,19 +217,19 @@
         "BYSP-C19-C12",
         "Tornillo de motor M3",
         16,
-        "Brazo de 7 mm + rosca admitida por el fabricante",
+        "Brazo de 9 mm + rosca admitida por el fabricante",
       ],
       [
         "BYSP-C19-C13",
         "Tornillo M3 interior",
         4,
-        "Espesor a sujetar 13 mm + arandelas y tuerca",
+        "Espesor a sujetar 15 mm + arandelas y tuerca",
       ],
       [
         "BYSP-C19-C14",
         "Tornillo M3 exterior",
         4,
-        "Espesor a sujetar 68 mm + arandelas y tuerca. Longitud poco habitual en M3. Confirmar que existe proveedor antes de fijar el diseño. Cabeza por debajo y tuerca arriba.",
+        "Espesor a sujetar 70 mm + arandelas y tuerca. Longitud poco habitual en M3. Confirmar que existe proveedor antes de fijar el diseño. Cabeza por debajo y tuerca arriba.",
       ],
       [
         "BYSP-C19-C15",
@@ -257,6 +267,18 @@
         "Fijaciones carenado y adaptador",
         8,
         "Tornillo, tuerca y dos arandelas por juego. Confirmar longitud y acceso",
+      ],
+      [
+        "BYSP-C19-C22",
+        "Fijación M3 de las torres del GNSS",
+        2,
+        "Espesor a sujetar 56 mm. Tornillo o varilla roscada M3, tuerca y dos arandelas por juego",
+      ],
+      [
+        "BYSP-C19-C23",
+        "Brida de nailon para el GNSS",
+        2,
+        "Ancho máximo 2,5 mm. Sin partes metálicas junto a la brújula",
       ],
     ].map(([id, articulo, cantidad, nota]) => ({
       id,
@@ -306,8 +328,15 @@
       {
         revision: "D",
         fecha: "2026-12-23",
+        commit: "693f0bf",
         cambio:
           "El carenado se obtiene del sólido exacto y deja de tener facetas gruesas. Cambia el STL 05 en menos de 0,13 mm. Acabado de acero, cóndor y bandera de Colombia en el visor y en la guía de pintura.",
+      },
+      {
+        revision: "E",
+        fecha: "2026-12-23",
+        cambio:
+          "Brazo de 9 mm con dos nervios y canal de cables. Cuatro pasos de cable en el carenado: en D la pared cerraba el camino al variador. Plataforma y dos torres para el GNSS. Los brazos de D no son compatibles. Para girar motores con carga, el brazo debe imprimirse en PC Blend.",
       },
     ],
   };
@@ -318,6 +347,7 @@
     const giros = P.angulos.map((g) => (g * Math.PI) / 180);
     const polar = (a, r) => [Math.cos(a) * r, Math.sin(a) * r];
     const m3 = P.taladro / 2,
+      G = P.gnss,
       mastil = P.diametroMotores / 2,
       cima = P.brazo + P.placa,
       adaptador = 3;
@@ -370,6 +400,12 @@
           [32, 8],
         ],
         alto: P.brazo,
+        refuerzos: [-1, 1].map((s) => {
+          const N = P.nervio,
+            fin = mastil - N.hastaMotor;
+          return [fin - N.desde, N.ancho, (fin + N.desde) / 2, s * N.y];
+        }),
+        altoRefuerzo: P.nervio.alto,
         taladros: [
           [P.unionInterior, 0, m3],
           [P.unionExterior, 0, m3],
@@ -390,6 +426,7 @@
           ...brazos,
           ...par(15.25, [-15.25, 15.25]),
           ...par(17, [39]),
+          ...par(G.x, [G.y]),
           ...par(P.carenado.oreja.x, [-P.carenado.oreja.y, P.carenado.oreja.y]),
           [0, 0, 6.5],
         ],
@@ -436,6 +473,39 @@
         taladros: par(17, [0]),
         poses: [[0, 39, cima, 0, 1.6]],
       },
+      {
+        id: "08",
+        nombre: "Plataforma del GNSS",
+        color: "#a5b2bf",
+        // Rodea la cola del carenado para poder retirarlo sin desmontarla.
+        contorno: [
+          [-27, -19],
+          [-18, -19],
+          [-18, -10.5],
+          [18, -10.5],
+          [18, -19],
+          [27, -19],
+          [27, -9],
+          [19, -1],
+          [19, 18.5],
+          [-19, 18.5],
+          [-19, -1],
+          [-27, -9],
+        ].map(([x, y]) => [x, y + G.centro - 4]),
+        alto: G.placa,
+        taladros: par(G.x, [G.y]),
+        calados: [-1, 1].map((s) => [2.5, 12, s * 15, G.centro, 0.5]),
+        poses: [[0, 0, cima + G.torre, 0, 5]],
+      },
+      {
+        id: "09",
+        nombre: "Torre del GNSS",
+        color: grafito,
+        cilindro: 4,
+        alto: G.torre,
+        taladros: [[0, 0, m3]],
+        poses: [-1, 1].map((s) => [s * G.x, G.y, cima, 0, 3]),
+      },
     ];
     // zs y zi son las caras de apoyo superior e inferior del paquete unido.
     const uniones = [
@@ -477,6 +547,14 @@
         zs: cima + 3,
         zi: P.brazo,
       },
+      {
+        id: "U6",
+        nombre: "Torres del GNSS",
+        xy: [G.x, 0],
+        y0: G.y,
+        zs: cima + G.torre + G.placa,
+        zi: P.brazo,
+      },
     ];
     // Volúmenes comerciales montados. Las medidas están en `volumenes`.
     // separacion es el desplazamiento en el despiece.
@@ -506,6 +584,13 @@
         color: "#19685e",
         separacion: 2.3,
         posiciones: [[0, 39, cima]],
+      },
+      {
+        volumen: "GNSS máximo",
+        forma: "caja",
+        color: "#c98a1b",
+        separacion: 6,
+        posiciones: [[0, G.centro, cima + G.torre + G.placa]],
       },
       {
         volumen: "Ovonic máximo",
@@ -554,6 +639,23 @@
         posiciones: [[0, -54, bajoAdaptador - 21]],
       },
     ];
+    // Mazo plano de tres cables 20 AWG de un motor. Eje inferior del mazo en el
+    // primer cuadrante; los otros son simétricos. Rodea la tuerca exterior.
+    const enBrazo = (r, z) => [r * Math.SQRT1_2, r * Math.SQRT1_2, z],
+      apoyo = 0.2;
+    const cable = {
+      radio: 2.7,
+      alto: 1.8,
+      origen: "estimacion",
+      ruta: [
+        enBrazo(mastil - P.nervio.hastaMotor - 1, P.brazo + apoyo),
+        enBrazo(P.nervio.desde + 6, P.brazo + apoyo),
+        enBrazo(P.nervio.desde + 1, cima + apoyo),
+        [47, 36, cima + apoyo],
+        [34, 23, cima + apoyo],
+        [24, 23, cima + apoyo],
+      ],
+    };
     // Centros XY de una unión, en el orden de los cuadrantes.
     const puntos = (u) =>
       u.polar
@@ -564,7 +666,7 @@
               u.y0 + k * u.xy[1],
             ]),
           );
-    return { parametros: P, piezas, uniones, montaje, puntos };
+    return { parametros: P, piezas, uniones, montaje, cable, puntos };
   }
   // Variante con otros parámetros. Sirve para comprobar la propagación.
   registro.con = (cambios) => ({

@@ -18,6 +18,7 @@
     helice:
       "https://www.getfpv.com/gemfan-vanover-5136-3-blade-propeller-set-of-4.html",
     xt60: "https://docs.holybro.com/power-module-and-pdb/power-module/connector-and-wire-rating",
+    pc: "https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-forum-prod/2024/12/4bd867e3-technisches-datenblatt-prusament_pcblend-2.pdf",
     petg: "https://cdn.shopify.com/s/files/1/1745/6181/files/PETG_TechSheet_ENG.pdf",
   };
   // Tabla del fabricante para V2207 V2 1750KV: [acelerador %, gf, V, A, rpm, W].
@@ -61,15 +62,28 @@
       ["Controladora F405 V4", 1, 10.5, "FC", "fabricante", F.speedybee],
       ["Batería 6S 1300 mAh", 1, 200, "Ovonic máximo", "fabricante", F.bateria],
       ["Receptor con antenas", 1, 1.4, "RP4TD", "fabricante", F.receptor],
-      ["GNSS AN122", 1, 10, null, "estimacion"],
+      ["GNSS AN122", 1, 10, "GNSS máximo", "estimacion"],
       ["Tornillería, cableado y cintas", 1, 60, null, "estimacion"],
     ],
     bateria: { voltios: 22.2, ah: 1.3, util: 0.8 },
     // Consumo de aviónica sin dato publicado. Reserva hasta medir.
     avionica: 5,
     xt60: { continua: 30, instantanea: 60 },
-    petg: { modulo: 1500, fluencia: 47, deflexion: 68 },
+    // Probetas impresas en horizontal. densidad g/cm³, modulo y resistencia MPa,
+    // deflexion °C a 0,45 MPa. PETG da fluencia; PC Blend, resistencia a tracción.
+    materiales: {
+      PETG: { densidad: 1.27, modulo: 1500, resistencia: 47, deflexion: 68 },
+      "PC Blend": {
+        densidad: 1.22,
+        modulo: 1900,
+        resistencia: 63,
+        deflexion: 113,
+      },
+    },
+    // El brazo toca el motor. El resto sigue en PETG.
+    materialServicio: { "02": "PC Blend" },
     temperaturaMotor: 92,
+    cableMotor: 150,
     cargas: [0, 100, 200],
     // [bloque, función, elección, origen]
     arquitectura: [
@@ -95,7 +109,7 @@
       ],
       [
         "Posición y rumbo",
-        "AN122 con receptor u-blox M10 y brújula QMC5883L. Necesita soporte elevado, lejos de los cables de potencia.",
+        "AN122 con receptor u-blox M10 y brújula QMC5883L. Va en la plataforma 08, sobre la cola y por encima del carenado.",
         "fabricante",
       ],
       [
@@ -207,10 +221,14 @@
     const P = R.parametros,
       S = datos,
       g = 9.80665;
-    const puntos = [];
+    const puntos = [],
+      material = (id) => S.materialServicio[id] ?? "PETG";
     for (const t of d.parts)
       for (const it of d.items.filter((x) => x.id === t.id))
-        puntos.push([t.grams, centroide(it.f)]);
+        puntos.push([
+          (t.volume * S.materiales[material(t.id)].densidad) / 1000,
+          centroide(it.f),
+        ]);
     const impresa = puntos.reduce((s, [m]) => s + m, 0);
     let sinPosicion = 0;
     for (const [, n, m, vol] of S.masas) {
@@ -248,16 +266,72 @@
       empujeLimitado =
         4 * Math.min(...tablas.map(([, t]) => interpola(t, 3, porMotor, 1))),
       ultimo = tablas.map(([, t]) => t.at(-1));
-    // Brazo en voladizo desde la unión exterior hasta el eje del motor.
+    // Brazo en voladizo desde la unión exterior hasta el eje del motor, con su
+    // sección real en cada punto. x se mide desde el motor.
     const brazo = R.piezas.find((t) => t.id === "02"),
+      mat = S.materiales[material("02")],
+      mastil = P.diametroMotores / 2,
       ancho = 2 * Math.abs(brazo.contorno[1][1]),
-      largo = P.diametroMotores / 2 - P.unionExterior,
+      largo = mastil - P.unionExterior,
       h = P.brazo,
-      I = (ancho * h ** 3) / 12,
-      Ineta = ((ancho - P.taladro) * h ** 3) / 12,
-      fuerza = (Math.max(...ultimo.map((u) => u[1])) * g) / 1000,
-      rigidez = (3 * S.petg.modulo * I) / largo ** 3,
-      punta = 35.1 + 4.3 + (33 / 140) * ((ancho * h * largo * 1.27) / 1000);
+      nervios = brazo.refuerzos ?? [],
+      hn = brazo.altoRefuerzo ?? 0;
+    const seccion = (x) => {
+      const zona = nervios.filter(
+        ([l, , c]) => Math.abs(mastil - x - c) <= l / 2,
+      );
+      // [área, altura del centro, inercia propia]
+      const cuerpos = [
+        [ancho * h, h / 2, (ancho * h ** 3) / 12],
+        ...zona.map(([, w]) => [w * hn, h + hn / 2, (w * hn ** 3) / 12]),
+      ];
+      const A = cuerpos.reduce((s, c) => s + c[0], 0),
+        z = cuerpos.reduce((s, c) => s + c[0] * c[1], 0) / A;
+      return {
+        A,
+        I: cuerpos.reduce((s, c) => s + c[2] + c[0] * (c[1] - z) ** 2, 0),
+        fibra: Math.max(z, h + (zona.length ? hn : 0) - z),
+      };
+    };
+    const fuerza = (Math.max(...ultimo.map((u) => u[1])) * g) / 1000,
+      N = 2000;
+    let flecha = 0,
+      tension = 0,
+      volumen = 0;
+    for (let k = 0; k < N; k++) {
+      const x = ((k + 0.5) * largo) / N,
+        q = seccion(x);
+      flecha += (((fuerza * x * x) / (mat.modulo * q.I)) * largo) / N;
+      tension = Math.max(tension, (fuerza * x * q.fibra) / q.I);
+      volumen += (q.A * largo) / N;
+    }
+    // En la unión exterior el taladro quita sección.
+    tension = Math.max(
+      tension,
+      (fuerza * largo * (h / 2)) / (((ancho - P.taladro) * h ** 3) / 12),
+    );
+    const rigidez = fuerza / flecha,
+      masa = (id) => S.masas.find((m) => m[3] === id)[2],
+      punta =
+        masa("V2207") +
+        masa("Barrido nominal") +
+        ((33 / 140) * volumen * mat.densidad) / 1000;
+    // Cable desde el borde del motor, por la ruta del registro, hasta la cara
+    // superior del variador.
+    const esc = R.volumenes.ESC.size,
+      zEsc = R.montaje.find((t) => t.volumen === "ESC").posiciones[0][2],
+      ruta = R.cable.ruta;
+    const cable =
+      ruta
+        .slice(1)
+        .reduce(
+          (s, p, k) => s + Math.hypot(...p.map((x, c) => x - ruta[k][c])),
+          0,
+        ) +
+      (mastil -
+        Math.hypot(ruta[0][0], ruta[0][1]) -
+        R.volumenes.V2207.size[0] / 2) +
+      (zEsc + esc[2] - ruta.at(-1)[2]);
     return {
       impresa,
       vacia,
@@ -274,12 +348,12 @@
         ancho,
         espesor: h,
         fuerza,
-        tension: (fuerza * largo * (h / 2)) / Ineta,
-        flecha: fuerza / rigidez,
+        tension,
+        flecha,
         frecuencia: Math.sqrt((rigidez * 1000) / (punta / 1000)) / 2 / Math.PI,
+        material: material("02"),
       },
-      // Cable de 150 mm medido hasta el borde del variador, en línea recta.
-      cableMotor: P.diametroMotores / 2 - R.volumenes.ESC.size[0] / 2,
+      cable,
     };
   }
   const n = (x, k = 0) =>
@@ -290,23 +364,26 @@
   // Conclusiones que salen de los números. Cambian si cambia el diseño.
   function hallazgos(r) {
     const S = datos,
-      b = r.brazo;
+      b = r.brazo,
+      mat = S.materiales[b.material];
     return [
       r.corrienteMaxima > S.xt60.instantanea && [
         "Conector",
         `A fondo, los motores piden ${n(r.corrienteMaxima)} A. El XT60 admite ${S.xt60.continua} A continuos y ${S.xt60.instantanea} A menos de un minuto. El diseño limita la corriente a ${S.xt60.instantanea} A.`,
       ],
-      S.temperaturaMotor > S.petg.deflexion && [
+      [
         "Calor en el brazo",
-        `El fabricante mide ${S.temperaturaMotor} °C en el motor tras un minuto a fondo. El PETG se ablanda bajo carga a ${S.petg.deflexion} °C. Hace falta una base aislante o metálica, o un brazo de otro material.`,
+        S.temperaturaMotor < mat.deflexion
+          ? `El fabricante mide ${S.temperaturaMotor} °C en el motor tras un minuto a fondo. El PETG se ablanda bajo carga a ${S.materiales.PETG.deflexion} °C y sirve solo para el montaje en seco. Con motores, el brazo debe ser de ${b.material}, que llega a ${mat.deflexion} °C. Falta medirlo.`
+          : `El motor alcanza ${S.temperaturaMotor} °C y ${b.material} se ablanda a ${mat.deflexion} °C.`,
       ],
       [
         "Rigidez del brazo",
-        `A empuje máximo la punta sube unos ${n(b.flecha, 1)} mm y la tensión es de ${n(b.tension, 1)} MPa, frente a ${S.petg.fluencia} MPa de fluencia. Resiste, pero es flexible: vibra a unos ${n(b.frecuencia)} Hz.`,
+        `En ${b.material}, a empuje máximo, la punta sube unos ${n(b.flecha, 1)} mm con ${n(b.tension, 1)} MPa, frente a ${mat.resistencia} MPa de resistencia. Vibra a unos ${n(b.frecuencia)} Hz. En la revisión D eran 5,5 mm y 41 Hz. Falta ensayo de vibración.`,
       ],
       [
         "Cable de motor",
-        `Desde el eje del motor hasta el variador hay ${n(r.cableMotor)} mm en línea recta y el cable mide 150 mm. El margen debe cubrir la subida a la torre y las soldaduras.`,
+        `El recorrido por el canal hasta el variador mide unos ${n(r.cable)} mm y el cable, ${S.cableMotor} mm.${r.cable < S.cableMotor ? "" : " Hay que alargarlo."}`,
       ],
       [
         "Hélice sin ensayo",
@@ -325,12 +402,12 @@
       "Cálculo de escritorio. Sin banco, simulación ni vuelo. Un responsable competente debe revisarlo antes de energizar.",
       "",
       "MASAS (g)",
-      `Piezas impresas, PETG macizo · ${n(r.impresa, 1)} · estimación`,
+      `Piezas impresas macizas, brazos en PC Blend · ${n(r.impresa, 1)} · estimación`,
       ...datos.masas.map(
         ([a, q, m, , o]) => `${a} × ${q} · ${n(q * m, 1)} · ${o}`,
       ),
       `Total sin cámara · ${n(r.vacia, 1)}`,
-      `Centro de masas en mm, sin GNSS, cables ni cámara · X ${n(r.cg[0], 1)} · Y ${n(r.cg[1], 1)} · Z ${n(r.cg[2], 1)}`,
+      `Centro de masas en mm, sin cables, tornillería ni cámara · X ${n(r.cg[0], 1)} · Y ${n(r.cg[1], 1)} · Z ${n(r.cg[2], 1)}`,
       "",
       "VUELO ESTACIONARIO",
       ...r.vuelo.map(
