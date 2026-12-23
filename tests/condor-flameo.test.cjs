@@ -27,9 +27,11 @@ const P = R.base, B = C.masas(P), G = B.G, k = C.cargas(P, B.total, G); a.ok(k.V
 const w = F.torsion; cerca(w.viga.giro / w.mallas.at(-1).giro, 1, 0.05, "torsión frente a CalculiX"); cerca(w.viga.flecha / w.mallas.at(-1).flecha, 1, 0.25, "flexión frente a CalculiX");
 for (const arquitectura of ["sandwich", "tubular"]) {
   const Z = { ...P, arquitectura }, z = C.masas(Z), s = A.propiedades(Z, z); let m = 0; const N = 4000; for (let i = 0; i < N; i++) { const q = s(((i + 0.5) * G.s) / N); m += (2 * q.m * G.s) / N; a.ok(q.GJ > 0 && q.EI > 0 && q.I * q.m > q.S ** 2 && q.xe > 0.1 && q.xe < 0.5); }
-  const ala = z.filas.filter((f) => /^(Pieles sándwich|Borde de ataque rígido|Tela ORATEX|Costillas|Cordones|Alma|Células|Soporte rígido)/.test(f.nombre)).reduce((t, f) => t + f.kg, 0); a.ok(m > 0.85 * ala && m <= ala * 1.02, `masa del ala ${m} de ${ala}`);
+  const ala = z.filas.filter((f) => /^(Pieles sándwich|Borde de ataque rígido|Tela ORATEX|Costillas|Cordones|Alma|Células|Soporte rígido|Contrapeso)/.test(f.nombre)).reduce((t, f) => t + f.kg, 0); a.ok(m > 0.85 * ala && m <= ala * 1.02, `masa del ala ${m} de ${ala}`);
 }
+{ const s = A.propiedades(P, B); let k = 0; for (let i = 0; i < 4000; i++) k += (2 * s(((i + 0.5) * G.s) / 4000).lastre * G.s) / 4000; const kg = B.filas.find((f) => f.nombre.startsWith("Contrapeso")).kg; cerca(k / kg, 1, 0.01, "mismo contrapeso en masas y flameo"); a.ok(!C.masas({ ...P, contrapeso: 0 }).filas.some((f) => f.nombre.startsWith("Contrapeso"))); }
 const r = A.condor(P, B); a.ok(r.flameo > r.meta && r.inversion > r.meta); a.ok(r.casos.every((c) => !c.perdidos.some((p) => p[1] < c.eas && p[0] === c.modo)));
 { const c = r.casos.find((x) => x.borde === "antisimetrica" && !x.h); cerca(A.inicio(c.Q, 1.225, r.tope, 22).U, c.eas, 1.5, "dos métodos en el Cóndor"); }
 const peor = (f) => Math.min(...f.casos.map((c) => c.eas ?? Infinity)); a.ok(peor(r.aleron[0]) < r.meta, "sin contrapeso no cumple y se dice"); a.ok(r.aleron.slice(1).every((f, i) => peor(f) > peor(r.aleron[i])), "el contrapeso ayuda");
+{ const d = r.aleron.find((f) => f.contrapeso === r.diseno); a.ok(peor(d) > r.meta && r.sens.every((q) => q.casos.at(-1) > r.meta), "el diseño supera 1,2 VD también con las variaciones"); }
 console.log("flameo:", r.aleron.map((f) => `${f.contrapeso * 100}% ${f.kg.toFixed(1)}kg ${(peor(f) * 3.6).toFixed(0)}`).join(" | "), r.sens.map((q) => q.nombre + " " + q.casos.map((v) => (v * 3.6).toFixed(0))).join(" | ")); console.log("Flameo del Cóndor: correcto");

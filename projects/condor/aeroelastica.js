@@ -160,7 +160,7 @@
   // ---- Propiedades del ala del Cóndor ----
   const recorrido = (x0, x1, n = 40) => { const t = Array.from({ length: n + 1 }, (_, i) => x0 + (x1 - x0) * (i / n) ** (x0 === 0 ? 2 : 1)), l = []; for (const ar of [true, false]) for (let i = 1; i <= n; i++) { const a = G3.naca(t[i - 1], ar), b = G3.naca(t[i], ar); l.push([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.hypot(b[0] - a[0], b[1] - a[1])]); } return l; };
   const areaEntre = (x0, x1, n = 60) => { let s = 0; for (let i = 0; i < n; i++) { const x = x0 + ((x1 - x0) * (i + 0.5)) / n; s += ((G3.naca(x, true)[1] - G3.naca(x, false)[1]) * (x1 - x0)) / n; } return s; };
-  function propiedades(P, B = C.masas(P), { continuo = false, contrapeso = 0, brazo = 0.05, kGJ = 1, kAleron = 1 } = {}) {
+  function propiedades(P, B = C.masas(P), { continuo = false, contrapeso = P.contrapeso / 100, brazo = C.brazoLastre, kGJ = 1, kAleron = 1 } = {}) {
     const G = B.G, T = M.ver("carbonoTela"), U = M.ver("carbonoUD"), tub = P.arquitectura === "tubular", te = T.capa * 1e-3, t = 2 * te, G45 = (T.Ec / (2 * 1.04)) * 1e9, E45 = (4 / ((2 - 0.08) / T.Ec + 1 / T.G)) * 1e9, est = B.larguero.est;
     const D = { frente: recorrido(0, X1), atras: { 1: recorrido(X1, 1), [C.charnela]: recorrido(X1, C.charnela) }, A1: areaEntre(0, X1), A2: { 1: areaEntre(X1, 1), [C.charnela]: areaEntre(X1, C.charnela) }, hw: G3.naca(X1, true)[1] - G3.naca(X1, false)[1], hf: G3.naca(C.charnela, true)[1] - G3.naca(C.charnela, false)[1], zw: (G3.naca(X1, true)[1] + G3.naca(X1, false)[1]) / 2 };
     const suma = (l) => l.reduce((s, q) => s + q[2], 0), p1 = suma(D.frente);
@@ -200,18 +200,18 @@
     }
     const con = casos.filter((c) => c.eas), peor = con.length ? con.reduce((a, b) => (b.eas < a.eas ? b : a)) : null, e = estatica(G.s, s, al), v = (x) => (x === null ? null : Math.sqrt((2 * x) / 1.225)), VD = q.Vd;
     // Alerón: suelto y con el mando frenado a distinta rigidez, según el contrapeso.
-    const aleron = [], sens = []; let lastre100 = 0;
+    const aleron = [], sens = [], diseno = P.contrapeso / 100;
     if (!rapido && !fijo) {
       const ro = C.aire(0).rho;
-      for (const contrapeso of [0, 0.25, 0.5, 1]) {
+      for (const contrapeso of [...new Set([0, 0.25, 0.5, 1, diseno])].sort((x, y) => x - y)) {
         const sb = propiedades(P, B, { contrapeso }), kg = Array.from({ length: 200 }, (_, i) => sb((G.s * (i + 0.5)) / 200).lastre).reduce((t, x) => t + x, 0) * (G.s / 200) * 2, fila = { contrapeso, kg, casos: [] };
         for (const [borde, f] of [["antisimetrica", 0], ["antisimetrica", 5], ["antisimetrica", 15], ["simetrica", 5], ["simetrica", 15]]) { const Q = sistema(G.s, sb, { borde, masaCentro: fus, inerciaCentro: fus * 0.09, franjas: 24, mando: { f } }), r = inicio(Q, ro, tope, 22); fila.casos.push({ borde, f, eas: r?.U ?? null, hz: r?.f ?? null }); }
         aleron.push(fila);
       }
       // Qué pasa si el ala sale menos rígida o el alerón más pesado que en el modelo.
-      for (const [nombre, o] of [["Rigidez a torsión −20 %", { kGJ: 0.8 }], ["Alerón un 50 % más pesado", { kAleron: 1.5 }]]) sens.push({ nombre, casos: [0, 0.25, 0.5].map((contrapeso) => { const Q = sistema(G.s, propiedades(P, B, { contrapeso, ...o }), { borde: "antisimetrica", masaCentro: fus, inerciaCentro: fus * 0.09, franjas: 24, mando: { f: 0 } }); return inicio(Q, ro, tope, 22)?.U ?? null; }) });
+      for (const [nombre, o] of [["Rigidez a torsión −20 %", { kGJ: 0.8 }], ["Alerón un 50 % más pesado", { kAleron: 1.5 }]]) sens.push({ nombre, casos: [...new Set([0, diseno])].map((contrapeso) => { const Q = sistema(G.s, propiedades(P, B, { contrapeso, ...o }), { borde: "antisimetrica", masaCentro: fus, inerciaCentro: fus * 0.09, franjas: 24, mando: { f: 0 } }); return inicio(Q, ro, tope, 22)?.U ?? null; }) });
     }
-    return { s, VD, cargas: q, meta, tope, casos, aleron, sens, peor, flameo: peor?.eas ?? null, divergencia: v(e.qD), inversion: v(e.qR), eficacia: e.eficacia(0.6125 * VD * VD) };
+    return { s, VD, cargas: q, meta, tope, casos, aleron, sens, diseno, peor, flameo: peor?.eas ?? null, divergencia: v(e.qD), inversion: v(e.qR), eficacia: e.eficacia(0.6125 * VD * VD) };
   }
   // Lo mismo sin funciones, para enviarlo desde un proceso en segundo plano.
   const resumen = (P, o) => { const { s, casos, cargas, peor, eficacia, ...r } = condor(P, C.masas(P), o); return { ...r, vh: cargas.vh, vd1: cargas.vd1, eficacia, frecuencias: casos.filter((c) => !c.h || casos.length === 1).map((c) => ({ borde: c.borde, f: c.Q.frec.slice(0, 5), t: c.Q.torsion.slice(0, 5) })), peor: peor && { borde: peor.borde, h: peor.h, eas: peor.eas, f: peor.f, modo: peor.modo }, curvas: (peor ?? casos[0]).curvas }; };

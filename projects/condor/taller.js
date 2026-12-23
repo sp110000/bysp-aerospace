@@ -39,7 +39,7 @@
     ["Three.js y WebAssembly", "MIT / estándar", "Visor", "No necesarios: el visor propio pesa menos"],
   ];
   const riesgos = [
-    ["Flameo", "Calculado para el ala. En el S1, con el alerón suelto y sin contrapeso, aparece antes de 1,2 VD. Cola, timones y tubo de cola siguen sin calcular, y falta el ensayo de vibración en tierra."],
+    ["Flameo", "Calculado para el ala. El S1 necesita el contrapeso de los alerones: sin él aparece antes de 1,2 VD. Cola, timones y tubo de cola siguen sin calcular, y falta el ensayo de vibración en tierra."],
     ["Incendio de la batería", "Sin ensayo de propagación ni diseño de carcasa."],
     ["Pandeo de la piel", "CalculiX da un factor cercano al 1,5 exigido y aún baja al refinar la malla."],
     ["Pérdida y barrena", "El método no predice el comportamiento después de la pérdida."],

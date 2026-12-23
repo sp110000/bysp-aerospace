@@ -69,12 +69,7 @@
   const linea = (p, r, n = 8) => p.slice(1).flatMap((q, i) => [...tubo(p[i], q, r, r, n), ...(i ? esfera(p[i], r, 8) : [])]);
 
   // ---- Perfiles NACA ----
-  function naca(x, arriba, t = 0.15, m = 0.04, p = 0.4) {
-    const yt = 5 * t * (0.2969 * sqrt(max(0, x)) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4);
-    if (!m) return [x, arriba ? yt : -yt];
-    const yc = x < p ? (m / p ** 2) * (2 * p * x - x * x) : (m / (1 - p) ** 2) * (1 - 2 * p + 2 * p * x - x * x), d = Math.atan(x < p ? ((2 * m) / p ** 2) * (p - x) : ((2 * m) / (1 - p) ** 2) * (p - x));
-    return arriba ? [x - yt * sin(d), yc + yt * cos(d)] : [x + yt * sin(d), yc - yt * cos(d)];
-  }
+  const naca = C.naca;
   // Contorno cerrado entre dos fracciones de cuerda.
   function contorno(x0, x1, n = 18, ...perfil) {
     const xs = Array.from({ length: n + 1 }, (_, i) => x0 + ((x1 - x0) * (1 - cos((PI * i) / n))) / 2);
@@ -162,6 +157,9 @@
         pon("ala-interior-" + q, "Piel interior, semiala " + L, "Ala", "interior", capa(s, e0[2], 0.75, 0.012, 0, 0.94), { color: "interior", rugoso: 0.6 }, ex(280));
       }
       pon("aleron-" + q, "Alerón " + (s > 0 ? "izquierdo" : "derecho"), "Superficies móviles", "mandos", tramo(s, al[0] + 0.004, min(al[1], 0.95), ch + 0.012, 1, 8), { ...perla, color: "perla" }, { explota: [s * 1100, 420, 650] });
+      // Contrapeso: varilla de plomo por delante de la charnela, con el volumen de su masa.
+      const kgL = B.filas.find((f) => f.nombre.startsWith("Contrapeso"))?.kg;
+      if (kgL) { const ya = (al[0] + 0.01) * G.s, yb = (al[1] - 0.025) * G.s, xl = ch - C.brazoLastre, r = Math.sqrt(kgL / 2 / 11340 / (yb - ya) / Math.PI), en = (y) => { const c = G.cuerda(y); return [s * y, G.borde(y) + xl * c, (sup(y, xl) + sup(y, xl, false)) / 2]; }; pon("contrapeso-" + q, "Contrapeso del alerón, semiala " + L, "Superficies móviles", "mandos", tubo(en(ya), en(yb), r, r, 10), { color: "acero", metal: 0.6, rugoso: 0.5 }, { explota: [s * 1100, 420, 500] }); }
       // Larguero: cordones con el espesor calculado y alma.
       const est = B.larguero.est, cor = (arriba) => solido(eta.map((e) => { const y = e * G.s * 0.985, r = est[min(est.length - 1, Math.floor((y / G.s) * est.length))], c = G.cuerda(y), w = 0.075, sg = arriba ? -1 : 1, z = (x) => sup(y, x, arriba) + sg * 0.0135; return [[0.3 - w / 2, 0], [0.3 + w / 2, 0], [0.3 + w / 2, 1], [0.3 - w / 2, 1]].map(([x, d]) => [s * y, G.borde(y) + x * c, z(x) + sg * d * max(0.0015, r.t)]); }), 0);
       pon("cordon-" + q, "Cordones de carbono, semiala " + L, "Ala", "larguero", [...cor(true), ...cor(false)], { color: "carbono", metal: 0.2, rugoso: 0.35 }, ex(0));

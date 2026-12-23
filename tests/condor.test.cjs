@@ -17,6 +17,8 @@ const mom = B.filas.reduce((s, f) => s + f.kg * f.x, 0) / B.total; cerca(mom, B.
 const L = B.larguero, V0 = L.est[0].V; cerca(V0, (B.nd * 9.80665 * (B.total - B.mAla)) / 2, V0 * 0.01, "cortante en la raíz"); a.ok(L.est[0].sigma * 1.5 <= L.adm * 1.0001); a.ok(L.est.every((e, i, l) => !i || e.M <= l[i - 1].M));
 // Energía: balance de la batería en toda la misión, sin crear energía.
 { const m = t.m, s = m.serie; a.ok(s.every((q) => q.E <= P.bateria + 1e-9 && q.E >= 0)); cerca(P.bateria + m.balance[0] - m.balance[1], s.at(-2).E + ((s.at(-2).gen - s.at(-2).con) * 0) / 1, 0.15, "balance"); a.ok(C.mision({ ...P, nubes: "despejado" }, B).distancia > m.distancia); a.ok(C.mision({ ...P, nubes: "cubierto" }, B).distancia < m.distancia); a.ok(C.mision({ ...P, viento: 20 }, B).distancia > m.distancia); a.match(C.mision({ ...P, crucero: 50 }, B).motivo, /pérdida/); }
+// Un kilo más cambia poco el alcance: sin escalones por el paso de un minuto.
+{ let ant = null; for (let k = 74; k <= 90; k++) { const Q = { ...P, piloto: k }, d = C.mision(Q, C.masas(Q)).distancia; if (ant !== null) a.ok(d <= ant && ant - d < 5, `salto de ${ant - d} km con ${k} kg`); ant = d; } }
 // Las metas que no se cumplen se dicen.
 a.equal(t.C.objetivos.find((o) => o.nombre === "Alcance").ok, t.m.distancia >= 500); a.ok(t.C.objetivos.some((o) => !o.ok), "la configuración de partida no cumple todo");
 // Sensibilidad con el signo físico e incertidumbre reproducible.

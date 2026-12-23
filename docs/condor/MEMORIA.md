@@ -1,6 +1,6 @@
 # Memoria de cálculo del Cóndor S1
 
-Revisión A, 23 dic 2026. Madurez **M1, modelo digital**. No es apto para volar ni está certificado.
+Revisión A2, 23 dic 2026. Madurez **M1, modelo digital**. No es apto para volar ni está certificado.
 
 El código está en `projects/condor/`. La página `condor.html` usa ese mismo código y las pruebas también.
 
@@ -10,19 +10,19 @@ Valledupar, enero, cielo medio, despegue a las 9 y crucero a 75 km/h y 2500 m.
 
 | | S1 sándwich | S1-T tubular | Meta |
 |---|---|---|---|
-| Masa máxima | 299 kg | 289 kg | ≤ 300 kg |
-| Masa en vacío | 219 kg | 209 kg | — |
+| Masa máxima | 302 kg | 290 kg | ≤ 300 kg |
+| Masa en vacío | 222 kg | 210 kg | — |
 | Planeo máximo | 29,0 | 28,9 | — |
-| Alcance, cielo medio | 370 km | 408 km | 500 km |
-| Autonomía | 5,0 h | 5,5 h | 4 a 6 h |
-| Alcance, despejado | 506 km | 546 km | 500 km |
-| Alcance, cubierto | 206 km | 218 km | 500 km |
+| Alcance, cielo medio | 361 km | 406 km | 500 km |
+| Autonomía | 4,9 h | 5,5 h | 4 a 6 h |
+| Alcance, despejado | 496 km | 543 km | 500 km |
+| Alcance, cubierto | 204 km | 217 km | 500 km |
 | Alcance en térmicas de 1,5 m/s | 470 km | 471 km | 500 km |
-| Alcance con incertidumbre, P10 · P50 · P90 | 185 · 220 · 293 km | 198 · 241 · 318 km | 500 km |
+| Alcance con incertidumbre, P10 · P50 · P90 | 188 · 223 · 293 km | 204 · 245 · 333 km | 500 km |
 | Casos que llegan a 500 km | 0,0 % | 0,0 % | — |
 | Costo con precio conocido | 163 M COP, 13 sin cotizar | 144 M COP, 14 sin cotizar | ≤ 200 M COP |
 
-La meta de 500 km no se cumple con cielo medio. En el S1 se alcanza con cielo despejado. En el muestreo de incertidumbre, con rangos inclinados a lo desfavorable, casi ningún caso llega.
+La meta de 500 km no se cumple con cielo medio. Con cielo despejado el S1 se queda a 4 km y el S1-T llega. El S1 pasa en 2,5 kg la meta de 300 kg por el contrapeso de los alerones. En el muestreo de incertidumbre, con rangos inclinados a lo desfavorable, casi ningún caso llega.
 
 ## Modelos
 
@@ -51,12 +51,12 @@ La meta de 500 km no se cumple con cielo medio. En el S1 se alcanza con cielo de
 
 ## Flameo, divergencia e inversión de mando
 
-CS 22.629 pide estar libre de las tres hasta VD y analizarlo hasta 1,2 VD. **VD estaba mal en la primera versión**: se usó 1,5 VA (169 km/h). CS 22.335(f) da un mínimo de 198 km/h para el S1 y 195 para el S1-T. La ráfaga a VD (4,9 g) sigue por debajo de la de VA y la estructura no cambia.
+CS 22.629 pide estar libre de las tres hasta VD y analizarlo hasta 1,2 VD. **VD estaba mal en la primera versión**: se usó 1,5 VA (169 km/h). CS 22.335(f) da un mínimo de 198 km/h para el S1 y 196 para el S1-T. La ráfaga a VD (4,9 g) sigue por debajo de la de VA y la estructura no cambia.
 
 | km/h | S1 | S1-T |
 |---|---|---|
-| Hay que analizar hasta 1,2 VD | 237 | 234 |
-| Flameo, alerón fijo | 406 | 357 |
+| Hay que analizar hasta 1,2 VD | 238 | 235 |
+| Flameo, alerón fijo | 378 | 329 |
 | Flameo, alerón móvil sin contrapeso | **222** | 333 |
 | Con contrapeso del 25 % | 256 (1,5 kg) | 297 (0,4 kg) |
 | Con contrapeso del 50 % | 285 (3,0 kg) | 286 (0,8 kg) |
@@ -64,12 +64,16 @@ CS 22.629 pide estar libre de las tres hasta VD y analizarlo hasta 1,2 VD. **VD 
 | Inversión del alerón | 434 | 247 |
 | Efecto del alerón que queda a VD | 84 % | 33 % |
 
-- **El S1 necesita equilibrar los alerones.** Sin contrapeso no llega a 1,2 VD. Con el 25 % llega justo, y falla si el alerón pesa más. El 50 % (3 kg) aguanta las dos variaciones probadas: ala un 20 % menos rígida y alerón un 50 % más pesado. Si el alerón sale un 50 % más pesado, y no lleva contrapeso, el modelo da oscilación casi desde parado. El contrapeso no está sumado en la masa del avión.
+- **El S1 necesita equilibrar los alerones, y el diseño ya lleva un contrapeso del 50 %.** Sin contrapeso no llega a 1,2 VD. Con el 25 % llega justo, y falla si el alerón pesa más. El 50 % (3 kg) aguanta las dos variaciones probadas: ala un 20 % menos rígida y alerón un 50 % más pesado. Si el alerón sale un 50 % más pesado, y no lleva contrapeso, el modelo da oscilación casi desde parado. Los 3,0 kg están sumados en la masa, el centro de gravedad y el modelo 3D. Cuestan 10 km de alcance.
 - **El S1-T pierde dos tercios del mando de alabeo a VD.** La tela no cierra el cajón y el ala se retuerce. Es una razón calculada para preferir el sándwich.
 - El peor caso se busca con el mando suelto y sujeto a 5 y 15 Hz, en movimientos simétrico y antisimétrico.
 - No incluye amortiguamiento de la estructura, holguras, cabeceo del avión, herrajes del alerón ni ala muy flexionada. No sustituye el ensayo de vibración en tierra.
 
 Comprobaciones: viga uniforme exacta, ala de Goland (137,3 m/s frente a 137), divergencia exacta, matriz con alerón de NASA TM 81351 con cuatro cifras, términos estacionarios contra vórtices discretos (3 %) y giro del ala frente a CalculiX (1,5 %). La viga queda un 19 % más blanda a flexión que CalculiX. El inicio del flameo se obtiene por dos métodos que coinciden. No se ha contrastado ninguna velocidad de flameo con alerón frente a una publicada.
+
+## Corrección del alcance
+
+El último minuto de subida se cobraba entero a plena potencia, aunque faltaran segundos para llegar arriba. Eso creaba escalones de hasta 13 km al cambiar menos de 1 kg. Ahora se prorratea y una prueba lo vigila.
 
 ## Límites
 
