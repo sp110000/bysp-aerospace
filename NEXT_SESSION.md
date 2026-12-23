@@ -1,8 +1,12 @@
 # Continuidad
 
-Fecha: 2026-12-23. `main` en `6b5ef92`, fusión de la pull request 18, desplegada y verificada: 113 archivos idénticos, recorrido completo en producción y actualización de un visitante con caché antigua.
+Fecha: 2026-12-23. Punto de partida de la última sesión: `main` en `3bb804d`, fusión de la pull request 21, desplegada y verificada. El Cóndor S1 se desarrolló en `claude/modest-thompson-bc2gwr`. El commit vigente es la punta de `main`.
 
-La rama `claude/modest-thompson-bc2gwr` añade los equipos de la flota y los fuselajes nuevos. Pull request 19 abierta. Fusión y despliegue los decide el usuario.
+## Cóndor S1 Solar
+
+- Datos en `projects/condor/registro.js`, física en `calculo.js`, forma en `geometria.js`, página en `condor.html` y `condor-ui.js`. Lee `docs/condor/MEMORIA.md` y `docs/condor/DECISIONES.md`.
+- Tras cambiar masas, planta o laminado: `python3 tools/condor_fem.py`, `node tests/condor.test.cjs` y `node tests/condor.e2e.cjs`.
+- Siguiente: flameo y divergencia, torsión del ala, contraste con OpenVSP, perfil laminar, superficies STEP y cotizar moldes, hélice, ingeniería y ensayos. Confirmar los RAC vigentes con Aerocivil.
 
 ## Hecho
 

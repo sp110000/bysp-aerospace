@@ -4,6 +4,8 @@
 
 [Motores, baterías y electrónica de la flota](https://aerospace.historiasclinicas.net/sistemas.html) · 19 aeronaves con equipos en 3D, armado, conexiones y cálculo preliminar. [Equipos por separado](https://aerospace.historiasclinicas.net/componentes.html) · [Sensores BySP](https://aerospace.historiasclinicas.net/sensores.html). Sin banco ni vuelo.
 
+[Cóndor S1 Solar](https://aerospace.historiasclinicas.net/condor.html) · Motovelero eléctrico solar de una plaza. Concepto digital, madurez M1, no apto para volar. [Memoria](docs/condor/MEMORIA.md)
+
 Pruebas: `node pruebas.cjs --e2e`. Estado y continuidad: [ingeniería](ENGINEERING_STATUS.md) · [auditoría](AUDIT.md) · [arquitectura](ARCHITECTURE.md) · [validación](VALIDATION_MATRIX.md) · [hoja de ruta](ROADMAP.md) · [limitaciones](KNOWN_LIMITATIONS.md) · [próxima sesión](NEXT_SESSION.md)
 
 [Explorar los 19 conceptos](https://aerospace.historiasclinicas.net/) · [Orbital O1](https://aerospace.historiasclinicas.net/#O1) · [Tailsitter](https://aerospace.historiasclinicas.net/#TS)

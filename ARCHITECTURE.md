@@ -32,3 +32,14 @@ Reglas:
 - Cambiar `equipos.js` o `aero.js` exige `python tools/cascos_flota.py` y después `--check`. El tamaño del casco influye en las masas y viceversa solo a través de `cascos.js`.
 
 Decisiones en [docs/adr](docs/adr).
+
+## Cóndor S1
+
+```
+projects/condor/registro.js + materiales.js   datos y fuentes
+        ├── tools/condor_xfoil.py ──► polares.js
+        ├── calculo.js     masas, vuelo, estructura, presupuesto
+        │     └── tools/condor_fem.py ──► fem.js
+        ├── geometria.js   piezas 3D y maqueta, con las mismas medidas y células
+        └── condor-ui.js + estudio3d.js ──► condor.html
+```

@@ -1,5 +1,14 @@
 # Cambios
 
+## Cóndor S1 Solar, revisión A · 2026-12-23
+- Categoría nueva: aeronaves eléctricas solares tripuladas. Página `condor.html` con 15 pestañas y acceso desde la portada.
+- Arquitectura principal de sándwich de carbono. La jaula tubular S1-T queda como variante, con masa y costo propios.
+- Modelo 3D paramétrico por piezas, con diez vistas, capas ocultables, despiece, corte, rayos X y piloto articulado. Visor nuevo `estudio3d.js`.
+- Cálculo de masas, aerodinámica, energía, vuelo, estructura, sensibilidad e incertidumbre. XFOIL para el perfil y CalculiX para contrastar el ala.
+- Biblioteca editable de materiales, taller, maqueta en STL y 3MF, presupuesto en pesos y comparación de configuraciones.
+- Hallazgos: caben 13,1 m² de células y no 15, el alcance con cielo medio queda por debajo de 500 km y el presupuesto tiene 13 partidas sin cotizar.
+- `core/acabado.js` ofrece su texto y emblema a otros módulos. El acabado de la flota no cambia.
+
 ## Placa de distribución · 2026-12-23
 - Elegida para las 10 aeronaves que superan lo que admite la controladora, con un 10 % de margen en total y por toma. Matek PDB-HEX (140 A) en TW, H1, TA, Y3 y X4. Matek FCHUB-12S V2 (280 A) en O1, VTOL, CX, X6 y X8.
 - Medida de corriente a la entrada CU2 de la controladora, con la escala publicada para cada placa.

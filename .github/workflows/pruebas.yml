@@ -50,3 +50,13 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tests/c19.e2e.cjs
       - run: node tests/sistemas.e2e.cjs
+      - run: node tests/condor.e2e.cjs
+  condor:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xfoil calculix-ccx gcc libc6-dev
+      - run: python3 tools/condor_xfoil.py --check
+      - run: python3 tools/condor_fem.py --check

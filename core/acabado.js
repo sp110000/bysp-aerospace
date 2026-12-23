@@ -269,6 +269,10 @@
       [0, 2.8, 4, 2.8],
     ],
   };
+  letras.N ??= [[0, 0, 0, 6], [0, 6, 4, 0], [4, 0, 4, 6]];
+  letras["Ó"] ??= [...letras.O, [1.6, 7.3, 2.8, 8.3]];
+  letras["-"] ??= [[0.8, 3, 3.2, 3]];
+  letras["·"] ??= [[1.9, 2.9, 2.1, 3.1]];
   // Polígonos convexos del texto en una caja 1 × 1, con inclinación opcional.
   function texto(cadena, inclinacion = 0) {
     const w = 0.55,
@@ -694,7 +698,7 @@
           : color.acero;
     return { ...t, color: c, acero: c === color.acero };
   }
-  const api = { color, zonas, vestir, pieza, trazado };
+  const api = { color, zonas, vestir, pieza, trazado, texto, arte };
   if (typeof module === "object") module.exports = api;
   else root.Acabado = api;
 })(typeof window === "undefined" ? globalThis : window);

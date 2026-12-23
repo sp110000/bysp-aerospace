@@ -1,5 +1,7 @@
 # Limitaciones conocidas
 
+- Cóndor S1: geometría conceptual sin plano. Sin flameo, divergencia, torsión, uniones, impacto ni CFD. Masas de equipos supuestas. 13 partidas sin cotizar. Textos RAC sin consultar. El detalle está en `docs/condor/MEMORIA.md`.
+
 - Los equipos de la flota son un diseño de escritorio. No están diseñados la estructura de las alas, los soportes, el cableado ni la refrigeración. El tamaño real es una propuesta.
 - VTOL: margen estático negativo en crucero. AV: necesita lastre en el morro. TW: cuatro motores en línea, sin control de cabeceo en vertical. OR: sin dato de sustentación. DF, OR, CX y AE: sin mezcla estándar de ArduPilot comprobada. TW: sin función de motor asignada.
 - Algunas piezas no tienen producto o medida publicada: hélices, Pitot, sensores de ángulo y revoluciones, transmisiones de CX y TA, batido de OR. Aparecen en ámbar o marcadas en la lista.

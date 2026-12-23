@@ -10,9 +10,18 @@
 | 5 Inventario | Iniciada: códigos y campos sin dato visibles | Presupuestos de 1, 5, 10, 50 y 100 con precios cotizados |
 | 6 Electronics Lab | Iniciada: catálogo, conexiones y programa de sensores | Revisar y fabricar la placa BySP-IMU-1 |
 | 7 Motor Lab | Sin iniciar | |
-| 8 Simulación | Sin iniciar | |
+| 8 Simulación | Iniciada: XFOIL y CalculiX en el Cóndor S1 | Contraste con OpenVSP y análisis de flameo |
 | 9 Migración C19 | Iniciada | Enlazar C19 en Colección con el mismo registro |
 | 10 Otros conceptos | Iniciada: tamaño, equipos y montaje de 19 modelos | Estructura y soportes de un modelo |
 | 11 Experiencia | Sin iniciar | |
 | 12 Validación integral | Iniciada: recorrido del C19 | Recorrido de Estudio, Taller y Banco |
 | 13 Documentación | Al día en esta sesión | |
+
+## Cóndor S1
+
+| Etapa | Estado |
+|---|---|
+| V1 a V6 y V8, software | Hechas |
+| V7, presupuesto y fabricación | Parcial: faltan cotizaciones y no hay fabricación |
+| M2, superficies y sólidos STEP revisados | Sin iniciar |
+| Probetas de sándwich y de cordón | Sin iniciar |
