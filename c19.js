@@ -1,21 +1,27 @@
-// Civil X quad, dry fit revision B. All coordinates in mm.
-function civilQuad(B, O, skin) {
+// Cuadricóptero civil, montaje en seco. Las medidas compartidas salen del registro
+// maestro (projects/c19/registro.js). Coordenadas en mm.
+function civilQuad(B, O, skin, R) {
+  const P = R.parametros;
   const p = {
     ...B.defaults,
     n: 4,
-    name: "C19 · Revisión B",
-    leg: 55,
-    prop: 5.1,
+    name: "C19 · Revisión " + R.revision,
+    span: P.diametroMotores,
+    leg: P.pata,
+    plate: P.placa,
+    thick: P.brazo,
+    prop: P.helicePulgadas,
   };
   const d = B.design(p);
-  d.code = "C19";
-  d.title = "C19 · Inspección y cartografía";
+  d.code = R.codigo;
+  d.title = R.titulo;
   const xy = (a, r) => [Math.cos(a) * r, Math.sin(a) * r];
-  const stations = [1, 3, 5, 7].map((i) => (i * Math.PI) / 4);
-  const hole = (x, y) => B.disk(1.7, x, y, 32, 0.031);
+  const stations = P.angulos.map((g) => (g * Math.PI) / 180);
+  const mast = P.diametroMotores / 2;
+  const hole = (x, y) => B.disk(P.taladro / 2, x, y, 32, 0.031);
   const pairs = (x, ys) => ys.flatMap((y) => [-x, x].map((u) => hole(u, y)));
   const armHoles = stations.flatMap((a) =>
-    [43, 56].map((r) => hole(...xy(a, r))),
+    [P.unionInterior, P.unionExterior].map((r) => hole(...xy(a, r))),
   );
   const rim = [
     [-50, -44],
@@ -53,16 +59,17 @@ function civilQuad(B, O, skin) {
         [-15.25, 15.25].map((y) => B.disk(2, x, y, 32)),
       ),
     );
-  ref("ESC", stack(44, 45.6, 8), 0, 0, 13, "#354057");
-  ref("FC", stack(39.4, 41.6, 7.8), 0, 0, 24, "#118375", 2.6);
-  ref("RP4TD", box(23.7, 16.3, 4), 0, 39, 10, "#19685e", 2.3);
-  ref("Ovonic máximo", box(42, 80, 38), 0, 7, -47, "#242e41", -2);
-  ref("Aislante", box(42, 80, 6), 0, 7, -9, "#65748b", -1.3);
+  const size = (k) => R.volumenes[k].size;
+  ref("ESC", stack(...size("ESC")), 0, 0, 13, "#354057");
+  ref("FC", stack(...size("FC")), 0, 0, 24, "#118375", 2.6);
+  ref("RP4TD", box(...size("RP4TD")), 0, 39, 10, "#19685e", 2.3);
+  ref("Ovonic máximo", box(...size("Ovonic máximo")), 0, 7, -47, "#242e41", -2);
+  ref("Aislante", box(...size("Aislante")), 0, 7, -9, "#c98a1b", -1.3);
   for (const a of stations) {
-    const [x, y] = xy(a, 155);
+    const [x, y] = xy(a, mast);
     ref(
       "V2207",
-      B.extrude(B.disk(13.75, 0, 0, 64), 31.35),
+      B.extrude(B.disk(size("V2207")[0] / 2, 0, 0, 64), size("V2207")[2]),
       x,
       y,
       7,
@@ -80,6 +87,50 @@ function civilQuad(B, O, skin) {
       1.6,
     );
   }
+  // Tornillería. Arandela con tuerca arriba y arandela con cabeza abajo.
+  const M = R.fijacionM3;
+  const ring = (z) =>
+    B.move(
+      B.extrude(B.disk(M.arandela[0] / 2, 0, 0, 32), M.arandela[1]),
+      0,
+      0,
+      z,
+    );
+  const nut = B.extrude(
+    B.disk(M.tuerca[0] / Math.sqrt(3), 0, 0, 6),
+    M.tuerca[1],
+  );
+  const head = B.extrude(B.disk(M.cabeza[0] / 2, 0, 0, 24), M.cabeza[1]);
+  const lift = {
+    U1: [2, -2],
+    U2: [2, -2.6],
+    U3: [3.8, 0.8],
+    U4: [0.4, -2.4],
+    U5: [2, 0.8],
+  };
+  for (const u of R.uniones)
+    for (const [x, y] of R.puntos(u))
+      for (const [k, f] of [
+        [0, [...ring(0), ...B.move(nut, 0, 0, M.arandela[1])]],
+        [
+          1,
+          [
+            ...ring(-M.arandela[1]),
+            ...B.move(head, 0, 0, -M.arandela[1] - M.cabeza[1]),
+          ],
+        ],
+      ]) {
+        ref(
+          u.nombre + (k ? " · cabeza" : " · tuerca"),
+          f,
+          x,
+          y,
+          k ? u.zi : u.zs,
+          "#c4ccd6",
+          lift[u.id][k],
+        );
+        d.items.at(-1).union = u.id;
+      }
   const foot = d.parts.find((t) => t.id === "04").f;
   d.parts = [];
   function add(id, label, f, color, poses) {
@@ -104,32 +155,32 @@ function civilQuad(B, O, skin) {
   add(
     "01",
     "Quilla y soporte de cámara",
-    B.extrude(rim, 3, [...armHoles, ...slots, ...pairs(12, [-66, -42])]),
+    B.extrude(rim, P.placa, [...armHoles, ...slots, ...pairs(12, [-66, -42])]),
     frame,
-    [[0, 0, -3, 0, -1]],
+    [[0, 0, -P.placa, 0, -1]],
   );
   const arm = [
     [32, -8],
     [35, -11],
-    [134, -11],
-    [143, -16],
-    [165, -16],
-    [172, -9],
-    [172, 9],
-    [165, 16],
-    [143, 16],
-    [134, 11],
+    [mast - 21, -11],
+    [mast - 12, -16],
+    [mast + 10, -16],
+    [mast + 17, -9],
+    [mast + 17, 9],
+    [mast + 10, 16],
+    [mast - 12, 16],
+    [mast - 21, 11],
     [35, 11],
     [32, 8],
   ];
   add(
     "02",
     "Brazo C19",
-    B.extrude(arm, 7, [
-      hole(43, 0),
-      hole(56, 0),
-      B.disk(3.6, 155, 0),
-      ...[-8, 8].flatMap((y) => [147, 163].map((x) => hole(x, y))),
+    B.extrude(arm, P.brazo, [
+      hole(P.unionInterior, 0),
+      hole(P.unionExterior, 0),
+      B.disk(3.6, mast, 0),
+      ...[-8, 8].flatMap((y) => [mast - 8, mast + 8].map((x) => hole(x, y))),
     ]),
     white,
     stations.map((a) => [0, 0, 0, a, 0]),
@@ -137,7 +188,7 @@ function civilQuad(B, O, skin) {
   add(
     "03",
     "Puente superior",
-    B.extrude(rim, 3, [
+    B.extrude(rim, P.placa, [
       ...armHoles,
       ...pairs(15.25, [-15.25, 15.25]),
       ...pairs(17, [39]),
@@ -145,14 +196,14 @@ function civilQuad(B, O, skin) {
       B.disk(6.5),
     ]),
     "#a5b2bf",
-    [[0, 0, 7, 0, 1]],
+    [[0, 0, P.brazo, 0, 1]],
   );
   add(
     "04",
     "Pata",
     foot,
     frame,
-    stations.map((a) => [...xy(a, 56), -58, 0, -2]),
+    stations.map((a) => [...xy(a, P.unionExterior), -P.placa - P.pata, 0, -2]),
   );
   add("05", "Carenado Colombia", cover, white, [[0, 0, 10, 0, 3.2]]);
   add(
@@ -169,13 +220,15 @@ function civilQuad(B, O, skin) {
   d.items.push(
     {
       id: "buy",
-      color: "#273243",
+      label: "Cámara provisional",
+      color: "#c98a1b",
       explode: -2.5,
       f: B.move(B.extrude(B.rect(21, 22), 15), 0, -54, -21),
     },
     {
       id: "buy",
-      color: "#0c172b",
+      label: "Cámara provisional",
+      color: "#8a5c0d",
       explode: -2.5,
       f: B.move(B.extrude(B.disk(7), 6), 0, -54, -27),
     },
@@ -190,66 +243,13 @@ function civilQuad(B, O, skin) {
     "#ca1036",
     [[0, 39, 10, 0, 1.6]],
   );
-  const jj = "https://jjtronicshop.com/",
-    md = "https://www.mdronecolombia.com/product/";
-  const shopping = [
-    [
-      "T-Motor Velox V2 V2207 1750KV 6S",
-      4,
-      75000,
-      "Solo 3 publicados. Confirmar base M3 16 × 16, rosca y eje",
-      "https://www.jj-hobbies.com/producto/motor-t-motor-v2207-1750kv-6s/",
-    ],
-    [
-      "SpeedyBee F405 V4 + BLS 55A 4 en 1",
-      1,
-      565250,
-      "Bajo pedido 8–15 días. Revisar aisladores y conectores",
-      jj + "categoria-producto/electronica/controladoras-de-vuelo-y-esc",
-    ],
-    [
-      "Ovonic 6S 1300 mAh 130C XT60",
-      1,
-      105500,
-      "Confirmar dimensiones con salida de cables",
-      md + "bateria-ovonic-6s-1300mah-130c/",
-    ],
-    [
-      "RadioMaster RP4TD ELRS 2.4 GHz",
-      1,
-      154700,
-      "Falta retención y paso de antenas",
-      jj + "producto/receptor-de-diversidad-radiomaster-rp4td-elrs-de-24-ghz",
-    ],
-    [
-      "Gemfan Vanover 5136 juego de 4",
-      1,
-      16660,
-      "Verificar cubo, eje, sentidos y carga en banco",
-      jj + "categoria-producto/fpv/helices",
-    ],
-    [
-      "GNSS Quescan AN122 Mini",
-      1,
-      75000,
-      "Sin soporte. Falta medir la placa completa",
-      md + "gps-m10-an122-mini-quescan/",
-    ],
-    [
-      "Tierra · RadioMaster Pocket ELRS 2.4 GHz",
-      1,
-      523600,
-      "Preventa. Faltan celdas",
-      jj + "producto/radio-control-radiomaster-pocket-elrs-2-4ghz-transparente",
-    ],
-    [
-      "Tierra · HOTA D6 Pro",
-      1,
-      474810,
-      "Bajo pedido. Verificar cables",
-      jj + "marca/hota",
-    ],
-  ];
+  const shopping = R.compras.map((t) => [
+    t.articulo,
+    t.cantidad,
+    t.unitario,
+    t.nota,
+    t.url,
+  ]);
   const total = shopping.reduce((a, [, n, v]) => a + n * v, 0);
   d.hardware = [
     ...shopping.map(([a, n, v, b]) => [
@@ -257,48 +257,72 @@ function civilQuad(B, O, skin) {
       n,
       v.toLocaleString("es-CO") + " COP c/u · " + b,
     ]),
-    ...d.hardware.slice(8, -1),
-    [
-      "Separadores y aisladores para torre",
-      4,
-      "Confirmar altura real y paso M3 en aisladores de 4 mm",
-    ],
-    [
-      "Fijación M3 del marco y retención aislada",
-      2,
-      "Confirmar espacio para cabeza y acceso",
-    ],
-    ["Celdas 18650 para emisora", 2, "Confirmar modelo admitido"],
-    [
-      "Cámara y almacenamiento",
-      1,
-      "Volumen ilustrativo. Pendientes óptica, sincronización, fijación y calibración",
-    ],
-    ["Fijaciones carenado y adaptador", 8, "Confirmar longitud y acceso"],
+    ...R.pendientes.map((t) => [t.articulo, t.cantidad, t.nota]),
   ];
+  const dato = (x) => x ?? "Sin dato";
   const csv =
     "\ufeff" +
     [
       [
+        "Código",
         "Artículo",
+        "Fabricante",
+        "Clase",
         "Cantidad",
         "Unitario COP",
         "Subtotal COP",
+        "IVA",
+        "Transporte COP",
+        "País de fabricación",
+        "Consulta",
         "Estado",
         "Fuente",
       ],
-      ...shopping.map(([a, n, v, b, url]) => [a, n, v, n * v, b, url]),
+      ...R.compras.map((t) => [
+        t.id,
+        t.articulo,
+        dato(t.fabricante),
+        t.clase,
+        t.cantidad,
+        t.unitario,
+        t.cantidad * t.unitario,
+        dato(t.iva),
+        dato(t.transporte),
+        dato(t.paisFabricacion),
+        t.fecha,
+        t.nota,
+        t.url,
+      ]),
       [
+        "",
         "Subtotal parcial",
         "",
         "",
+        "",
+        "",
         total,
+        "",
+        "",
+        "",
+        "",
         "Sin envío ni insumos pendientes",
         "",
       ],
-      ...d.hardware
-        .slice(shopping.length)
-        .map(([a, n, b]) => [a, n, "", "", "Por cotizar · " + b, ""]),
+      ...R.pendientes.map((t) => [
+        t.id,
+        t.articulo,
+        "Sin dato",
+        t.clase,
+        t.cantidad,
+        "",
+        "",
+        "Sin dato",
+        "Sin dato",
+        "Sin dato",
+        "",
+        "Por cotizar · " + t.nota,
+        "",
+      ]),
     ]
       .map((r) =>
         r.map((x) => '"' + String(x).replaceAll('"', '""') + '"').join(";"),
@@ -317,13 +341,15 @@ function civilQuad(B, O, skin) {
   function bundle() {
     const extra = {
       "Compras-COP.csv": csv,
-      "Control-B.txt": `C19 B · 22 dic 2026 · Ajuste sin energía. Precios orientativos en Colombia.
+      ["Control-" + R.revision + ".txt"]:
+        `C19 ${R.revision} · ${R.fecha} · Ajuste sin energía. Precios consultados el 22 dic 2026 en Colombia.
+05 · Cuatro alivios de radio ${P.carenado.alivio.radio} y alto ${P.carenado.alivio.alto} mm sobre las uniones interiores. En la revisión B las tuercas chocaban con la pared. No mezclar cubiertas de B con este conjunto.
 01 · Ranuras con 44 mm libres. Ovonic nominal 39 × 77 × 35 mm con tolerancia ±3. Medir con funda. Verificar cintas frente a brazos y tornillos.
 02 · Base provisional 16 × 16 mm. Medir el patrón y la profundidad útil del motor antes de fabricar el lote. Cilindro Ø27,5 × 31,35 mm. El aro representa el diámetro nominal de 5,1 pulgadas a altura ilustrativa. No representa el cubo, la flexión o las palas.
 03 · Paso de fijaciones 30,5 mm. ESC 44 × 45,6 × 8 y FC 39,4 × 41,6 × 7,8 mm con orificios de 4 mm. Alturas y centrado supuestos. Revisar USB, condensador, soldaduras y ventilación con la tapa puesta.
 https://www.speedybee.com/speedybee-f405-v4-bls-55a-30x30-fc-esc-stack/
 07 · Ventana de 24,5 × 17,2 mm para placa 23,7 × 16,3. Comprobar conectores y retención. El marco solo guía lateralmente.
-06 · Cámara provisional. GNSS aún sin alojamiento. No incluyen cableado, herrajes ni antenas en el cálculo de interferencias.
+06 · Cámara provisional. GNSS aún sin alojamiento. El cálculo de interferencias incluye tornillería nominal de brazos, carenado, adaptador y marco. No incluye cableado, antenas, cintas ni tornillos de motor o torre. Las arandelas inferiores del adaptador tocan el volumen ilustrativo de cámara.
 Antes de cualquier vuelo faltan pruebas de resistencia y vibraciones, balance, compatibilidad eléctrica, consumo y temperatura bajo carga, empuje, control y pérdida de enlace. Sin validación de cartografía ni vuelo.`,
 
       "Referencia/Ensamble.3mf": O.threeMF(
@@ -339,11 +365,19 @@ Antes de cualquier vuelo faltan pruebas de resistencia y vibraciones, balance, c
       beds,
       JSON.stringify(
         {
-          code: "C19",
-          revision: "B",
-          shopping,
-          units: "mm",
+          code: R.codigo,
+          revision: R.revision,
+          date: R.fecha,
           scope: "dry-fit",
+          parameters: P,
+          maturity: "M" + R.madurez.declarado,
+          material: p.material,
+          bed: [p.bed, p.depth, p.height],
+          beds: beds.length,
+          shopping: R.compras,
+          pending: R.pendientes,
+          history: R.historial,
+          units: "mm",
           parts: d.parts.map(({ label, id, size, qty }) => ({
             label,
             id,
@@ -357,6 +391,14 @@ Antes de cualquier vuelo faltan pruebas de resistencia y vibraciones, balance, c
       extra,
     );
   }
-  return { p, d, beds, bundle, shopping, total, csv };
+  // Lo que el verificador debe encontrar al reabrir el paquete.
+  const esperado = {
+    piezas: Object.fromEntries(d.parts.map((t) => [t.id, t.qty])),
+    cama: [p.bed, p.depth, p.height],
+    camas: beds.length,
+    ensamble: true,
+    compras: true,
+  };
+  return { p, d, beds, bundle, shopping, total, csv, esperado, registro: R };
 }
 if (typeof module === "object") module.exports = civilQuad;

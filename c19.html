@@ -61,6 +61,13 @@
     section:first-child {
       background: radial-gradient(white, #e4edf7);
     }
+    @media (min-width: 801px) {
+      section:first-child {
+        align-self: start;
+        position: sticky;
+        top: 12px;
+      }
+    }
     h1 {
       font-size: clamp(24px, 3.4vw, 46px);
       line-height: 1.08;
@@ -127,6 +134,62 @@
     li {
       margin-bottom: 10px;
     }
+    button:focus-visible,
+    a:focus-visible,
+    summary:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #2f6fd0;
+      outline-offset: 2px;
+    }
+    #record {
+      margin-top: 16px;
+    }
+    .table {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      color: #425a75;
+    }
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 8px 10px 8px 0;
+      border-bottom: 1px solid #e3eaf2;
+    }
+    .tag {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 9px;
+      background: #e3ecf7;
+      color: #1d4270;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tag.estimacion {
+      background: #ffe9bf;
+      color: #724617;
+    }
+    #detail {
+      min-height: 66px;
+    }
+    #check.bad {
+      color: #a3122f;
+      font-weight: 600;
+    }
+    #check {
+      white-space: pre-line;
+    }
+    label {
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+    }
     @media (max-width: 800px) {
       article {
         grid-template-columns: 100%;
@@ -147,30 +210,41 @@
     <header><a href="./">◀ BySP Aerospace</a><b>Colombia</b></header>
     <article>
       <section>
-        <small>C19 / REV. B · CUADRICÓPTERO CIVIL</small>
+        <small id="rev"></small>
         <h1>Cartografía e inspección</h1>
         <nav id="modes"></nav>
-        <canvas aria-label="Ensamble 3D giratorio"></canvas>
+        <canvas role="img" aria-label="Ensamble 3D giratorio del C19"></canvas>
         <nav>
-          <button id="home">↺ Vista</button><button id="in">+</button
-          ><button id="out">−</button><span id="label"></span>
+          <button id="home">↺ Vista</button
+          ><button id="in" aria-label="Acercar">+</button
+          ><button id="out" aria-label="Alejar">−</button
+          ><label
+            >Corte
+            <input id="cut" type="range" min="5" max="100" value="100" /></label
+          ><span id="label" role="status"></span>
         </nav>
+        <p>
+          <span class="tag estimacion">Ámbar</span> volumen estimado, sin
+          dimensión de fabricante ni medición.
+        </p>
       </section>
       <section>
         <small>DISEÑO MECÁNICO / BYSP</small>
-        <h2>13 piezas · 7 referencias</h2>
+        <h2 id="count"></h2>
         <p>
-          310 mm entre motores opuestos. Carenado desmontable y adaptador
-          inferior para presentar la cámara.
+          <span id="span"></span> mm entre motores opuestos. Carenado
+          desmontable y adaptador inferior para presentar la cámara.
         </p>
         <p class="alert">
           Solo montaje en seco. Sin validación de vuelo. Los aros marcan el
-          barrido nominal. La cámara es provisional. Faltan fijaciones, GNSS y
-          pruebas físicas.
+          barrido nominal. La cámara es provisional. Faltan alojamiento de GNSS,
+          cableado, retención, medidas y pruebas físicas.
         </p>
         <div id="parts"></div>
+        <p id="detail">Selecciona una pieza para ver su ficha.</p>
         <button id="zip">↓ Descargar STL, 3MF e inventario</button
         ><small id="stats"></small>
+        <p id="check" role="status"></p>
         <details>
           <summary>Montaje sin energía ni hélices</summary>
           <ol id="steps"></ol>
@@ -185,17 +259,137 @@
         </details>
       </section>
     </article>
+    <section id="record">
+      <small>EXPEDIENTE</small>
+      <h2 id="level"></h2>
+      <p>
+        El nivel describe el proyecto digital. Desde M3 cada paso exige un
+        documento físico con responsable humano.
+      </p>
+      <ul id="blocks"></ul>
+      <details open>
+        <summary>Procedencia de las dimensiones comerciales</summary>
+        <div class="table"><table id="origins"></table></div>
+      </details>
+      <details>
+        <summary>Contactos abiertos</summary>
+        <ul id="open"></ul>
+      </details>
+      <details>
+        <summary>Historial de revisiones</summary>
+        <ul id="history"></ul>
+      </details>
+    </section>
   </main>
   <script src="earcut.min.js?v=800"></script>
   <script src="model.js?v=900"></script>
-  <script src="export.js?v=2000"></script>
+  <script src="export.js?v=2200"></script>
   <script src="view.js?v=1600"></script>
-  <script src="c19-skin.js"></script>
-  <script src="c19.js?v=22"></script>
+  <script src="core/paquete.js?v=2200"></script>
+  <script src="core/madurez.js?v=2200"></script>
+  <script src="projects/c19/registro.js?v=2200"></script>
+  <script src="c19-skin.js?v=2200"></script>
+  <script src="c19.js?v=2200"></script>
   <script>
     const q = (id) => document.getElementById(id),
-      { d, beds, bundle, shopping, total } = civilQuad(BSP, Output, C19Skin),
+      R = RegistroC19,
+      { p, d, beds, bundle, shopping, total, esperado } = civilQuad(
+        BSP,
+        Output,
+        C19Skin,
+        R,
+      ),
       view = viewer(document.querySelector("canvas"));
+    const num = (x) => x.toLocaleString("es-CO", { maximumFractionDigits: 1 });
+    const rows = (id, list) =>
+      q(id).replaceChildren(
+        ...list.map((s) => {
+          const li = document.createElement("li");
+          li.textContent = s;
+          return li;
+        }),
+      );
+    q("rev").textContent =
+      `${R.codigo} / REV. ${R.revision} · CUADRICÓPTERO CIVIL`;
+    q("count").textContent =
+      d.parts.reduce((s, t) => s + t.qty, 0) +
+      " piezas · " +
+      d.parts.length +
+      " referencias";
+    q("span").textContent = R.parametros.diametroMotores;
+    const nivel = Madurez.evaluar(R.madurez);
+    q("level").textContent = nivel.ok
+      ? `M${R.madurez.declarado} · ${nivel.nombre}`
+      : "Madurez sin sustento: " + nivel.errores.join(" · ");
+    rows("blocks", R.madurez.bloqueos);
+    rows(
+      "open",
+      R.interferenciasAbiertas.map(
+        (x) => x.entre.join(" × ") + " · " + x.motivo,
+      ),
+    );
+    rows(
+      "history",
+      R.historial
+        .map((x) => `${x.revision} · ${x.fecha} · ${x.cambio}`)
+        .reverse(),
+    );
+    const origen = {
+      plano: "Plano oficial",
+      fabricante: "Ficha",
+      medicion: "Medición física",
+      estimacion: "Estimación",
+    };
+    const fila = (tag, celdas) => {
+      const tr = document.createElement("tr");
+      for (const c of celdas) {
+        const e = document.createElement(tag);
+        e.append(c);
+        tr.append(e);
+      }
+      return tr;
+    };
+    q("origins").append(
+      fila("th", ["Volumen", "mm", "Origen", "Fuente y pendiente"]),
+      ...Object.entries(R.volumenes).map(([k, v]) => {
+        const tag = document.createElement("span"),
+          nota = document.createElement("span");
+        tag.className = "tag " + v.origen;
+        tag.textContent = origen[v.origen];
+        if (v.fuente?.startsWith("https://")) {
+          const a = document.createElement("a");
+          a.href = v.fuente;
+          a.textContent = "Ficha ↗";
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          nota.append(a, " ");
+        } else nota.append(v.fuente ? v.fuente + ". " : "");
+        nota.append(v.nota ?? "");
+        return fila("td", [k, v.size.map(num).join(" × "), tag, nota]);
+      }),
+    );
+    // Divide un triángulo por el plano Y = y conservando el sentido de giro.
+    function splitY(tri, y) {
+      const ys = tri.map((v) => v[1] - y);
+      if (ys.every((v) => v <= 1e-6) || ys.every((v) => v >= -1e-6))
+        return [tri];
+      const side = [[], []];
+      tri.forEach((a, i) => {
+        const b = tri[(i + 1) % 3],
+          u = ys[i],
+          w = ys[(i + 1) % 3];
+        if (u <= 0) side[0].push(a);
+        if (u >= 0) side[1].push(a);
+        if (u * w < 0) {
+          const m = a.map((v, k) => v + ((b[k] - v) * u) / (u - w));
+          side[0].push(m);
+          side[1].push(m);
+        }
+      });
+      return side.flatMap((s) =>
+        s.slice(2).map((_, k) => [s[0], s[k + 1], s[k + 2]]),
+      );
+    }
     const body = d.items.filter((x) => x.id !== "buy"),
       assembly = d.items.flatMap((t) => {
         if (t.id !== "05") return [t];
@@ -206,15 +400,20 @@
           metal: true,
           f: [],
         }));
-        for (const tri of t.f) {
-          const y = tri.reduce((s, p) => s + p[1], 0) / 3;
-          groups[y < -32 ? 0 : y < -8 ? 1 : y < 12 ? 2 : y < 51 ? 3 : 4].f.push(
-            tri,
-          );
-        }
+        // Se parten los triángulos en los límites de color. Solo afecta al visor.
+        const limits = [-32, -8, 12, 51];
+        for (const tri of t.f)
+          for (const s of limits.reduce(
+            (l, y) => l.flatMap((x) => splitY(x, y)),
+            [tri],
+          )) {
+            const y = (s[0][1] + s[1][1] + s[2][1]) / 3,
+              g = limits.findIndex((v) => y < v);
+            groups[g < 0 ? 4 : g].f.push(s);
+          }
         return groups;
       });
-    function mode(parent, title, items, dist = 0, plan = false) {
+    function mode(parent, title, items, dist = 0, plan = false, then) {
       const b = document.createElement("button");
       b.textContent = title;
       b.onclick = () => {
@@ -225,6 +424,9 @@
         view.set(items, dist);
         view.home(plan, "display");
         q("label").textContent = title;
+        if (then) then();
+        else
+          q("detail").textContent = "Selecciona una pieza para ver su ficha.";
       };
       q(parent).append(b);
     }
@@ -254,9 +456,20 @@
       ),
     );
     d.parts.forEach((t) =>
-      mode("parts", t.id + " · " + t.label + " × " + t.qty, [
-        { ...t, explode: 0 },
-      ]),
+      mode(
+        "parts",
+        t.id + " · " + t.label + " × " + t.qty,
+        [{ ...t, explode: 0 }],
+        0,
+        false,
+        () => {
+          q("detail").textContent =
+            `${t.id} · ${t.label}. ${t.size.map((x) => num(x)).join(" × ")} mm · ${num(t.volume / 1000)} cm³ · ` +
+            `${num(t.grams)} g por unidad en ${p.material} macizo (estimación) · ${t.qty} por conjunto · ` +
+            `cama ${beds.flatMap((b, i) => (b.list.some((x) => x.id === t.id) ? [i + 1] : [])).join(" y ")}. ` +
+            "IMPRIMIR. Sin pieza fabricada ni inspeccionada registrada.";
+        },
+      ),
     );
     q("stats").textContent =
       beds.length +
@@ -287,12 +500,34 @@
     q("home").onclick = () => view.home(false, "display");
     q("in").onclick = () => view.zoom(1.2);
     q("out").onclick = () => view.zoom(1 / 1.2);
-    q("zip").onclick = () => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(bundle());
-      a.download = "BySP-C19-B.zip";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    q("cut").oninput = (e) => view.surface(+e.target.value, 0.46);
+    q("zip").onclick = async () => {
+      const button = q("zip"),
+        out = q("check");
+      button.disabled = true;
+      out.className = "";
+      out.textContent = "Generando y comprobando el paquete…";
+      await new Promise((r) => setTimeout(r, 30));
+      try {
+        const blob = bundle(),
+          r = Paquete.verificar(
+            new Uint8Array(await blob.arrayBuffer()),
+            esperado,
+          );
+        if (!r.ok) throw Error(r.errores.join("\n"));
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `BySP-${R.codigo}-${R.revision}.zip`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+        out.textContent =
+          `Paquete reabierto y comprobado: ${r.piezas.length} STL cerrados, ${r.camas} camas y ensamble coinciden con el inventario. ` +
+          "No acredita resistencia ni aptitud para servicio.";
+      } catch (e) {
+        out.className = "bad";
+        out.textContent = "Descarga detenida. " + e.message;
+      }
+      button.disabled = false;
     };
     q("modes").firstChild.click();
   </script>
