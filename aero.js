@@ -106,17 +106,18 @@ const Aero = (() => {
     [
       "D18",
       "Delta D18",
-      "Estudios de forma",
+      "Ala fija",
       "Una silueta triangular compacta con dos hélices laterales, morro opaco y acentos en las puntas.",
     ],
     [
       "L19",
       "Línea L19",
-      "Estudios de forma",
+      "Ala fija",
       "Fuselaje largo de nariz blanca, paneles de metal satinado y alas en flecha. Una cola en V remata la silueta.",
     ],
   ];
-  const isStudy = (code) => code === "D18" || code === "L19";
+  // Las dos siluetas que comparten lámina comparativa.
+  const comparable = (code) => code === "D18" || code === "L19";
   const finishes = [
     ["Polar", "#eef5ff", "#1574fa", "#59ddff"],
     ["Grafito", "#465771", "#0ed9b5", "#bcfff5"],
@@ -468,7 +469,6 @@ const Aero = (() => {
       );
       prop(x, y, z + 10, r, 0, 3, phase);
     }
-    // Two free-form display sculptures in arbitrary scene coordinates.
     if (code === "D18") {
       fairing(99, 20, 16);
       for (const s of [-1, 1]) {
@@ -699,6 +699,6 @@ const Aero = (() => {
       metal: true,
     }));
   }
-  return { catalog, finishes, geometry, isStudy, perfil };
+  return { catalog, finishes, geometry, comparable, perfil };
 })();
 if (typeof module === "object") module.exports = Aero;

@@ -34,10 +34,10 @@ const vol = (f) =>
     0,
   );
 
-// Los estudios de forma no llevan equipos y el resto sí.
+// Las 19 aeronaves llevan equipos.
 assert.deepEqual(
   [...E.ids].sort(),
-  Aero.catalog.map((x) => x[0]).filter((x) => !Aero.isStudy(x)).sort(),
+  Aero.catalog.map((x) => x[0]).sort(),
 );
 for (const [k, p] of Object.entries(E.catalogo)) {
   assert(J.origen[p.origen], k);
@@ -58,7 +58,15 @@ for (const id of E.ids) {
   // La arquitectura publicada y el diseño coinciden en motores y servos.
   assert.equal(r.salidas.length, flota[id].salidas, id + " salidas");
   assert(r.salidas.length <= 13, id + " supera la controladora");
-  assert.deepEqual(r.salidas.map((s) => s[0]), r.salidas.map((_, i) => i + 1));
+  const num = r.salidas.map((s) => s[0]);
+  assert(num.every((n, i) => n <= 13 && (!i || n > num[i - 1])), id + " numeración");
+  // Un motor de sustentación no comparte grupo de salidas con un servo.
+  if (r.tipo === "sustentacion") {
+    const g = (f) => new Set(r.salidas.filter(f).map((s) => E.grupoSalida(s[0]))),
+      lift = g((s) => /^Motor/.test(s[1]) && !/crucero/.test(s[1])),
+      otros = g((s) => !/^Motor/.test(s[1]) || /crucero/.test(s[1]));
+    assert([...lift].every((x) => !otros.has(x)), id + " grupos de salida");
+  }
   const motores = r.salidas.map((s) => s[2]).filter((f) => f >= 33 && f <= 40);
   assert.equal(new Set(motores).size, motores.length, id + " motor repetido");
   // Suma y centro de masas rehechos desde la lista.
@@ -92,5 +100,4 @@ for (const id of E.ids) {
   assert.equal(J.resumen(r).reduce((s, e) => s + e.cantidad, 0), r.lista.length);
   assert.equal(J.csv(id).split("\r\n").length, J.resumen(r).length + 1);
 }
-for (const id of ["D18", "L19"]) assert.equal(E.calcular(id), null);
 console.log(`Equipos: ${E.ids.length} modelos y ${formas.size} componentes 3D cerrados`);

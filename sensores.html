@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sensores BySP · Giroscopio, acelerómetro e IMU</title>
+  <link rel="icon" href="bysp-delta.svg" />
+  <link rel="stylesheet" href="ficha.css?v=2400" />
+  <main>
+    <header><a href="./">◀ BySP Aerospace</a><b>Colombia</b></header>
+    <p class="enlaces"><a href="sistemas.html">Aeronaves equipadas</a><a href="componentes.html#IMU1">Equipos por separado</a></p>
+    <section>
+      <small>SENSORES BYSP</small>
+      <h1>Giroscopio, acelerómetro e IMU propios</h1>
+      <p>
+        Hoy se usa un chip comercial. El puerto, el espacio, la trama de datos y la
+        calibración ya están preparados para uno propio. Todavía no hay ninguna
+        placa ni sensor BySP fabricado.
+      </p>
+      <div class="table"><table id="stages"></table></div>
+    </section>
+    <section id="calibration">
+      <small>S2 · CALIBRACIÓN</small>
+      <h2>Calibrar una IMU con su registro</h2>
+      <p>
+        El archivo se procesa en este equipo. Columnas: t_us, gx, gy, gz, ax, ay,
+        az, temp y etapa. Giro en °/s y aceleración en g. Etapas: +X, -X, +Y, -Y,
+        +Z y -Z en reposo. Para la escala del giro, wx=90, wy=90 y wz=90.
+      </p>
+      <div class="acciones">
+        <label>Registro CSV <input id="file" type="file" accept=".csv,text/csv" /></label>
+        <button id="demo">Probar con datos sintéticos</button>
+      </div>
+      <p id="status" role="status">Sin registro cargado.</p>
+      <div id="output" hidden>
+        <div class="table"><table id="calTable"></table></div>
+        <h3>Ruido, desviación de Allan</h3>
+        <div class="diagrama" id="plot"></div>
+        <div class="table"><table id="noise"></table></div>
+        <button id="saveCal">↓ Calibración · JSON</button>
+      </div>
+      <div class="acciones">
+        <button id="template">↓ Registro de ejemplo · CSV</button
+        ><button id="cube">↓ Cubo de calibración · STL</button>
+      </div>
+    </section>
+    <section id="board">
+      <small>S1 · PLACA</small>
+      <h2>Placa IMU BySP con chip comercial</h2>
+      <p>
+        Conexiones según la ficha del ICM-42688-P. Falta dibujar el circuito
+        impreso. El puerto SPI3 con CS2 está libre en la controladora elegida.
+      </p>
+      <div class="table"><table id="net"></table></div>
+      <h3>Materiales</h3>
+      <div class="table"><table id="bom"></table></div>
+      <h3>Líneas propuestas para ArduPilot</h3>
+      <pre id="hwdef"></pre>
+      <div class="acciones">
+        <button id="netCsv">↓ Conexiones · CSV</button
+        ><button id="hwFile">↓ Líneas de hwdef</button>
+      </div>
+      <h3>Meta para los sensores propios</h3>
+      <div class="table"><table id="target"></table></div>
+    </section>
+    <section id="design">
+      <small>S3 Y S4 · DISEÑO DEL SENSOR</small>
+      <h2>Primer cálculo del elemento móvil</h2>
+      <p>
+        <span class="tag estimacion">Estimación</span> Fórmulas de libro con
+        polisilicio. Sin efectos parásitos ni elementos finitos. Cambia una
+        medida y el resultado se actualiza.
+      </p>
+      <div class="dos">
+        <div><h3>Acelerómetro capacitivo</h3><div id="accelIn"></div><div class="table"><table id="accelOut"></table></div></div>
+        <div><h3>Giroscopio vibratorio</h3><div id="gyroIn"></div><div class="table"><table id="gyroOut"></table></div></div>
+      </div>
+      <p id="calcError" role="status"></p>
+      <button id="saveDesign">↓ Diseño · JSON</button>
+      <p>
+        Fabricarlo exige una fundición de microsistemas. Las obleas compartidas
+        <a href="https://www.cmc.ca/poly-mems-multi-user/" target="_blank" rel="noopener noreferrer">PolyMUMPs ↗</a>
+        admiten diseños de varios clientes. El precio se pide a la fundición.
+      </p>
+    </section>
+    <section>
+      <small>INTERFAZ</small>
+      <h2>Trama de datos BySP, 40 bytes</h2>
+      <div class="table"><table id="frame"></table></div>
+      <p id="sources"></p>
+    </section>
+  </main>
+  <script src="earcut.min.js?v=800"></script>
+  <script src="model.js?v=2400"></script>
+  <script src="export.js?v=2200"></script>
+  <script src="core/imu.js?v=2400"></script>
+  <script src="core/mems.js?v=2400"></script>
+  <script src="projects/sensores/registro.js?v=2400"></script>
+  <script src="sensores-ui.js?v=2400"></script>
+</html>

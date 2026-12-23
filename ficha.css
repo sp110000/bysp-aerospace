@@ -243,3 +243,74 @@ select:focus-visible {
     align-self: start;
   }
 }
+.pasos {
+  padding: 0;
+  list-style: none;
+}
+.pasos button {
+  width: 100%;
+  text-align: left;
+}
+.tarjeta {
+  border: 1px solid #d6e0ee;
+  border-radius: 12px;
+  padding: 14px;
+  margin: 10px 0;
+  background: #f7fafd;
+}
+.tarjeta h3 {
+  margin: 0 0 6px;
+}
+.diagrama {
+  overflow-x: auto;
+}
+.diagrama svg {
+  min-width: 820px;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.dos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.campo {
+  justify-content: space-between;
+}
+.campo input {
+  width: 96px;
+  font: inherit;
+  padding: 8px;
+  border: 1px solid #b9c8dc;
+  border-radius: 8px;
+}
+pre {
+  overflow-x: auto;
+  background: #0f1f38;
+  color: #e6eefb;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+.futuro {
+  background: #e4f3ea;
+  color: #1c5a37;
+}
+.enlaces a {
+  margin-right: 14px;
+}
+@media (max-width: 800px) {
+  .dos {
+    grid-template-columns: 100%;
+  }
+}
+.corto {
+  max-height: 600px;
+  overflow-y: auto;
+}
+@media (max-width: 800px) {
+  .corto {
+    max-height: 45vh;
+  }
+}

@@ -10,6 +10,8 @@ try {
   pw = require(path.join(require("node:child_process").execSync("npm root -g").toString().trim(), "playwright"));
 }
 const E = require("../projects/flota/equipos"),
+  M = require("../projects/flota/montaje"),
+  R = require("../projects/componentes/registro"),
   raiz = path.join(__dirname, ".."),
   mime = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml" };
 const servidor = http.createServer((q, r) => {
@@ -46,7 +48,7 @@ servidor.listen(0, async () => {
     const p = await nueva({ viewport: { width: 1280, height: 860 } });
     await p.goto(url + "sistemas.html");
     await listo(p, "O1");
-    // Los 17 modelos abren y muestran la lista completa.
+    // Los 19 modelos abren y muestran la lista completa.
     for (const id of E.ids) {
       await p.selectOption("#model", id);
       await listo(p, id);
@@ -55,6 +57,9 @@ servidor.listen(0, async () => {
       assert.equal(await p.locator("#outputs tr").count(), r.salidas.length + 1);
       assert.equal(await p.locator("#results tr").count(), r.resultados.length + 1);
       assert.equal(await p.locator("#findings li").count(), r.hallazgos.length);
+      assert.equal(await p.locator("#links tr").count(), M.conexiones(id).length + 1);
+      assert.equal(await p.locator("#diagram svg").count(), 1);
+      assert.equal(await p.locator("#steps li").count(), M.pasos(id).length);
     }
     await p.click("#next");
     await listo(p, E.ids[0]);
@@ -88,6 +93,20 @@ servidor.listen(0, async () => {
     }
     await p.locator("#parts button").last().click();
     assert.match(await p.textContent("#detail"), /^Selecciona/);
+    // Armado y desarmado paso a paso.
+    for (const [s, pasos] of [["armar", M.pasos(E.ids[0])], ["desarmar", M.desarme(E.ids[0])]]) {
+      await p.click(`[data-sentido=${s}]`);
+      const imagenes = new Set();
+      for (let i = 0; i < pasos.length; i++) {
+        assert.equal(await p.textContent("#stepTitle"), `${i + 1}. ${pasos[i].titulo}`);
+        assert.equal(await p.textContent("#label"), `Paso ${i + 1} de ${pasos.length}`);
+        imagenes.add(await huella(p));
+        if (i < pasos.length - 1) await p.click("#stepNext");
+      }
+      assert(await p.locator("#stepNext").isDisabled());
+      assert(imagenes.size > 5, s + " no cambia la vista");
+    }
+    await p.click("[data-modo=interior]");
     // Descargas.
     const baja = async (id) => {
       const [d] = await Promise.all([p.waitForEvent("download"), p.click(id)]);
@@ -96,21 +115,66 @@ servidor.listen(0, async () => {
     const [csv, texto] = await baja("#csv");
     assert.equal(csv, `BySP-${E.ids[0]}-equipos.csv`);
     assert.match(texto.toString(), /Por cotizar/);
+    const [red, hilos] = await baja("#wires");
+    assert.equal(red, `BySP-${E.ids[0]}-conexiones.csv`);
+    assert.equal(hilos.toString().split("\r\n").length, M.conexiones(E.ids[0]).length + 1);
     const [glb, g] = await baja("#glb");
     assert.equal(glb, `BySP-${E.ids[0]}-sistemas.glb`);
     assert.equal(g.toString("latin1", 0, 4), "glTF");
     assert.equal(g.readUInt32LE(8), g.length);
     JSON.parse(g.subarray(20, 20 + g.readUInt32LE(12)));
-    // Móvil, sin desbordes. Un estudio de forma en el enlace abre el primero.
+    // Catálogo de equipos por separado.
+    await p.goto(url + "componentes.html");
+    for (const ref of R.refs) {
+      await p.click(`[data-ref=${ref}]`);
+      await p.waitForFunction((t) => document.querySelector("#title").textContent === t, E.catalogo[ref].nombre);
+      assert(await p.locator("#mount li").count());
+      assert(await p.locator("#unmount li").count());
+    }
+    await p.click("[data-ref=AT2321]");
+    const unido = await huella(p);
+    await p.click("[data-modo=despiece]");
+    assert.notEqual(await huella(p), unido);
+    assert(await p.locator("#tests tr").count() > 10);
+    assert.equal((await baja("#stl"))[0], "BySP-AT2321-volumen.stl");
+    assert.equal((await baja("#glb"))[1].toString("latin1", 0, 4), "glTF");
+    // Sensores: calibración con el archivo de ejemplo, errores y descargas.
+    await p.goto(url + "sensores.html");
+    const [, ejemplo] = await baja("#template");
+    await p.setInputFiles("#file", { name: "banco.csv", mimeType: "text/csv", buffer: ejemplo });
+    await p.waitForSelector("#output:not([hidden])");
+    assert.match(await p.textContent("#status"), /^banco\.csv · 3600 muestras/);
+    const [, cal] = await baja("#saveCal");
+    assert.equal(JSON.parse(cal).formato, "bysp-imu-cal-1");
+    await p.setInputFiles("#file", { name: "mal.csv", mimeType: "text/csv", buffer: Buffer.from("a,b\n1,2") });
+    await p.waitForFunction(() => /No se pudo calibrar/.test(document.querySelector("#status").textContent));
+    assert(await p.locator("#output").isHidden());
+    await p.click("#demo");
+    assert.match(await p.textContent("#status"), /sintéticos/);
+    const cubo = (await baja("#cube"))[1];
+    assert.equal(cubo.length, 84 + 50 * cubo.readUInt32LE(80));
+    for (const b of ["#netCsv", "#hwFile"]) assert((await baja(b))[1].length > 100);
+    const kHz = await p.textContent("#accelOut");
+    await p.fill("#accel-viga", "3");
+    assert.notEqual(await p.textContent("#accelOut"), kHz);
+    assert.equal(JSON.parse((await baja("#saveDesign"))[1]).estado, "ESTIMACIÓN");
+    await p.fill("#accel-viga", "0");
+    assert(await p.locator("#saveDesign").isDisabled());
+    // Móvil, sin desbordes. Un código desconocido abre el primero.
     const m = await nueva({ ...pw.devices["Pixel 7"] });
-    await m.goto(url + "sistemas.html#D18");
+    await m.goto(url + "sistemas.html#ZZ");
     await listo(m, "O1");
     assert(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "desborde");
+    for (const h of ["componentes.html", "sensores.html"]) {
+      await m.goto(url + h);
+      await m.waitForTimeout(300);
+      assert(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "desborde en " + h);
+    }
     // Enlaces desde la portada.
     await m.goto(url);
-    assert.equal(await m.locator('a[href="./sistemas.html"]').count(), 1);
+    for (const h of ["sistemas", "componentes", "sensores"]) assert.equal(await m.locator(`a[href="./${h}.html"]`).count(), 1);
     assert.deepEqual(errores, []);
-    console.log("Página de sistemas: 17 modelos, modos, fichas y descargas");
+    console.log("Página de sistemas: 19 modelos, modos, fichas y descargas");
   } catch (e) {
     console.error(e, errores);
     process.exitCode = 1;

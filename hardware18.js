@@ -19,7 +19,7 @@ const Supply18 = (() => {
       "Plantilla de costillas y tapa de acceso",
       "Grupo eléctrico de avión, ESC y servos",
       "PX4 · avión",
-      "El concepto carece de una instalación motriz dimensionada.",
+      "El centro de masas queda atrasado y pide lastre en el morro.",
     ],
     DF: [
       "Galga del conducto y tapa exterior",
@@ -32,6 +32,20 @@ const Supply18 = (() => {
       "Motor, hélice de fabricante, ESC y servos",
       "PX4 · avión",
       "La cola en V y el centro de gravedad requieren verificación.",
+    ],
+    D18: [
+      "Plantillas de contorno, tapa de acceso y carenados de motor",
+      "Dos motores con hélice de fabricante, dos ESC y servos",
+      "ArduPilot · avión con elevones",
+      "Falta medir el centro de masas y el empuje instalado.",
+      ap,
+    ],
+    L19: [
+      "Plantillas de costillas y tapa de acceso",
+      "Motor, hélice de fabricante, ESC y servos",
+      "ArduPilot · avión con cola en V",
+      "Falta medir el centro de masas y la velocidad de pérdida.",
+      ap,
     ],
     VTOL: [
       "Guías de cable y tapas de góndola",
@@ -108,13 +122,6 @@ const Supply18 = (() => {
         8: "Revisar proximidad de discos y carga térmica conjunta.",
       }[n],
     ];
-  for (const id of ["D18", "L19"])
-    profiles[id] = [
-      "Sin piezas funcionales liberadas",
-      "Sin lista de compra",
-      "Sin integración",
-      "Estudio de forma excluido de motorización y guiado.",
-    ];
   function gap(n, span, prop) {
     if (
       ![3, 4, 6, 8].includes(n) ||
@@ -149,8 +156,7 @@ const Supply18 = (() => {
       ["Control a evaluar", brain],
       ["Pendiente", limit],
     ];
-    if (!["D18", "L19"].includes(id))
-      out.push(...common, ["Documentación", url]);
+    out.push(...common, ["Documentación", url]);
     return out;
   }
   // User-entered ranges from the equipment datasheets, on separate DC rails.

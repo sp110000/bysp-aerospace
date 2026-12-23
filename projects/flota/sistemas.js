@@ -1,6 +1,6 @@
-// Arquitectura de sistemas de las 17 plataformas con motorización prevista.
+// Arquitectura de sistemas de las 19 plataformas.
 // Define qué lleva cada una y qué falta. Los equipos, el tamaño y el cálculo
-// están en equipos.js. D18 y L19 son estudios de forma y quedan fuera.
+// están en equipos.js.
 (function (root) {
   const maqueta =
     "El tamaño y los equipos son una propuesta calculada, sin banco ni vuelo.";
@@ -88,6 +88,24 @@
       "ArduPilot Plane, cola en V. " + h7,
       aire,
       "Falta la estructura interna del ala. " + maqueta,
+    ),
+    D18: f(
+      2,
+      2,
+      "Dos motores tractores con hélice de 10 pulgadas",
+      "Dos elevones y empuje diferencial",
+      "ArduPilot Plane, ala delta. " + h7,
+      aire,
+      "Falta comprobar el margen estático en simulación. " + maqueta,
+    ),
+    L19: f(
+      1,
+      4,
+      "Un motor tractor en el morro con hélice de 10 pulgadas",
+      "Dos alerones y dos timones en V",
+      "ArduPilot Plane, cola en V. " + h7,
+      aire,
+      "La carga alar es alta y pide una velocidad mayor. " + maqueta,
     ),
     VTOL: f(
       5,

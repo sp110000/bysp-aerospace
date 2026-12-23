@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Motores y equipos · BySP Aerospace</title>
+  <link rel="icon" href="bysp-delta.svg" />
+  <link rel="stylesheet" href="ficha.css?v=2400" />
+  <main>
+    <header><a href="./">◀ BySP Aerospace</a><b>Colombia</b></header>
+    <p class="enlaces"><a href="sistemas.html">Aeronaves equipadas</a><a href="sensores.html">Sensores BySP</a></p>
+    <article>
+      <section class="fijo">
+        <small id="group"></small>
+        <h1 id="title">Cargando</h1>
+        <nav id="modes"></nav>
+        <canvas role="img" aria-label="Vista 3D del equipo"></canvas>
+        <nav>
+          <button id="home">↺ Vista</button
+          ><button id="in" aria-label="Acercar">+</button
+          ><button id="out" aria-label="Alejar">−</button
+          ><label
+            >Corte
+            <input id="cut" type="range" min="5" max="100" value="100" /></label
+          ><span id="label" role="status"></span>
+        </nav>
+        <ul id="pieces"></ul>
+        <p>El interior es ilustrativo. Las medidas exteriores salen de la ficha indicada.</p>
+      </section>
+      <section>
+        <small>CATÁLOGO</small>
+        <h2 id="count"></h2>
+        <div id="parts" class="corto"></div>
+      </section>
+    </article>
+    <section>
+      <small>FICHA</small>
+      <h2 id="sheet"></h2>
+      <p id="data"></p>
+      <p id="note"></p>
+      <p id="uses"></p>
+      <div class="acciones">
+        <button id="glb">↓ Modelo 3D · GLB</button
+        ><button id="stl">↓ Volumen · STL</button>
+      </div>
+      <div class="dos">
+        <div>
+          <h3>Armar</h3>
+          <ol id="mount"></ol>
+        </div>
+        <div>
+          <h3>Desarmar</h3>
+          <ol id="unmount"></ol>
+        </div>
+      </div>
+      <h3>Conectar</h3>
+      <div class="table"><table id="pins"></table></div>
+      <div id="bench" hidden>
+        <h3>Ensayo publicado por el fabricante, con 4S</h3>
+        <div class="table"><table id="tests"></table></div>
+      </div>
+    </section>
+  </main>
+  <script src="earcut.min.js?v=800"></script>
+  <script src="model.js?v=2400"></script>
+  <script src="aero.js?v=2400"></script>
+  <script src="export.js?v=2200"></script>
+  <script src="view.js?v=2300"></script>
+  <script src="flight-view.js?v=2300"></script>
+  <script src="core/componentes.js?v=2400"></script>
+  <script src="projects/flota/cascos.js?v=2400"></script>
+  <script src="projects/flota/equipos.js?v=2400"></script>
+  <script src="projects/componentes/registro.js?v=2400"></script>
+  <script src="componentes-ui.js?v=2400"></script>
+</html>

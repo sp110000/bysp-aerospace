@@ -13,10 +13,13 @@ projects/c19/registro.js   definición maestra del C19
         └── tools/interferencias_c19.py    booleanas del ensamble
 core/paquete.js    reabre el ZIP y lo contrasta con el inventario
 core/madurez.js    escala M0–M8 con evidencia
-projects/flota/equipos.js      catálogo, colocación y cálculo de 17 modelos
+projects/flota/equipos.js      catálogo, colocación y cálculo de 19 modelos
         ├── tools/cascos_flota.py ──► cascos.js y cascos/*.bin, con control de choques
         ├── core/componentes.js        geometría de los equipos
         └── projects/flota/conjunto.js ──► sistemas.html
+projects/flota/montaje.js      armado y conexiones, derivados de equipos.js
+projects/componentes/registro.js ──► componentes.html
+core/imu.js, core/mems.js, projects/sensores/registro.js ──► sensores.html
 master.js          registro de los 19 conceptos (pendiente de migrar)
 ```
 

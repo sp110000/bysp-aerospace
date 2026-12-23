@@ -1,7 +1,17 @@
 # Cambios
 
+## Armado, conexiones y sensores propios · 2026-12-23
+- Retiradas a petición del responsable la exclusión de D18 y L19 y el alcance de montaje en seco. Ambas aeronaves reciben motores, energía, electrónica y mandos.
+- `sistemas.html`: armado y desarmado paso a paso en 3D, esquema de conexiones y tabla de cables por aeronave, con CSV.
+- `componentes.html`: 31 equipos por separado, con despiece, armado, desarmado, conexiones, ensayo del fabricante y descarga.
+- `sensores.html`: programa de giroscopio, acelerómetro e IMU BySP. Calibración con registros CSV, ruido de Allan, placa con chip comercial, cubo de calibración, trama de datos y primer cálculo MEMS.
+- Cada bandeja reserva 20 × 20 mm y el puerto SPI3 para la IMU propia.
+- Las salidas respetan los grupos de frecuencia de la H743-WING. Antes VTOL, TW e Y3 mezclaban motores de sustentación y servos.
+- Hallazgo nuevo: con más de 90 A o más de dos variadores hace falta una placa de distribución aparte.
+- C19: pasos de motores, electrónica, primera energía y desarmado.
+
 ## Equipos y fuselajes de la flota · 2026-12-23
-- `sistemas.html`: motores, hélices, baterías, electrónica, sensores y mandos de 17 aeronaves en 3D, con ficha por equipo, cálculo, salidas propuestas de ArduPilot, GLB y CSV. Todo es ESTIMACIÓN.
+- `sistemas.html`: motores, hélices, baterías, electrónica, sensores y mandos de la flota en 3D, con ficha por equipo, cálculo, salidas propuestas de ArduPilot, GLB y CSV. Todo es ESTIMACIÓN.
 - `projects/flota/equipos.js`: catálogo con fuente por dato, tamaño real propuesto, colocación y cálculo. `core/componentes.js`: geometría de cada equipo.
 - `tools/cascos_flota.py`: casco hueco, tapa y superficies móviles. Comprueba con sólidos que los equipos quedan dentro, no chocan y las hélices giran libres.
 - Los fuselajes de `modules17/` salen de las superficies exactas de `aero.js`. Desaparece el escalonado.

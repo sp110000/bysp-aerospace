@@ -343,6 +343,21 @@
         },
       ];
     },
+    imu({ medidas: [w, d, h] }) {
+      return [
+        {
+          color: C.estimado,
+          f: extrude(rect(w, d, 0, 0, 1), 1.6, [
+            disk(1.1, -w / 2 + 2.6, -d / 2 + 2.6, 12),
+            disk(1.1, w / 2 - 2.6, -d / 2 + 2.6, 12),
+            disk(1.1, w / 2 - 2.6, d / 2 - 2.6, 12),
+            disk(1.1, -w / 2 + 2.6, d / 2 - 2.6, 12),
+          ]),
+        },
+        { color: C.negro, f: caja(0, 0, 1.6, 2.5, 3, 0.91) },
+        { color: C.blanco, f: caja(0, d / 2 - 3.2, 1.6, 9.6, 4.4, h - 1.6) },
+      ];
+    },
     captador({ medidas: [w, d, h] }) {
       return [
         { color: C.estimado, f: caja(0, 0, 0, w, d, h * 0.4) },

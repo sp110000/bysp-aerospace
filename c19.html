@@ -36,7 +36,7 @@
           desmontable y adaptador inferior para presentar la cámara.
         </p>
         <p class="alert">
-          Solo montaje en seco. Sin validación de vuelo. Los aros marcan el
+          Sin ensayos de vuelo registrados. Los aros marcan el
           barrido nominal. La cámara es provisional. Faltan cableado, retención,
           medidas y pruebas físicas.
         </p>
@@ -52,8 +52,12 @@
         </p>
         <p id="check" role="status"></p>
         <details>
-          <summary>Montaje sin energía ni hélices</summary>
+          <summary>Armar</summary>
           <ol id="steps"></ol>
+        </details>
+        <details>
+          <summary>Desarmar</summary>
+          <ol id="unsteps"></ol>
         </details>
         <details>
           <summary>Presupuesto en COP · <span id="cost"></span></summary>
@@ -128,10 +132,10 @@
   <script src="core/paquete.js?v=2200"></script>
   <script src="core/madurez.js?v=2210"></script>
   <script src="core/acabado.js?v=2300"></script>
-  <script src="projects/c19/registro.js?v=2310"></script>
+  <script src="projects/c19/registro.js?v=2400"></script>
   <script src="c19-skin.js?v=2310"></script>
-  <script src="projects/c19/sistemas.js?v=2310"></script>
-  <script src="c19.js?v=2310"></script>
+  <script src="projects/c19/sistemas.js?v=2400"></script>
+  <script src="c19.js?v=2400"></script>
   <script>
     const q = (id) => document.getElementById(id),
       R = RegistroC19,
@@ -352,6 +356,7 @@
     for (const [id, rows] of [
       ["buy", d.hardware.map(([a, n, b]) => n + " × " + a + " · " + b)],
       ["steps", d.steps],
+      ["unsteps", d.desarme],
     ])
       for (const text of rows) {
         const li = document.createElement("li");

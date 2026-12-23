@@ -7,7 +7,6 @@ const { BSP: B } = require("../model"),
   Skin = require("../c19-skin"),
   { flota, filas } = require("../projects/flota/sistemas"),
   Aero = require("../aero"),
-  Supply = require("../hardware18"),
   C19 = require("../c19");
 const { d, sistemas: r } = C19(B, O, Skin, R);
 const cerca = (a, b, tol, m) =>
@@ -64,20 +63,15 @@ assert.equal(+limite[1], S.datos.xt60.instantanea);
 const v = R.con({ brazo: 12 }),
   r2 = C19(B, O, Skin, v).sistemas;
 assert(r2.brazo.flecha < r.brazo.flecha / 1.5 && r2.vacia > r.vacia);
-// Flota completa, sin motorizar los estudios de forma.
+// Flota completa.
 assert.deepEqual(
   Object.keys(flota).sort(),
   Aero.catalog
     .map((x) => x[0])
-    .filter((x) => !Aero.isStudy(x))
     .sort(),
 );
 for (const [id, s] of Object.entries(flota)) {
   assert.equal(s.salidas, s.motores + s.servos, id);
   assert.equal(filas(id).length, 6, id);
 }
-for (const id of ["D18", "L19"]) {
-  assert.deepEqual(filas(id), []);
-  assert.match(Supply.profiles[id][3], /excluido/);
-}
-console.log("Sistemas: C19 calculado y 17 arquitecturas");
+console.log("Sistemas: C19 calculado y 19 arquitecturas");

@@ -257,7 +257,7 @@
     g.fillText("BySP Aerospace", 42, 66);
     g.font = "25px Arial";
     g.fillText(
-      "ESTUDIOS DE FORMA     /     " + finishes[color][0].toUpperCase(),
+      "COMPARACIÓN DE SILUETAS     /     " + finishes[color][0].toUpperCase(),
       1170,
       62,
     );
@@ -323,13 +323,9 @@
     $("modelName").textContent = title;
     $("modelText").textContent = "Cargando geometría…";
     $("modelCategory").textContent = code + "  /  " + category;
-    const study = Aero.isStudy(code);
-    $("physical12").hidden = study;
-    $("study13").hidden = !study;
-    document.querySelector('[data-angle="flow"]').hidden = study;
-    $("metrics12").textContent = study
-      ? "Comparar siluetas →"
-      : "Ficha de ingeniería →";
+    const compara = Aero.comparable(code);
+    $("study13").hidden = !compara;
+    $("metrics12").textContent = "Ficha de ingeniería →";
     $("work11").textContent = "Ver piezas en Estudio →";
     for (const b of shelf.children) {
       const on = b.dataset.code === code;
@@ -343,7 +339,7 @@
     }
     try {
       await Master.load(code);
-      if (study && document.body.dataset.screen === "ingenieria")
+      if (compara && document.body.dataset.screen === "ingenieria")
         await Master.load(code === "D18" ? "L19" : "D18");
       if (ticket !== request19) return;
       applyColor();
@@ -361,14 +357,14 @@
       $("export13").disabled =
         false;
 
-    if (document.body.dataset.screen === "ingenieria")
-      study
-        ? studySheet()
-        : openEngineering(
-            code,
-            model,
-            types[code] ? Master.find(code, db) : "static",
-          );
+    if (document.body.dataset.screen === "ingenieria") {
+      if (compara) studySheet();
+      openEngineering(
+        code,
+        model,
+        types[code] ? Master.find(code, db) : "static",
+      );
+    }
     setAngle("3d");
     try {
       localStorage.setItem("bsp.fleet11", code);
@@ -425,11 +421,6 @@
   }
   for (const category of new Set(catalog.map((r) => r[2])))
     group.add(new Option(category, category));
-  const latest = Array.from(group.options).find(
-    (el) => el.value === "Estudios de forma",
-  );
-  latest.textContent = "Nuevos · D18 y L19";
-  group.insertBefore(latest, group.options[1]);
   group.onchange = () => {
     rebuild();
     window.scrollTo(0, 0);

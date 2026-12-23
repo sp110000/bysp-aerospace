@@ -1,4 +1,4 @@
-// Equipos de las 17 plataformas motorizadas: selección, colocación y cuentas.
+// Equipos de las 19 plataformas motorizadas: selección, colocación y cuentas.
 //
 // El tamaño real propuesto sale de la silueta de aero.js y de una hélice o un
 // rotor comercial: escala = radio comercial / radio dibujado. Es un diseño
@@ -159,6 +159,9 @@
       nota: "Incluido con el sensor. Medida y masa sin publicar.",
     }),
     SERVO: c("Controles", "Servo EMAX ES08MA II", "servo", [11.5, 23, 24], 12, ven, F.servo),
+    IMU1: c("Sensores", "Espacio para IMU BySP", "imu", [20, 20, 6], 4, est, null, {
+      nota: "Reservado para la placa propia. Hasta tenerla se usan las dos unidades inerciales de la controladora.",
+    }),
     RPM: c("Sensores", "Captador de revoluciones", "captador", [12, 16, 8], 4, est),
     ANG: c("Sensores", "Sensor magnético de ángulo", "captador", [16, 16, 8], 5, est),
     ALETA: c("Controles", "Aleta de chorro", "aleta", [180, 36, 4], 12, est),
@@ -231,6 +234,7 @@
       tipo: "ala",
       empuje: ["EDF", 2],
       esc: ["ESC100", 2],
+      anchoMax: 126,
       bateria: "B6S50",
       // [ala, u0, u1, t0, función izquierda, función derecha]
       mandos: [[1, 0.42, 0.8, 0.72, "Elevón", 77, 78]],
@@ -308,6 +312,37 @@
       puestos: [{ x: 0, y: -93, z: 0, eje: adelante, giro: 1 }],
       pitotAla: 0.62,
       hallazgos: [],
+    },
+    D18: {
+      k: mm(10) / 28,
+      motivo: "hélices de 10 pulgadas en los rotores dibujados",
+      tipo: "ala",
+      empuje: ["AT2321 10×4,7", 2],
+      motor: "AT2321",
+      helice: "H10",
+      esc: ["ESC40", 2],
+      bateria: "B4S52",
+      mandos: [[0, 0.3, 0.74, 0.72, "Elevón", 77, 78]],
+      puestos: dos((s) => [{ x: s * 61, y: -40, z: 5, eje: adelante, giro: s }]),
+      capotas: dos((s) => [{ a: [s * 61, -36, 5], b: [s * 61, 0, 5] }]),
+      hallazgos: [],
+    },
+    L19: {
+      k: 4.4,
+      motivo: "envergadura de unos 0,8 m para alojar la batería y la electrónica",
+      tipo: "ala",
+      empuje: ["AT2321 10×4,7", 1],
+      motor: "AT2321",
+      helice: "H10",
+      esc: ["ESC40", 1],
+      bateria: "B4S52",
+      mandos: [
+        [0, 0.5, 0.88, 0.72, "Alerón", 4, 4],
+        [1, 0.3, 0.88, 0.66, "Timón en V", 79, 80],
+      ],
+      puestos: [{ x: 0, y: -150, z: 0, eje: adelante, giro: 1 }],
+      pitotAla: 0.7,
+      hallazgos: ["La silueta no dibujaba propulsión. Se propone un motor eléctrico en el morro."],
     },
     VTOL: {
       k: mm(10) / 36,
@@ -462,7 +497,8 @@
       discos: 1,
       bateria: "B6S50",
       esc: ["ESC100", 2],
-      bandeja: { y: -31, z: -5, ancho: 190 },
+      bandeja: { y: -31.8, z: -5, ancho: 190 },
+      imuDetras: true,
       bateriaZ: -8.4,
       mandos: [],
       centro: -4,
@@ -709,19 +745,22 @@
     const semi = (z) => (w * k - pared) * sqrt(max(0, 1 - ((z - z0 * k) / (h * k - pared)) ** 2));
     const electronica = [
       "GNSS",
+      ...(m.imuDetras ? [] : ["IMU1"]),
       "RX",
       ...(m.mandos.length && id !== "DF" ? ["ASPD"] : []),
       "FC",
       ...Array(m.esc[1]).fill(m.esc[0]),
+      ...(m.imuDetras ? ["IMU1"] : []),
     ];
-    const ancho = min(2 * semi(zt + 18) - 4, 2 * semi(zt) - 2, m.bandeja?.ancho ?? 150),
+    const ancho = min(2 * semi(zt + 18) - 4, 2 * semi(zt) - 2, m.bandeja?.ancho ?? m.anchoMax ?? 150),
       renglones = [];
     for (const ref of electronica) {
       const [cw, cd] = catalogo[ref].medidas,
         real = ref === "RX" ? cw + 14 : cw + 4,
         fondo = ref === "RX" ? 62 : cd;
-      let r = renglones.at(-1);
-      if (!r || r.ancho + real > ancho) renglones.push((r = { ancho: 0, fondo: 0, items: [] }));
+      // El primer renglón con hueco, sin estirarlo.
+      let r = renglones.find((r) => r.ancho + real <= ancho && (r.fondo >= fondo || r === renglones.at(-1)));
+      if (!r) renglones.push((r = { ancho: 0, fondo: 0, items: [] }));
       r.items.push({ ref, x: r.ancho + (ref === "RX" ? cw / 2 + 2 : real / 2) });
       r.ancho += real;
       r.fondo = max(r.fondo, fondo);
@@ -895,6 +934,13 @@
         `Los equipos no llegan a equilibrar: el centro de masas queda ${Math.round(Math.abs(cg - objetivo))} mm ${cg > objetivo ? "detrás" : "delante"} del objetivo.${lastre > 0 ? ` Harían falta unos ${Math.round(lastre)} g de lastre en el morro.` : ""}`,
       );
     }
+    // La placa de potencia de la controladora admite 90 A y dos variadores.
+    const amperios = m.empuje
+        ? m.empuje[1] * (ensayo[m.empuje[0]]?.at(-1)[3] ?? 70) + (id === "VTOL" ? ensayo["AT2312 8×6"].at(-1)[3] : 0)
+        : id === "OR" ? 40 : 100 * m.esc[1],
+      porPlaca = amperios <= 90 && m.esc[1] <= 2;
+    if (!porPlaca)
+      hallazgos.push(`La potencia no puede pasar por la controladora, que admite 90 A continuos y dos variadores. Hace falta una placa de distribución con medida de corriente, por elegir.`);
     // Brújula junto a la potencia: dato geométrico, no una medida magnética.
     const g = lista.find((e) => e.ref === "GNSS"),
       cerca = min(...lista.filter((e) => /^(ESC|B\d)/.test(e.ref)).map((e) => hypot(e.x - g.x, e.y - g.y, e.z - g.z)));
@@ -915,6 +961,10 @@
       objetivo,
       relacion,
       minutos,
+      amperios,
+      porPlaca,
+      bateria: m.bateria,
+      esc: m.esc,
       ala: a,
       resultados: res,
       hallazgos,
@@ -929,6 +979,13 @@
     if (e.giro[0] === -90) return e.y + h / 2;
     return e.y;
   }
+  // Las salidas de la H743-WING comparten frecuencia por grupos: 1-2, 3-6, 7-10,
+  // 11-12 y 13. Los motores de sustentación no se mezclan con servos en un grupo.
+  const grupoSalida = (n) => [2, 6, 10, 12, 13].findIndex((x) => n <= x);
+  const numera = (o, deMotor, separa) => {
+    const inicio = separa && deMotor < o.length ? [2, 6, 10, 12, 13].find((x) => x >= deMotor) + 1 : deMotor + 1;
+    return o.map(([n, f], i) => [i < deMotor ? i + 1 : inicio + i - deMotor, n, f]);
+  };
   // Salidas de la controladora con la función de ArduPilot, si existe.
   function salidas(id, m, lista) {
     if (m.salidasPropias) return m.salidasPropias.map(([n, f], i) => [i + 1, n, f]);
@@ -938,8 +995,8 @@
     if (id === "CX") o.push(["Variador del rotor superior", null], ["Variador del rotor inferior", null]);
     (m.puestos ?? []).forEach((p, i) => {
       let fn = null;
-      if (id === "TS" || id === "TR") fn = p.x > 0 ? 73 : 74;
-      else if (id === "AV" || id === "AF") fn = 70;
+      if (["TS", "TR", "D18"].includes(id)) fn = p.x > 0 ? 73 : 74;
+      else if (["AV", "AF", "L19"].includes(id)) fn = 70;
       else if (p.motor) fn = 32 + p.motor;
       const lado = Math.abs(p.x) < 1 ? "" : p.x > 0 ? " izquierdo" : " derecho",
         largo = Math.abs(p.y) < 1 || !p.motor ? "" : p.y < 0 ? " delantero" : " trasero",
@@ -948,12 +1005,13 @@
     });
     if (m.puestos?.[0].motor) o.sort((a, b) => a[1] - b[1]);
     if (id === "O1") o.push(["Ventilador izquierdo", 73], ["Ventilador derecho", 74]);
+    const deMotor = o.length;
     if (id === "VTOL") o.push(["Motor de crucero", 70]);
     for (const e of lista) if (e.ref === "SERVO") o.push([e.nombre, estandar ? (e.funcion ?? null) : null]);
-    return o.map(([n, f], i) => [i + 1, n, f]);
+    return numera(o, deMotor, m.tipo === "sustentacion");
   }
   const ids = Object.keys(modelos);
-  const api = { ids, modelos, catalogo, ensayo, hipotesis, fuentes: F, calcular, forma, movil, interpola, radio: radioFuselaje };
+  const api = { ids, modelos, catalogo, ensayo, hipotesis, fuentes: F, grupoSalida, calcular, forma, movil, interpola, radio: radioFuselaje };
   if (nodo) module.exports = api;
   else root.EquiposFlota = api;
 })(typeof window === "undefined" ? globalThis : window);

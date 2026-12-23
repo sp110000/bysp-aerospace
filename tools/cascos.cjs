@@ -1,4 +1,4 @@
-// Datos de los 17 modelos motorizados para tools/cascos_flota.py.
+// Datos de los 19 modelos motorizados para tools/cascos_flota.py.
 // Superficies en unidades de aero.js y equipos ya colocados en milímetros.
 const Aero = require("../aero"),
   E = require("../projects/flota/equipos"),

@@ -204,7 +204,7 @@ function partsWorkspace() {
     delete supply.dataset.project;
     sourcing18(id);
     document.getElementById("staticNotice").textContent =
-      "Ajuste paramétrico de forma y bandeja · Ensamble inerte sin validación física para " +
+      "Ajuste paramétrico de forma y bandeja · Conjunto impreso a escala, sin validación física, para " +
       id +
       ".";
     el("Status").textContent = "Cargando piezas…";

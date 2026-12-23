@@ -1,7 +1,6 @@
 function sourcing18(id, project) {
   const root = document.getElementById("supply18"),
     q = (s) => root.querySelector(s);
-  const limited = Aero.isStudy(id);
   const n = { Y3: 3, X4: 4, X6: 6, X8: 8 }[id];
   const items = Supply18.rows(id);
   root.innerHTML = `<div class="h18bar"><strong>Fabricación y compras</strong><span>Sin validar en banco</span><button id="bom18">↓ Matriz · 19 modelos</button></div>
@@ -9,10 +8,7 @@ function sourcing18(id, project) {
    .slice(0, 4)
    .map(([a, b]) => "<div><b>" + a + "</b>" + b + "</div>")
    .join("")}</div>
- ${
-   limited
-     ? ""
-     : `<details id="systems18"><summary>Motores, energía, electrónica y mandos</summary><p><a href="./sistemas.html#${id}"><strong>Ver los equipos en 3D y su cálculo ↗</strong></a></p>${SistemasFlota.filas(
+ <details id="systems18"><summary>Motores, energía, electrónica y mandos</summary><p><a href="./sistemas.html#${id}"><strong>Ver los equipos en 3D y su cálculo ↗</strong></a></p>${SistemasFlota.filas(
          id,
        )
          .map(([a, b]) => "<p><strong>" + a + "</strong> · " + b + "</p>")
@@ -35,8 +31,7 @@ function sourcing18(id, project) {
  <details><summary>Analizar registro de banco · MAVLink</summary>
  <p>Archivo local .tlog o flujo binario MAVLink 1/2 de hasta 32 MiB. Solo lectura. El registro no acredita identidad del equipo ni aptitud de vuelo.</p>
  <input aria-label="Registro MAVLink" id="log18" type="file" accept=".tlog,.mavlink,.bin"><div role="status" id="report18"></div>
- <a href="https://mavlink.io/en/messages/common.html">Mensajes compatibles ↗</a></details>`
- }
+ <a href="https://mavlink.io/en/messages/common.html">Mensajes compatibles ↗</a></details>
  `;
   q("#bom18").onclick = () => {
     const csv = [
@@ -63,7 +58,6 @@ function sourcing18(id, project) {
       ),
     );
   };
-  if (limited) return;
   const form = document.createElement("details");
   const ranges = [
     ["pack", "Batería en carga de trabajo y a plena carga"],
