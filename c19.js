@@ -250,6 +250,11 @@ Cóndor rojo de ${mm(Z.emblema[0])} a ${mm(Z.emblema[1])}. Rótulo BySP AEROSPAC
 01 y 04 grafito · 02 blanco con banda roja · 03 acero satinado · 06 y 07 rojo
 Colores de pantalla: acero ${A.color.acero}, blanco ${A.color.blanco}, grafito ${A.color.grafito}, rojo ${A.color.rojo}, bandera #ffcd00 #003893 #ce1126. Falta elegir pinturas y comprobar su adherencia. Prototipo mecánico sin validación de vuelo.`;
   }
+  const S =
+      typeof SistemasC19 === "undefined"
+        ? require("./projects/c19/sistemas")
+        : SistemasC19,
+    sistemas = S.calcular(R, d);
   const beds = O.pack(p, d);
   function bundle() {
     const extra = {
@@ -270,6 +275,7 @@ Antes de cualquier vuelo faltan pruebas de resistencia y vibraciones, balance, c
         d,
       ),
       "Acabado.txt": guia(),
+      "Sistemas.txt": S.informe(R, sistemas),
     };
     return O.bundle(
       p,
@@ -311,6 +317,17 @@ Antes de cualquier vuelo faltan pruebas de resistencia y vibraciones, balance, c
     ensamble: true,
     compras: true,
   };
-  return { p, d, beds, bundle, shopping, total, csv, esperado, registro: R };
+  return {
+    p,
+    d,
+    sistemas,
+    beds,
+    bundle,
+    shopping,
+    total,
+    csv,
+    esperado,
+    registro: R,
+  };
 }
 if (typeof module === "object") module.exports = civilQuad;

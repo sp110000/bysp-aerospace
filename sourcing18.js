@@ -12,12 +12,17 @@ function sourcing18(id, project) {
  ${
    limited
      ? ""
-     : `<details><summary>Electrónica, energía y fabricación local</summary>${items
-         .slice(4, -1)
+     : `<details id="systems18"><summary>Arquitectura de sistemas · sin dimensionar</summary>${SistemasFlota.filas(
+         id,
+       )
          .map(([a, b]) => "<p><strong>" + a + "</strong> · " + b + "</p>")
-         .join(
-           "",
-         )}<a href="${items.at(-1)[1]}" target="_blank" rel="noopener">Consultar familias de autopiloto ↗</a> · <a href="https://help.prusa3d.com/es/article/petg_2059" target="_blank" rel="noopener">PETG para soportes de prueba ↗</a></details>
+         .join("")}</details>
+ <details><summary>Electrónica, energía y fabricación local</summary>${items
+   .slice(4, -1)
+   .map(([a, b]) => "<p><strong>" + a + "</strong> · " + b + "</p>")
+   .join(
+     "",
+   )}<a href="${items.at(-1)[1]}" target="_blank" rel="noopener">Consultar familias de autopiloto ↗</a> · <a href="https://help.prusa3d.com/es/article/petg_2059" target="_blank" rel="noopener">PETG para soportes de prueba ↗</a></details>
  ${
    id === "X4"
      ? `<details><summary>Referencia comercial · Holybro X500 V2 · 500 mm</summary>
@@ -37,7 +42,10 @@ function sourcing18(id, project) {
     const csv = [
       ["Código", "Modelo", "Decisión", "Detalle"],
       ...Aero.catalog.flatMap(([code, title]) =>
-        Supply18.rows(code).map((row) => [code, title, ...row]),
+        [
+          ...Supply18.rows(code),
+          ...SistemasFlota.filas(code).map(([a, b]) => ["Sistemas · " + a, b]),
+        ].map((row) => [code, title, ...row]),
       ),
     ];
     download(

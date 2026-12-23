@@ -5,7 +5,8 @@ Empieza por NEXT_SESSION.md. Trabaja desde la punta actual de main. La base hist
 1. Revisa el estado de Git y ejecuta `node pruebas.cjs --e2e`. Para guardar el paquete usa `node c19.test.cjs /tmp/BySP-C19-D.zip`. El ZIP es un artefacto generado.
 2. La revisión D mantiene 7 referencias, 13 piezas y 2 camas. Los datos se editan en `projects/c19/registro.js`. La cubierta se regenera con `python build_c19.py` y se comprueba con `--check` y `python tools/interferencias_c19.py`. Los STEP se regeneran con `python tools/cad_c19.py` y se comprueban con `--check` y `--variante`. Dependencias en `tools/requirements.txt`.
 3. No imprimas la cubierta de la revisión B: choca con las tuercas de las uniones interiores.
-4. Conserva el alcance de montaje en seco. El C19 es un cuadricóptero civil. La cámara es provisional, el GNSS carece de alojamiento y quedan por verificar cableado, antenas, retención y medidas físicas. Los precios son una instantánea del 22 de diciembre de 2026. No hay evidencia de ensayos de vuelo.
+4. Los sistemas del C19 están en `projects/c19/sistemas.js` y los de la flota en `projects/flota/sistemas.js`. Son estimaciones de escritorio.
+5. Conserva el alcance de montaje en seco. El C19 es un cuadricóptero civil. La cámara es provisional, el GNSS carece de alojamiento y quedan por verificar cableado, antenas, retención y medidas físicas. Los precios son una instantánea del 22 de diciembre de 2026. No hay evidencia de ensayos de vuelo.
 
 ---
 

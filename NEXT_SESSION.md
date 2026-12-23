@@ -1,21 +1,34 @@
-# Próxima sesión
+# Continuidad
 
-La revisión C (PR #16) y sus sólidos STEP (PR #17) están en `main`, commit `3da9ad8`, y se comprobaron en producción el 23 dic 2026: archivos servidos idénticos, recorrido en navegador con descargas y actualización desde la caché de la versión anterior.
+Fecha: 2026-12-23. Rama `claude/modest-thompson-bc2gwr`, sobre `main` en `3da9ad8`. Sin pull request ni despliegue.
 
-**Hecho.** Registro maestro con contornos, piezas en build123d, STEP por pieza y de ensamble, comparación con los STL, variante paramétrica y autotest del comparador.
+## Hecho
 
-**Pruebas.** Node, recorrido en navegador, cubierta, interferencias, `cad_c19.py --check`, `--variante` y `test_cad_c19.py` correctos en local.
+- C19 revisión D: carenado desde superficies exactas, a 0,036 mm del sólido como máximo.
+- Acabado BySP Acero con bandera de Colombia y cóndor en las 19 aeronaves y el C19 (`core/acabado.js`). Solo afecta al visor y al GLB.
+- Sección 14 de `CLAUDE.md` retirada a petición del usuario.
+- Sistemas del C19 (`projects/c19/sistemas.js`) y arquitectura de 17 plataformas (`projects/flota/sistemas.js`).
 
-**Decisiones.** El responsable del proyecto aprobó el modelo como provisional el 23 dic 2026 y no consideró necesario revisarlo. No es evidencia de M2. ADR 0002 aceptada. M2 pasa a exigir una persona responsable: el software no sube la madurez por sí solo.
+## Decisiones
 
-**Siguiente, en orden**
-1. Teselar la cubierta del sitio desde el sólido y retirar la malla propia. Cambia el STL 05 hasta 0,13 mm, así que requiere revisión D y otra pull request.
-2. Añadir tornillos de motor y torre, cintas y paso de antenas al control de interferencias.
-3. Enlazar el C19 en Colección y Estudio con el mismo registro.
+- La tabla de T-Motor empieza en unos 550 gf por motor. El vuelo estacionario pide unos 200 gf y se extrapola con T^1,5.
+- Se omite la fila del 65 % con T5143S: repite la corriente del 60 %.
+- XT60: 30 A continuos y 60 A instantáneos, según Holybro. Otros vendedores publican valores mayores.
+- D18 y L19 quedan fuera de motorización y guiado. El repositorio no contiene cohetes.
 
-**Necesita a una persona**
-- Abrir `projects/c19/step/C19-ensamble.step` en FreeCAD u otro CAD, revisarlo y registrar nombre y fecha como evidencia de M2.
-- Medir motor (patrón y profundidad de rosca), torre, batería y receptor.
-- Elegir cámara. Cierra el contacto abierto del adaptador.
-- Confirmar proveedor del tornillo M3 para 68 mm o aceptar cambiar la unión de la pata.
-- Autorizar el retiro del código sin uso listado en TECHNICAL_DEBT.md.
+## Siguiente
+
+1. Revisión E del C19: brazo más rígido y resistente al calor, soporte del GNSS y paso de cables.
+2. Elegir cámara. Condiciona masa, disparo y el contacto abierto con U4.
+3. Banco del motor con la Gemfan 5136, para sustituir la extrapolación.
+4. Fijar masa y tamaño reales de las diez maquetas de 160 mm antes de dimensionarlas.
+
+## Espera a una persona
+
+- Revisión de los STEP en CAD (M2) y medidas de los componentes comprados.
+- Proveedor del tornillo M3 para sujetar 68 mm.
+- Permiso para retirar `gallery.js`, `mini.js`, `assembly.js` y `kit.css`, sin uso.
+
+## Comprobar
+
+`node pruebas.cjs --e2e` · `python build_c19.py --check` · `python tools/cad_c19.py --check` y `--variante` · `python tools/interferencias_c19.py`

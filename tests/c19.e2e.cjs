@@ -181,6 +181,18 @@ async function recorrer(navegador, nombre, opciones, base) {
       path: path.join(capturas, nombre + "-pagina.png"),
       fullPage: true,
     });
+  assert.equal(await p.locator("#flight tr").count(), 4);
+  assert((await p.locator("#findings li").count()) >= 5);
+  // Los desplegables se abrieron al principio del recorrido.
+  assert.equal(await p.locator("#systems details[open]").count(), 5);
+  for (const id of ["blocks-sys", "sources", "wiring", "masses", "params"])
+    assert((await p.locator(`#${id} :is(li, tr)`).count()) > 4, id);
+  assert(
+    await p.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth + 1,
+    ),
+    "desborde horizontal",
+  );
   assert.deepEqual(errores, []);
   await ctx.close();
 }
@@ -205,6 +217,8 @@ async function humo(navegador, base) {
       );
       await p.goto(base + u);
       await p.waitForTimeout(1500);
+      if (u === "/#estudio/X4")
+        assert.equal(await p.locator("#systems18 p").count(), 6);
       assert.deepEqual(e, [], u);
       await ctx.close();
     }),

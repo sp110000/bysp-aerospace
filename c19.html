@@ -141,6 +141,7 @@
       outline: 3px solid #2f6fd0;
       outline-offset: 2px;
     }
+    #systems,
     #record {
       margin-top: 16px;
     }
@@ -265,6 +266,39 @@
         </details>
       </section>
     </article>
+    <section id="systems">
+      <small>SISTEMAS</small>
+      <h2>Diseño preliminar</h2>
+      <p>
+        <span class="tag estimacion">Estimación</span> Cálculo de escritorio con
+        fichas de fabricante. Sin banco, simulación ni vuelo.
+      </p>
+      <div class="table"><table id="flight"></table></div>
+      <h3>Lo que hay que resolver</h3>
+      <ul id="findings"></ul>
+      <details>
+        <summary>Arquitectura</summary>
+        <ul id="blocks-sys"></ul>
+      </details>
+      <details>
+        <summary>Conexiones eléctricas</summary>
+        <div class="table"><table id="wiring"></table></div>
+      </details>
+      <details>
+        <summary>Masas y centro de masas</summary>
+        <div class="table"><table id="masses"></table></div>
+        <p id="cg"></p>
+      </details>
+      <details>
+        <summary>Ajustes propuestos de ArduPilot</summary>
+        <p>Para revisar a mano. No es un archivo para cargar en la placa.</p>
+        <div class="table"><table id="params"></table></div>
+      </details>
+      <details>
+        <summary>Fuentes</summary>
+        <ul id="sources"></ul>
+      </details>
+    </section>
     <section id="record">
       <small>EXPEDIENTE</small>
       <h2 id="level"></h2>
@@ -297,11 +331,12 @@
   <script src="core/acabado.js?v=2300"></script>
   <script src="projects/c19/registro.js?v=2300"></script>
   <script src="c19-skin.js?v=2300"></script>
+  <script src="projects/c19/sistemas.js?v=2300"></script>
   <script src="c19.js?v=2300"></script>
   <script>
     const q = (id) => document.getElementById(id),
       R = RegistroC19,
-      { p, d, beds, bundle, shopping, total, esperado } = civilQuad(
+      { p, d, sistemas, beds, bundle, shopping, total, esperado } = civilQuad(
         BSP,
         Output,
         C19Skin,
@@ -374,6 +409,63 @@
         } else nota.append(v.fuente ? v.fuente + ". " : "");
         nota.append(v.nota ?? "");
         return fila("td", [k, v.size.map(num).join(" × "), tag, nota]);
+      }),
+    );
+    const S = SistemasC19,
+      tabla = (id, cabeza, filas) =>
+        q(id).append(fila("th", cabeza), ...filas.map((c) => fila("td", c))),
+      rango = ([a, b]) => num(a) + " a " + num(b);
+    tabla(
+      "flight",
+      ["Carga útil", "Masa", "Potencia", "Estacionario", "Empuje / peso"],
+      sistemas.vuelo.map((v, i) => [
+        v.carga ? v.carga + " g" : "Sin cámara",
+        Math.round(v.masa) + " g",
+        v.vatios.map(Math.round).join(" a ") + " W",
+        rango(v.minutos) + " min",
+        num(sistemas.relacion[i]) + " a 1",
+      ]),
+    );
+    rows(
+      "findings",
+      S.hallazgos(sistemas).map((x) => x.join(". ")),
+    );
+    rows(
+      "blocks-sys",
+      S.datos.arquitectura.map(([a, b]) => a + ". " + b),
+    );
+    tabla(
+      "wiring",
+      ["Desde", "Hacia", "Señal", "Conductor"],
+      S.datos.conexiones,
+    );
+    tabla(
+      "masses",
+      ["Componente", "Gramos", "Origen"],
+      [
+        ["Piezas impresas, PETG macizo", num(sistemas.impresa), "Estimación"],
+        ...S.datos.masas.map(([a, n, m, , o]) => [
+          a + " × " + n,
+          num(n * m),
+          origen[o],
+        ]),
+        ["Total sin cámara", num(sistemas.vacia), "Estimación"],
+      ],
+    );
+    q("cg").textContent =
+      `Centro de masas a ${num(sistemas.cg[1])} mm del centro hacia la cola. ` +
+      `No cuenta ${num(sistemas.sinPosicion)} g de GNSS, tornillería y cableado sin posición definida, ni la cámara.`;
+    tabla("params", ["Parámetro", "Valor", "Motivo"], S.datos.ajustes);
+    q("sources").append(
+      ...Object.values(S.datos.fuentes).map((u) => {
+        const li = document.createElement("li"),
+          a = document.createElement("a");
+        a.href = u;
+        a.textContent = new URL(u).hostname + " ↗";
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        li.append(a);
+        return li;
       }),
     );
     // Acabado común de BySP. Solo afecta al visor.
