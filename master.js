@@ -206,7 +206,7 @@
         : wing
           ? "las raíces de las semialas 02 y 03"
           : "los bordes laterales de la cubierta 05") +
-      ". La fijación superficial está pendiente de ensayo. Retirar antes de energizar. No usar en vuelo.";
+      ". La fijación superficial está pendiente de ensayo. Ensayarla antes de girar motores.";
     return check(d);
   }
   function shape(id, values) {

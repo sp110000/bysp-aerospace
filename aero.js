@@ -106,17 +106,18 @@ const Aero = (() => {
     [
       "D18",
       "Delta D18",
-      "Estudios de forma",
+      "Ala fija",
       "Una silueta triangular compacta con dos hélices laterales, morro opaco y acentos en las puntas.",
     ],
     [
       "L19",
       "Línea L19",
-      "Estudios de forma",
+      "Ala fija",
       "Fuselaje largo de nariz blanca, paneles de metal satinado y alas en flecha. Una cola en V remata la silueta.",
     ],
   ];
-  const isStudy = (code) => code === "D18" || code === "L19";
+  // Las dos siluetas que comparten lámina comparativa.
+  const comparable = (code) => code === "D18" || code === "L19";
   const finishes = [
     ["Polar", "#eef5ff", "#1574fa", "#59ddff"],
     ["Grafito", "#465771", "#0ed9b5", "#bcfff5"],
@@ -126,7 +127,30 @@ const Aero = (() => {
   ];
   const { sin, cos, PI, sqrt } = Math,
     T = PI * 2;
-  function geometry(code, finish = 3, lite = false) {
+  // Semiespesor y curvatura del ala en la fracción t de la cuerda. Con minimo
+  // el borde se redondea. Sin él es el perfil puro.
+  function perfil(t, depth, minimo = 0) {
+    const foil =
+      5 *
+      (0.2969 * sqrt(t) -
+        0.126 * t -
+        0.3516 * t * t +
+        0.2843 * t ** 3 -
+        0.1036 * t ** 4);
+    return [
+      Math.max(
+        depth * foil,
+        minimo * Math.min(1, sqrt(t / 0.04), sqrt((1 - t) / 0.02)),
+      ),
+      depth * 0.11 * sin(PI * t),
+    ];
+  }
+  // Con recoge, cada superficie se entrega por separado y con un espesor mínimo
+  // imprimible. build_modules.py las une como sólidos exactos. ajuste.limpio
+  // quita hélices y motores decorativos. ajuste.ala y ajuste.fuselaje informan
+  // de las leyes de forma a projects/flota/equipos.js.
+  function geometry(code, finish = 3, lite = false, recoge, ajuste = {}) {
+    const minimo = ajuste.minimo ?? (recoge ? 1.1 : 0);
     const [, white, red, light] = finishes[finish],
       carbon = "#18253a",
       steel = "#a4afba",
@@ -137,6 +161,12 @@ const Aero = (() => {
       if (lite) {
         n = Math.max(4, Math.ceil(n * 0.55));
         m = Math.max(6, Math.ceil(m * 0.56));
+      }
+      if (recoge) {
+        const filas = Array.from({ length: n + 1 }, (_, i) =>
+          Array.from({ length: m + 1 }, (_, j) => point(i / n, j / m)),
+        );
+        return recoge(filas, cap);
       }
       let a;
       for (let i = 0; i <= n; i++) {
@@ -189,6 +219,7 @@ const Aero = (() => {
     }
     // The central fairing and its graphics share a continuous display surface.
     function fairing(l, w, h, z = 0) {
+      ajuste.fuselaje?.({ l, w, h, z });
       function skin(t, phi, lift = 0) {
         const r =
           t < -0.57
@@ -280,6 +311,7 @@ const Aero = (() => {
               ? red
               : white;
     function wing(s, span, station, paint, base = 0) {
+      ajuste.ala?.({ s, span, station, base });
       // Cosine spacing resolves the rounded leading edge and the thin trailing edge.
       grid(
         40,
@@ -287,14 +319,8 @@ const Aero = (() => {
         (u, v) => {
           const [lead, chord, z, depth, bank = 0] = station(u),
             t = (1 - cos(T * v)) / 2;
-          const foil =
-            5 *
-            (0.2969 * sqrt(t) -
-              0.126 * t -
-              0.3516 * t * t +
-              0.2843 * t ** 3 -
-              0.1036 * t ** 4);
-          const q = depth * (foil * (v < 0.5 ? 1 : -1) + 0.11 * sin(PI * t));
+          const [medio, curva] = perfil(t, depth, minimo),
+            q = medio * (v < 0.5 ? 1 : -1) + curva;
           return [
             s * (base + span * u + q * sin(bank)),
             lead + t * chord,
@@ -320,7 +346,7 @@ const Aero = (() => {
     }
     function fin(s, x, y, z, h, l, dx) {
       const surf = (u, v) => [
-        s * (x + dx * u ** 1.25 + sin(T * v) * (1 - u * 0.87) * 2.2),
+        s * (x + dx * u ** 1.25 + sin(T * v) * Math.max((1 - u * 0.87) * 2.2, minimo)),
         y + l * (0.52 * u + 0.5 * (1 - cos(T * v)) * (1 - 0.76 * u)),
         z + h * u,
       ];
@@ -347,6 +373,7 @@ const Aero = (() => {
         });
     }
     function prop(x, y, z, r, axis = 0, count = 3, phase = 0) {
+      if (ajuste.limpio) return;
       const map = (a, b, c) =>
         axis === 1
           ? [x + a, y - c, z + b]
@@ -365,7 +392,7 @@ const Aero = (() => {
             return map(
               r * t * cos(a) - q * sin(a),
               r * t * sin(a) + q * cos(a),
-              w * 0.23 * sin(T * v) + q * 0.14,
+              Math.max(w * 0.23, minimo) * sin(T * v) + q * 0.14,
             );
           },
           (u) => (u > 0.92 ? red : u > 0.86 ? white : carbon),
@@ -436,12 +463,12 @@ const Aero = (() => {
       );
     }
     function motor(x, y, z, r, phase = 0) {
+      if (ajuste.limpio) return;
       body(x, y, z, 8, 12, 8, (u, v) =>
         v > 0.5 ? carbon : u < 0.3 ? red : white,
       );
       prop(x, y, z + 10, r, 0, 3, phase);
     }
-    // Two free-form display sculptures in arbitrary scene coordinates.
     if (code === "D18") {
       fairing(99, 20, 16);
       for (const s of [-1, 1]) {
@@ -672,6 +699,6 @@ const Aero = (() => {
       metal: true,
     }));
   }
-  return { catalog, finishes, geometry, isStudy };
+  return { catalog, finishes, geometry, comparable, perfil };
 })();
 if (typeof module === "object") module.exports = Aero;

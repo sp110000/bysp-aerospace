@@ -1,15 +1,17 @@
-// Arquitectura de sistemas de las 17 plataformas con motorización prevista.
-// Define qué lleva cada una y qué falta. No contiene prestaciones: ninguna
-// está dimensionada. D18 y L19 son estudios de forma y quedan fuera.
+// Arquitectura de sistemas de las 19 plataformas.
+// Define qué lleva cada una y qué falta. Los equipos, el tamaño y el cálculo
+// están en equipos.js.
 (function (root) {
   const maqueta =
-    "El modelo mide 160 mm y es una maqueta a escala. Hay que fijar masa y tamaño reales antes de elegir equipos.";
+    "El tamaño y los equipos son una propuesta calculada, sin banco ni vuelo.";
   // La F405 V4 del C19 tiene 1 MB de memoria y funciones recortadas. En Copter
-  // solo activa cuadricóptero, hexacóptero y octocóptero.
+  // solo activa cuadricóptero, hexacóptero y octocóptero. Toda la flota propone
+  // la misma H743-WING V3.
   const h7 =
-    "Se propone una controladora con procesador H7 y 2 MB de memoria, para no depender de un firmware recortado.";
+    "Controladora propuesta: Matek H743-WING V3, con 2 MB de memoria y sin firmware recortado.";
   const tri =
-    "La F405 V4 del C19 no sirve: su firmware de ArduPilot no activa el tricóptero. Se propone una controladora H7 de 2 MB.";
+    "La F405 V4 del C19 no sirve: su firmware de ArduPilot no activa el tricóptero. " +
+    h7;
   const base = "Dos unidades inerciales, barómetro, GNSS con brújula";
   const aire = base + " y sonda de velocidad del aire";
   // motores y servos son cantidades de la arquitectura propuesta.
@@ -37,8 +39,8 @@
       0,
       n + " motores eléctricos con hélice fija y un variador por motor",
       "Diferencia de giro entre motores",
-      "ArduPilot Copter, FRAME_CLASS " + clase + ". Sirve la F405 V4 del C19.",
-      "Una unidad inercial y barómetro en la placa, GNSS con brújula",
+      "ArduPilot Copter, FRAME_CLASS " + clase + ". " + h7,
+      base,
       falta,
     );
   const flota = {
@@ -72,7 +74,7 @@
     DF: f(
       2,
       4,
-      "Dos ventiladores entubados completos de fabricante",
+      "Dos motores con hélice de 10 pulgadas, cada una en su conducto",
       "Dos aletas por conducto en la corriente de salida",
       "Mezcla propia por definir. " + h7,
       base,
@@ -81,35 +83,53 @@
     AF: f(
       1,
       4,
-      "Un motor tractor con hélice plegable",
+      "Un motor tractor con hélice de 10 pulgadas",
       "Dos alerones y dos timones en V",
       "ArduPilot Plane, cola en V. " + h7,
       aire,
-      "Fijar masa, perfil y velocidad de crucero para dimensionar el motor.",
+      "Falta la estructura interna del ala. " + maqueta,
+    ),
+    D18: f(
+      2,
+      2,
+      "Dos motores tractores con hélice de 10 pulgadas",
+      "Dos elevones y empuje diferencial",
+      "ArduPilot Plane, ala delta. " + h7,
+      aire,
+      "Falta comprobar el margen estático en simulación. " + maqueta,
+    ),
+    L19: f(
+      1,
+      4,
+      "Un motor tractor en el morro con hélice de 10 pulgadas",
+      "Dos alerones y dos timones en V",
+      "ArduPilot Plane, cola en V. " + h7,
+      aire,
+      "La carga alar es alta y pide una velocidad mayor. " + maqueta,
     ),
     VTOL: f(
       5,
       4,
       "Cuatro motores de sustentación y uno de crucero",
-      "Dos alerones y dos superficies de cola",
+      "Dos alerones y dos timones en V",
       "ArduPilot QuadPlane. " + h7,
       aire,
       "Los cuatro motores de sustentación son peso muerto en crucero. Falta el balance de masas.",
     ),
     TR: f(
       2,
-      5,
+      6,
       "Dos motores en góndolas basculantes",
-      "Dos servos de basculación, dos alerones y un elevador",
+      "Dos servos de basculación, dos alerones y dos timones en V",
       "ArduPilot QuadPlane, bicóptero basculante. " + h7,
       aire,
       "Un atasco de góndola impide aterrizar en vertical. " + maqueta,
     ),
     TW: f(
       4,
-      4,
+      5,
       "Cuatro motores sobre un ala giratoria",
-      "Un actuador de ala, dos alerones y un elevador",
+      "Un actuador de ala, dos alerones y dos timones en V",
       "Ala basculante, por evaluar en ArduPilot QuadPlane. " + h7,
       aire + ", más sensor de ángulo del ala",
       "El actuador del ala es un punto único de fallo. " + maqueta,
@@ -134,10 +154,10 @@
       "El gas, el volumen y la masa deciden si flota. " + maqueta,
     ),
     H1: f(
-      2,
-      3,
-      "Un motor principal con reducción y uno de cola",
-      "Tres servos de plato cíclico",
+      1,
+      4,
+      "Un motor con reducción que mueve el rotor principal y el de cola",
+      "Tres servos de plato cíclico y uno de paso de cola",
       "ArduPilot Copter, helicóptero. " + h7,
       base + " y revoluciones del rotor",
       "Usar cabeza de rotor y palas de fabricante. Son piezas críticas.",
@@ -169,11 +189,11 @@
       base,
       "El servo de cola es un punto único de fallo.",
     ),
-    X4: multi(4, 1, "Dimensionar motor, hélice y batería con la masa real."),
+    X4: multi(4, 1, "Calcular los brazos con la masa real."),
     X6: multi(
       6,
       2,
-      "Seis motores exigen un conector y un cableado mayores que los del C19.",
+      "La silueta tiene un motor al frente: FRAME_TYPE 0. Seis motores exigen un conector y un cableado mayores que los del C19.",
     ),
     X8: multi(
       8,

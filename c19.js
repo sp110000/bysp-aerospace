@@ -1,4 +1,4 @@
-// Cuadricóptero civil, montaje en seco. Las medidas compartidas salen del registro
+// Cuadricóptero civil. Las medidas compartidas salen del registro
 // maestro (projects/c19/registro.js). Coordenadas en mm.
 function civilQuad(B, O, skin, R) {
   const P = R.parametros;
@@ -250,7 +250,22 @@ function civilQuad(B, O, skin, R) {
     "07 · Presentar el marco en los dos agujeros traseros del puente. Verificar aislamiento, antenas y retención antes de cerrar.",
     "06 · Alinear el adaptador bajo la nariz de la quilla. El volumen de cámara es ilustrativo.",
     "05 · Apoyar las orejas del carenado sobre el puente. Comprobar los cuatro orificios laterales sin forzar.",
-    "Revisar holguras y retirar la cubierta para inspeccionar. No energizar ni volar. Faltan ensayos mecánicos, térmicos, eléctricos, vibración, control y carga útil.",
+    "Motores · Atornillar uno en cada brazo de PC Blend y llevar las tres fases por el canal entre nervios. La punta del tornillo no debe tocar las bobinas.",
+    "Torre electrónica · Montar el variador abajo y la controladora encima sobre gomas, con la flecha al morro. Unirlos con el conector de 8 pines.",
+    "Conexiones · Soldar las fases al variador, el XT60 y su condensador. Conectar receptor a UART2, GNSS a UART6 y brújula a I²C. Medir que no haya corto entre positivo y negativo.",
+    "Primera energía · Sin hélices y con fuente limitada en corriente. Cargar ArduPilot, calibrar, comprobar el orden y el giro de cada motor, la pérdida de enlace y la parada.",
+    "Batería y cierre · Centrar la batería entre las cintas, medir el centro de masas y montar el carenado. Las hélices van al final, con la batería desconectada.",
+  ];
+  d.desarme = [
+    "Desarmar los motores, desconectar la batería y sacarla.",
+    "Quitar las cuatro hélices.",
+    "05 · Soltar los cuatro tornillos laterales y levantar el carenado sin forzar los pasos de cable.",
+    "Etiquetar y soltar receptor, GNSS y brújula. Desconectar el conector de 8 pines.",
+    "Sacar la controladora y después el variador. Desoldar las fases si se cambia un motor.",
+    "Soltar los tornillos de cada motor y sacarlo con sus cables.",
+    "08 y 09 · Cortar las bridas del GNSS y retirar plataforma y torres.",
+    "06 y 07 · Retirar el adaptador de cámara y el marco del receptor.",
+    "04, 03, 02 y 01 · Quitar patas, puente y brazos. Revisar grietas junto a los taladros antes de volver a armar.",
   ];
   // Guía para pintar la pieza impresa con el mismo dibujo del visor.
   function guia() {
@@ -285,7 +300,7 @@ Colores de pantalla: acero ${A.color.acero}, blanco ${A.color.blanco}, grafito $
 03 · Paso de fijaciones 30,5 mm. ESC 44 × 45,6 × 8 y FC 39,4 × 41,6 × 7,8 mm con orificios de 4 mm. Alturas y centrado supuestos. Revisar USB, condensador, soldaduras y ventilación con la tapa puesta.
 https://www.speedybee.com/speedybee-f405-v4-bls-55a-30x30-fc-esc-stack/
 07 · Ventana de 24,5 × 17,2 mm para placa 23,7 × 16,3. Comprobar conectores y retención. El marco solo guía lateralmente.
-02 · Brazo de 9 mm con canal de 15 mm entre nervios para los tres cables del motor. No mezclar con brazos de D. PETG solo para el montaje en seco. Para girar motores con carga, PC Blend.
+02 · Brazo de 9 mm con canal de 15 mm entre nervios para los tres cables del motor. No mezclar con brazos de D. PETG solo sin motores en carga. Para girar motores con carga, PC Blend.
 05 · Cuatro pasos de cable de 5 mm de alto junto a los alivios interiores. Proteger el cable del canto.
 08 y 09 · Plataforma del GNSS sobre dos torres de 50 mm. Admite hasta 25 × 25 mm. Medida del AN122 sin publicar.
 06 · Cámara provisional. El cálculo de interferencias incluye tornillería nominal de brazos, carenado, adaptador y marco. No incluye cableado, antenas, cintas ni tornillos de motor o torre. Las arandelas inferiores del adaptador tocan el volumen ilustrativo de cámara.

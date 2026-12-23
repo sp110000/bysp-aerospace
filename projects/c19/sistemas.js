@@ -374,7 +374,7 @@
       [
         "Calor en el brazo",
         S.temperaturaMotor < mat.deflexion
-          ? `El fabricante mide ${S.temperaturaMotor} °C en el motor tras un minuto a fondo. El PETG se ablanda bajo carga a ${S.materiales.PETG.deflexion} °C y sirve solo para el montaje en seco. Con motores, el brazo debe ser de ${b.material}, que llega a ${mat.deflexion} °C. Falta medirlo.`
+          ? `El fabricante mide ${S.temperaturaMotor} °C en el motor tras un minuto a fondo. El PETG se ablanda bajo carga a ${S.materiales.PETG.deflexion} °C y sirve solo sin motores en carga. Con motores, el brazo debe ser de ${b.material}, que llega a ${mat.deflexion} °C. Falta medirlo.`
           : `El motor alcanza ${S.temperaturaMotor} °C y ${b.material} se ablanda a ${mat.deflexion} °C.`,
       ],
       [

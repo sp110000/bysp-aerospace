@@ -27,7 +27,7 @@
     revision: "E",
     fecha: "2026-12-23",
     titulo: "C19 · Inspección y cartografía",
-    alcance: "Montaje en seco. Sin validación de vuelo.",
+    alcance: "Prototipo en desarrollo. Sin ensayos de vuelo registrados.",
     unidades: "mm",
     ejes: "Origen en el centro de la cara inferior de los brazos. −Y nariz, +Y cola, +Z arriba.",
     parametros: {

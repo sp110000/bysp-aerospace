@@ -750,7 +750,7 @@
         let drill = [bolt(s * 13, -20), bolt(s * 13, 20)];
         if (vtol) drill.push(bolt(s * X, -12), bolt(s * X, 16));
         const wing = part(
-          s < 0 ? "Semiala izquierda" : "Semiala derecha",
+          s < 0 ? "Semiala derecha" : "Semiala izquierda",
           extrude(outline, t, drill),
         );
         put(wing, 0, 0, t, 1.2);

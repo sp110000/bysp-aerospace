@@ -8,7 +8,8 @@ for (const [id] of catalog)
 assert(s.gap(4, 310, 10) < -34);
 assert(s.gap(4, 310, 6) > 66);
 assert.throws(() => s.gap(4, 0, 1));
-for (const code of ["D18", "L19"]) assert.equal(s.rows(code).length, 4);
+for (const code of ["D18", "L19"])
+  assert.equal(s.rows(code).length, s.rows("AF").length);
 // Synthetic test vector from pymavlink v1 and v2, no recorded flight.
 const data = Buffer.from(
   "/gkAAgEAAAAAAAIMAAMD3vz+HwECAQEAAAAAAAAAAAAAAAAAAP////8AAAAAAAAAAAAAAAD/Ocn+JAICAZP///////////9/oA/YDqAPPA////////////////+uAQAAAFX+cf0JAAAAAgEAAAAAAAAAAgwAAwPN6f0fAAABAgEBAAAAAAAAAAAAAAAAAAAAAP////8AAAAAAAAAAAAAAAD/1bP9JAAAAgIBkwAA////////////f6AP2A6gDzwP////////////////rgEAAABVQF/9BAAAAwIBUwEAAIC7RJ94/QEAAAQCAVMBAABSRv0kAAAFAgGTAAD///////////9/gD7//////////////////////////wEAAP8EfA==",

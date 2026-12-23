@@ -4,9 +4,9 @@ Empieza por NEXT_SESSION.md. Trabaja desde la punta actual de main. La base hist
 
 1. Revisa el estado de Git y ejecuta `node pruebas.cjs --e2e`. Para guardar el paquete usa `node c19.test.cjs /tmp/BySP-C19-E.zip`. El ZIP es un artefacto generado.
 2. La revisión E tiene 9 referencias, 16 piezas y 2 camas. Los datos se editan en `projects/c19/registro.js`. La cubierta se regenera con `python build_c19.py` y se comprueba con `--check` y `python tools/interferencias_c19.py`. Los STEP se regeneran con `python tools/cad_c19.py` y se comprueban con `--check` y `--variante`. Dependencias en `tools/requirements.txt`.
-3. No imprimas la cubierta de la revisión B: choca con las tuercas de las uniones interiores. Los brazos de D tampoco sirven en E. PETG solo para montaje en seco: con motores en carga, brazos en PC Blend.
-4. Los sistemas del C19 están en `projects/c19/sistemas.js` y los de la flota en `projects/flota/sistemas.js`. Son estimaciones de escritorio.
-5. Conserva el alcance de montaje en seco. El C19 es un cuadricóptero civil. La cámara es provisional, el GNSS tiene plataforma pero su medida no está publicada, y quedan por verificar cableado, antenas, retención y medidas físicas. Los precios son una instantánea del 22 de diciembre de 2026. No hay evidencia de ensayos de vuelo.
+3. No imprimas la cubierta de la revisión B: choca con las tuercas de las uniones interiores. Los brazos de D tampoco sirven en E. PETG solo sin motores en carga: para girarlos, brazos en PC Blend.
+4. Los sistemas del C19 están en `projects/c19/sistemas.js` y los de la flota en `projects/flota/sistemas.js` y `projects/flota/equipos.js`, visibles en `sistemas.html`. El armado y las conexiones salen de `projects/flota/montaje.js` y la ficha de cada equipo de `projects/componentes/registro.js`. Tras editarlos ejecuta `python tools/cascos_flota.py` y `--check`. Son estimaciones de escritorio.
+5. Por decisión del responsable (23 dic 2026) se retiraron el alcance de montaje en seco y la exclusión de D18 y L19. Las 19 aeronaves llevan motores y sistemas. Hoy se usa tecnología comercial y se preparan sensores propios en `projects/sensores/` y `core/imu.js`. El C19 es un cuadricóptero civil. La cámara es provisional, el GNSS tiene plataforma pero su medida no está publicada, y quedan por verificar cableado, antenas, retención y medidas físicas. Los precios son una instantánea del 22 de diciembre de 2026. No hay evidencia de ensayos de vuelo.
 
 ---
 

@@ -25,6 +25,7 @@ jobs:
           - tools/cad_c19.py --check
           - tools/cad_c19.py --variante
           - tools/test_cad_c19.py
+          - tools/cascos_flota.py --check
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,3 +43,4 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.63.0
       - run: npx playwright install --with-deps chromium
       - run: node tests/c19.e2e.cjs
+      - run: node tests/sistemas.e2e.cjs

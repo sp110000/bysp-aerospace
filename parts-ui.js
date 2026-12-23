@@ -74,7 +74,11 @@ function partsWorkspace() {
             f: BSP.move(p.f, ...delta),
           };
         });
-      caption = choice + " · " + list.length + " piezas";
+      // El acabado divide cada pieza por colores. Se cuentan las piezas.
+      const total = model.items.filter(
+        (p) => !inside || ["Interior", "Electrónica"].includes(p.group),
+      ).length;
+      caption = choice + " · " + total + " piezas";
       info = inside
         ? "Volúmenes de referencia sin conexiones ni medidas comerciales."
         : Modules.note;
@@ -200,7 +204,7 @@ function partsWorkspace() {
     delete supply.dataset.project;
     sourcing18(id);
     document.getElementById("staticNotice").textContent =
-      "Ajuste paramétrico de forma y bandeja · Ensamble inerte sin validación física para " +
+      "Ajuste paramétrico de forma y bandeja · Conjunto impreso a escala, sin validación física, para " +
       id +
       ".";
     el("Status").textContent = "Cargando piezas…";

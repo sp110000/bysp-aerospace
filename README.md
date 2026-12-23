@@ -1,6 +1,8 @@
 # BySP Aerospace OS V21
 
-[C19 · Cuadricóptero civil BySP](https://aerospace.historiasclinicas.net/c19.html) · Revisión E, montaje en seco, madurez M1. Corrige el carenado de la revisión B, que chocaba con la tornillería interior. Sin validación de vuelo.
+[C19 · Cuadricóptero civil BySP](https://aerospace.historiasclinicas.net/c19.html) · Revisión E, madurez M1. Corrige el carenado de la revisión B, que chocaba con la tornillería interior. Sin validación de vuelo.
+
+[Motores, baterías y electrónica de la flota](https://aerospace.historiasclinicas.net/sistemas.html) · 19 aeronaves con equipos en 3D, armado, conexiones y cálculo preliminar. [Equipos por separado](https://aerospace.historiasclinicas.net/componentes.html) · [Sensores BySP](https://aerospace.historiasclinicas.net/sensores.html). Sin banco ni vuelo.
 
 Pruebas: `node pruebas.cjs --e2e`. Estado y continuidad: [ingeniería](ENGINEERING_STATUS.md) · [auditoría](AUDIT.md) · [arquitectura](ARCHITECTURE.md) · [validación](VALIDATION_MATRIX.md) · [hoja de ruta](ROADMAP.md) · [limitaciones](KNOWN_LIMITATIONS.md) · [próxima sesión](NEXT_SESSION.md)
 
@@ -44,7 +46,7 @@ Los 19 conceptos comparten una envolvente cerrada sin acristalamiento. La paleta
 
 ## V13 · Estudios de forma
 
-[Delta D18](https://aerospace.historiasclinicas.net/#D18) y [Línea L19](https://aerospace.historiasclinicas.net/#L19) son esculturas digitales originales. En [comparación visual](https://aerospace.historiasclinicas.net/#ingenieria/D18) se puede descargar una lámina PNG de las dos siluetas con el acabado elegido. El recuento de vértices y triángulos corresponde a la malla de visualización seleccionada. Las vistas se encuadran individualmente. Estas dos propuestas carecen de escala física, chasis, ficha de masas y simulación de vuelo.
+[Delta D18](https://aerospace.historiasclinicas.net/#D18) y [Línea L19](https://aerospace.historiasclinicas.net/#L19) son formas originales, con motores y sistemas en la página de sistemas. En [comparación visual](https://aerospace.historiasclinicas.net/#ingenieria/D18) se puede descargar una lámina PNG de las dos siluetas con el acabado elegido. El recuento de vértices y triángulos corresponde a la malla de visualización seleccionada. Las vistas se encuadran individualmente.
 
 ## V12 · Una familia de diseño
 
