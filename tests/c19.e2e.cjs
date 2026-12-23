@@ -156,6 +156,19 @@ async function recorrer(navegador, nombre, opciones, base) {
   await p.waitForFunction(() =>
     /comprobado/.test(document.querySelector("#check").textContent),
   );
+  // STEP del ensamble y de una pieza.
+  await p.locator("#parts button").nth(4).click();
+  for (const [sel, archivo] of [
+    ["#step", "C19-ensamble.step"],
+    ["#detail a", "C19-05.step"],
+  ]) {
+    const [s] = await Promise.all([p.waitForEvent("download"), p.click(sel)]);
+    assert.equal(s.suggestedFilename(), archivo);
+    assert.match(
+      fs.readFileSync(await s.path(), "utf8"),
+      /^ISO-10303-21;[\s\S]*END-ISO-10303-21;\s*$/,
+    );
+  }
   // Un paquete defectuoso no se descarga.
   await p.evaluate(() => (esperado.piezas["07"] = 2));
   let bajo = false;

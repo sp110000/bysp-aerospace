@@ -3,8 +3,8 @@
 | Fase | Estado | Siguiente resultado comprobable |
 |---|---|---|
 | 0 Auditoría | Hecha para el C19, parcial en el resto | Leer los módulos citados en AUDIT.md |
-| 1 Arquitectura | Iniciada: C19 con registro maestro | Mover los contornos restantes al registro |
-| 2 Motor paramétrico | Sin iniciar | C19 en build123d con STEP reabierto y comparado |
+| 1 Arquitectura | Iniciada: C19 con registro maestro, contornos y montaje | Repetir el esquema en otro concepto civil |
+| 2 Motor paramétrico | Iniciada: C19 en STEP, comparado y con variante probada | Teselar el STL desde el sólido |
 | 3 Ensamblajes | Iniciada: interferencias y uniones | Torre, motor, cintas y selección en el visor |
 | 4 Manufactura | Iniciada: STL y 3MF verificados | Cupón de tolerancia M3 y registro de impresión |
 | 5 Inventario | Iniciada: códigos y campos sin dato visibles | Presupuestos de 1, 5, 10, 50 y 100 con precios cotizados |

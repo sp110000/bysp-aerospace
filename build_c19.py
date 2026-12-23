@@ -14,9 +14,8 @@ def node(codigo):
     return json.loads(subprocess.check_output(["node", "-e", codigo], cwd=RAIZ))
 
 
-def cubierta():
-    p = node("console.log(JSON.stringify(require('./projects/c19/registro').parametros))")
-    c, o, a = p["carenado"], p["carenado"]["oreja"], p["carenado"]["alivio"]
+def perfil(c):
+    """Doble pared facetada, antes de orejas, taladros y alivios."""
     medidas = ",".join(str(c[k]) for k in ("semilargo", "semiancho", "alto", "pared"))
     # Misma ley de perfil que el arte aprobado.
     raw = node(
@@ -24,17 +23,26 @@ def cubierta():
         "eval(s.slice(s.indexOf('  function cowl'),s.indexOf('  function bench'))"
         f"+';console.log(JSON.stringify(cowl({medidas})))')"
     )
-    t = trimesh.Trimesh(**trimesh.triangles.to_kwargs(np.array(raw)))
+    return trimesh.Trimesh(**trimesh.triangles.to_kwargs(np.array(raw)))
+
+
+def cubierta(p=None):
+    p = p or node("console.log(JSON.stringify(require('./projects/c19/registro').parametros))")
+    c, o, a = p["carenado"], p["carenado"]["oreja"], p["carenado"]["alivio"]
+    t = perfil(c)
     s = M(mf.Mesh(t.vertices.astype("f"), t.faces.astype("I")))
     for lado in (-1, 1):
-        s += M.cube([15, 32, o["espesor"]]).translate([29 if lado > 0 else -44, -16, 0])
+        s += M.cube([o["x1"] - o["x0"], o["largo"], o["espesor"]]).translate(
+            [o["x0"] if lado > 0 else -o["x1"], -o["largo"] / 2, 0]
+        )
         for k in (-1, 1):
             s -= M.cylinder(5, p["taladro"] / 2, p["taladro"] / 2, 32).translate(
                 [o["x"] * lado, k * o["y"], -1]
             )
     # Entradas de aire transversales en la parte trasera.
-    for y in (34, 40, 46):
-        s -= M.cube([28, 2.6, 30]).translate([-14, y, 23])
+    e = c["entradas"]
+    for y in e["y"]:
+        s -= M.cube([e["ancho"], e["paso"], 30]).translate([-e["ancho"] / 2, y, e["z"]])
     # Alivios para la tornillería de las uniones interiores.
     for g in p["angulos"]:
         x, y = (p["unionInterior"] * f(math.radians(g)) for f in (math.cos, math.sin))

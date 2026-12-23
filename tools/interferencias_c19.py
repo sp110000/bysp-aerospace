@@ -3,19 +3,22 @@
 Usa la geometría que exporta c19.js, incluida la tornillería nominal. Falla ante
 un contacto con volumen que no esté en registro.interferenciasAbiertas, y también
 si uno de los abiertos ya no existe y la lista quedó obsoleta.
+python tools/interferencias_c19.py --variante lo repite con otros parámetros.
 """
 import itertools, json, pathlib, subprocess, sys
 import manifold3d as mf, numpy as np
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
+VARIANTE = {"diametroMotores": 330, "pata": 60, "brazo": 8, "placa": 4}
 UMBRAL = 0.01  # mm³. Por debajo es redondeo de caras coincidentes.
 datos = json.loads(
     subprocess.check_output(
         ["node", "-e", """
-const R=require('./projects/c19/registro');
+const R=require('./projects/c19/registro').con(JSON.parse(process.argv[1]));
 const {d}=require('./c19')(require('./model').BSP,require('./export').Output,require('./c19-skin'),R);
 console.log(JSON.stringify({abiertas:R.interferenciasAbiertas,items:d.items.map(t=>({
- clave:t.union||(t.id==='buy'?t.label:t.id),nombre:t.label||d.parts.find(p=>p.id===t.id).label,f:t.f}))}))"""],
+ clave:t.union||(t.id==='buy'?t.label:t.id),nombre:t.label||d.parts.find(p=>p.id===t.id).label,f:t.f}))}))""",
+         json.dumps(VARIANTE if "--variante" in sys.argv else {})],
         cwd=RAIZ,
     )
 )
