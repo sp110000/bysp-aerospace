@@ -21,6 +21,7 @@ jobs:
         control:
           - build_c19.py --check
           - tools/interferencias_c19.py
+          - tools/interferencias_c19.py --variante
           - tools/cad_c19.py --check
           - tools/cad_c19.py --variante
           - tools/test_cad_c19.py

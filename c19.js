@@ -15,9 +15,6 @@ function civilQuad(B, O, skin, R) {
   const d = B.design(p);
   d.code = R.codigo;
   d.title = R.titulo;
-  const xy = (a, r) => [Math.cos(a) * r, Math.sin(a) * r];
-  const stations = P.angulos.map((g) => (g * Math.PI) / 180);
-  const mast = P.diametroMotores / 2;
   const [n, encoded] = skin;
   const buf = Uint8Array.from(atob(encoded), (a) => a.charCodeAt(0)).buffer;
   const v = new Float32Array(buf, 0, n * 3),
@@ -32,43 +29,33 @@ function civilQuad(B, O, skin, R) {
   function ref(label, f, x, y, z, color, explode = 2) {
     d.items.push({ id: "buy", label, f: B.move(f, x, y, z), color, explode });
   }
-  const box = (w, l, h) => B.extrude(B.rect(w, l), h);
-  const stack = (w, l, h) =>
-    B.extrude(
-      B.rect(w, l),
-      h,
-      [-15.25, 15.25].flatMap((x) =>
-        [-15.25, 15.25].map((y) => B.disk(2, x, y, 32)),
+  // Volúmenes comerciales, con medidas y posición del registro.
+  const formas = {
+    caja: ([w, l, h]) => B.extrude(B.rect(w, l), h),
+    torre: ([w, l, h]) =>
+      B.extrude(
+        B.rect(w, l),
+        h,
+        [-15.25, 15.25].flatMap((x) =>
+          [-15.25, 15.25].map((y) => B.disk(2, x, y, 32)),
+        ),
       ),
-    );
-  const size = (k) => R.volumenes[k].size;
-  ref("ESC", stack(...size("ESC")), 0, 0, 13, "#354057");
-  ref("FC", stack(...size("FC")), 0, 0, 24, "#118375", 2.6);
-  ref("RP4TD", box(...size("RP4TD")), 0, 39, 10, "#19685e", 2.3);
-  ref("Ovonic máximo", box(...size("Ovonic máximo")), 0, 7, -47, "#242e41", -2);
-  ref("Aislante", box(...size("Aislante")), 0, 7, -9, "#c98a1b", -1.3);
-  for (const a of stations) {
-    const [x, y] = xy(a, mast);
-    ref(
-      "V2207",
-      B.extrude(B.disk(size("V2207")[0] / 2, 0, 0, 64), size("V2207")[2]),
-      x,
-      y,
-      7,
-      "#344257",
-      1,
-    );
-    const r = p.prop * 12.7;
-    ref(
-      "Barrido nominal",
-      B.extrude(B.disk(r, 0, 0, 96), 0.6, [B.disk(r - 2, 0, 0, 96)]),
-      x,
-      y,
-      38.35,
-      "#c91e42",
-      1.6,
-    );
-  }
+    cilindro: ([w, , h], lados = 64) =>
+      B.extrude(B.disk(w / 2, 0, 0, lados), h),
+    aro: ([w, , h]) =>
+      B.extrude(B.disk(w / 2, 0, 0, 96), h, [B.disk(w / 2 - 2, 0, 0, 96)]),
+  };
+  for (const t of R.montaje)
+    for (const [x, y, z] of t.posiciones)
+      ref(
+        t.volumen,
+        formas[t.forma](t.medidas ?? R.volumenes[t.volumen].size, t.lados),
+        x,
+        y,
+        z,
+        t.color,
+        t.separacion,
+      );
   // Tornillería. Arandela con tuerca arriba y arandela con cabeza abajo.
   const M = R.fijacionM3;
   const ring = (z) =>
@@ -153,22 +140,6 @@ function civilQuad(B, O, skin, R) {
         f: B.move(f, x, y, z, a),
       });
   }
-  d.items.push(
-    {
-      id: "buy",
-      label: "Cámara provisional",
-      color: "#c98a1b",
-      explode: -2.5,
-      f: B.move(B.extrude(B.rect(21, 22), 15), 0, -54, -21),
-    },
-    {
-      id: "buy",
-      label: "Cámara provisional",
-      color: "#8a5c0d",
-      explode: -2.5,
-      f: B.move(B.extrude(B.disk(7), 6), 0, -54, -27),
-    },
-  );
   const shopping = R.compras.map((t) => [
     t.articulo,
     t.cantidad,

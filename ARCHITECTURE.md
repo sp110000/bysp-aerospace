@@ -17,7 +17,7 @@ master.js          registro de los 19 conceptos (pendiente de migrar)
 ```
 
 Reglas:
-- Un dato del C19 se escribe una vez, en el registro. `registro.con({...})` deriva una variante completa. Quedan fuera las posiciones de los volúmenes comerciales, en `c19.js`.
+- Un dato del C19 se escribe una vez, en el registro. `registro.con({...})` deriva una variante completa. Las posiciones de los volúmenes comerciales también se derivan de los parámetros. La cubierta del sitio es la excepción: malla fija en `c19-skin.js`.
 - `core/paquete.js` no importa `export.js`. Un error del exportador no puede ocultarse a sí mismo.
 - Cambiar geometría exige revisión nueva, entrada en `historial`, `python build_c19.py`, `python tools/cad_c19.py` y ambos `--check`.
 - Cambiar un recurso exige subir su `?v=` en HTML y en `sw.js`, además del identificador de la caché. `tests/sitio.test.cjs` comprueba la coincidencia.

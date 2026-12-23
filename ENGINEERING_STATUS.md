@@ -4,7 +4,7 @@ Referencia en NEXT_SESSION.md. C19 en revisión C, **M1 · Modelo digital**. No 
 
 | Módulo | Implementado y probado | Falta |
 |---|---|---|
-| Registro C19 | Parámetros, uniones, volúmenes, BOM, madurez, historial | Posiciones de componentes comerciales |
+| Registro C19 | Parámetros, uniones, volúmenes, BOM, madurez, historial | Cubierta del sitio derivada del sólido |
 | Exportación | STL, 3MF, CSV, JSON, ZIP y STEP verificados al reabrir | DXF, SVG, OBJ, PDF. GLB existe solo en Colección |
 | Interferencias | 64 sólidos, tornillería nominal de cinco uniones | Cables, antenas, cintas, tornillos de motor y torre |
 | Madurez | Reglas y pruebas. Visible en el C19 | Interfaz de carga de evidencia |

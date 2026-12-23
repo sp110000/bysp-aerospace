@@ -276,7 +276,7 @@
         },
       ],
       bloqueos: [
-        "M2 · Los sólidos STEP existen y coinciden con los STL. Falta que una persona responsable los abra y revise en CAD.",
+        "M2 · Los sólidos STEP existen y coinciden con los STL. El responsable del proyecto aprobó el modelo como provisional el 23 dic 2026, sin revisarlo en CAD. Esa revisión sigue pendiente.",
         "M3 · Ninguna dimensión comercial se ha medido sobre una pieza física.",
         "M4 · No hay registro de piezas impresas.",
       ],
@@ -469,6 +469,82 @@
         zi: P.brazo,
       },
     ];
+    // Volúmenes comerciales montados. Las medidas están en `volumenes`.
+    // separacion es el desplazamiento en el despiece.
+    const enMotores = (z) => giros.map((a) => [...polar(a, mastil), z]);
+    const aislante = registro.volumenes.Aislante.size[2],
+      bateria = registro.volumenes["Ovonic máximo"].size[2],
+      motor = registro.volumenes.V2207.size[2],
+      bajoAdaptador = -P.placa - adaptador;
+    const montaje = [
+      {
+        volumen: "ESC",
+        forma: "torre",
+        color: "#354057",
+        separacion: 2,
+        posiciones: [[0, 0, cima + 3]],
+      },
+      {
+        volumen: "FC",
+        forma: "torre",
+        color: "#118375",
+        separacion: 2.6,
+        posiciones: [[0, 0, cima + 14]],
+      },
+      {
+        volumen: "RP4TD",
+        forma: "caja",
+        color: "#19685e",
+        separacion: 2.3,
+        posiciones: [[0, 39, cima]],
+      },
+      {
+        volumen: "Ovonic máximo",
+        forma: "caja",
+        color: "#242e41",
+        separacion: -2,
+        posiciones: [[0, 7, -P.placa - aislante - bateria]],
+      },
+      {
+        volumen: "Aislante",
+        forma: "caja",
+        color: "#c98a1b",
+        separacion: -1.3,
+        posiciones: [[0, 7, -P.placa - aislante]],
+      },
+      {
+        volumen: "V2207",
+        forma: "cilindro",
+        color: "#344257",
+        separacion: 1,
+        posiciones: enMotores(P.brazo),
+      },
+      {
+        volumen: "Barrido nominal",
+        forma: "aro",
+        medidas: [P.helicePulgadas * 25.4, P.helicePulgadas * 25.4, 0.6],
+        color: "#c91e42",
+        separacion: 1.6,
+        posiciones: enMotores(P.brazo + motor),
+      },
+      {
+        volumen: "Cámara provisional",
+        forma: "caja",
+        medidas: [21, 22, 15],
+        color: "#c98a1b",
+        separacion: -2.5,
+        posiciones: [[0, -54, bajoAdaptador - 15]],
+      },
+      {
+        volumen: "Cámara provisional",
+        forma: "cilindro",
+        medidas: [14, 14, 6],
+        lados: 24,
+        color: "#8a5c0d",
+        separacion: -2.5,
+        posiciones: [[0, -54, bajoAdaptador - 21]],
+      },
+    ];
     // Centros XY de una unión, en el orden de los cuadrantes.
     const puntos = (u) =>
       u.polar
@@ -479,7 +555,7 @@
               u.y0 + k * u.xy[1],
             ]),
           );
-    return { parametros: P, piezas, uniones, puntos };
+    return { parametros: P, piezas, uniones, montaje, puntos };
   }
   // Variante con otros parámetros. Sirve para comprobar la propagación.
   registro.con = (cambios) => ({

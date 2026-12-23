@@ -12,6 +12,7 @@ Clases: CONCEPTO, ESTIMACIÓN, SIMULACIÓN, MEDICIÓN, VALIDACIÓN FÍSICA. Una 
 | STEP = STL publicado | Relectura, volumen, diferencia simétrica y distancia | `tools/cad_c19.py --check` | Digital | Cumple. Separación máxima 0,127 mm en el carenado, por faceteado del STL |
 | Propagación de parámetros | Variante de cuatro parámetros | `tools/cad_c19.py --variante` | Digital | Cumple |
 | El comparador CAD detecta errores | Siete sabotajes | `tools/test_cad_c19.py` | Digital | Cumple |
+| Interferencias en variante | Booleanas con cuatro parámetros distintos | `tools/interferencias_c19.py --variante` | Digital | Cumple |
 | STEP abierto en un CAD por una persona | Revisión registrada | Ninguna | Digital | Pendiente, bloquea M2 |
 | Visor y descarga | Chromium, escritorio y Pixel 7 emulado | `tests/c19.e2e.cjs` | Digital | Cumple |
 | Masa impresa | Volumen × densidad nominal | `c19.js` | ESTIMACIÓN | 308,1 g |
