@@ -16,6 +16,8 @@
   const { PI, sqrt, max, min, hypot } = Math;
   const L = "https://www.ligpower.com/product/";
   const F = {
+    pdbHex: "https://www.mateksys.com/?portfolio=pdb-hex",
+    fchub: "https://www.mateksys.com/?portfolio=fchub-12s",
     at2312: L + "at2312-long-shaft-fixed-wing-motor.html",
     at2321: L + "at2321-long-shaft-fixed-wing-bldc-motor.html",
     at2814: L + "at2814-long-shaft-fixed-wing-motor.html",
@@ -148,6 +150,9 @@
     FC: c("Electrónica", "Controladora Matek H743-WING V3", "controladora", [36, 54, 13], 30, fab, F.fc, {
       nota: "Procesador H7 de 2 MB, dos unidades inerciales, barómetro, medida de corriente, tres reguladores y 13 salidas.",
     }),
+    // total: corriente continua de la placa. toma: de cada salida. escala: A por V.
+    PDBHEX: c("Energía", "Distribución Matek PDB-HEX", "distribucion", [40, 49, 6], 12, fab, F.pdbHex, { total: 140, toma: 60, tomas: 6, escala: 80 }),
+    FCHUB: c("Energía", "Distribución Matek FCHUB-12S V2", "distribucion", [50, 55, 6], 21, fab, F.fchub, { total: 280, toma: 70, tomas: 4, escala: 133.3 }),
     RX: c("Controles", "Receptor RP4TD ELRS de 2,4 GHz", "receptor", [16.3, 23.7, 4], 1.4, fab, F.receptor, {
       nota: "Enlace CRSF con la emisora de tierra. La altura es una reserva.",
     }),
@@ -470,6 +475,7 @@
       bateria: "B6S50",
       esc: ["ESC100", 1],
       // Batería bajo la transmisión, para no adelantar el centro de masas.
+      apila: true,
       bandeja: { y: -31, z: -5, ancho: 190 },
       bateriaZ: -8.4,
       mandos: [],
@@ -497,7 +503,8 @@
       discos: 1,
       bateria: "B6S50",
       esc: ["ESC100", 2],
-      bandeja: { y: -31.8, z: -5, ancho: 190 },
+      apila: true,
+      bandeja: { y: -32.2, z: -5, ancho: 180 },
       imuDetras: true,
       bateriaZ: -8.4,
       mandos: [],
@@ -553,8 +560,8 @@
       motivo: "hélice de 10 pulgadas en el rotor dibujado",
       extra: () => [["SERVO", 0, 66, 6.6, [0, 90, 0], { nombre: "Servo del motor de cola", funcion: 39 }]],
     },
-    X4: { ...multi(4, 91, PI / 4, mm(10) / 45, []), motivo: "hélice de 10 pulgadas en el rotor dibujado" },
-    X6: { ...multi(6, 91, PI / 6, mm(10) / 40.495, []), motivo: "hélice de 10 pulgadas en el rotor dibujado" },
+    X4: { ...multi(4, 91, PI / 4, mm(10) / 45, []), apila: true, bateriaZ: 3 / (mm(10) / 45), motivo: "hélice de 10 pulgadas en el rotor dibujado" },
+    X6: { ...multi(6, 91, PI / 6, mm(10) / 40.495, []), apila: true, bateriaZ: 0.25 / (mm(10) / 40.495), motivo: "hélice de 10 pulgadas en el rotor dibujado" },
     X8: { ...multi(8, 91, PI / 8, mm(10) / (91 * Math.sin(PI / 8) * 0.89), []), motivo: "hélice de 10 pulgadas en el rotor dibujado" },
   };
   // Leyes de forma del dibujo, sin duplicarlas aquí.
@@ -743,19 +750,28 @@
       zb = m.bateriaZ ? m.bateriaZ * k - bh : z0 * k - alto / 2,
       zt = m.bandeja ? m.bandeja.z * k : zb + bh + 1;
     const semi = (z) => (w * k - pared) * sqrt(max(0, 1 - ((z - z0 * k) / (h * k - pared)) ** 2));
+    const amperios = m.empuje
+        ? m.empuje[1] * (ensayo[m.empuje[0]]?.at(-1)[3] ?? 70) + (id === "VTOL" ? ensayo["AT2312 8×6"].at(-1)[3] : 0)
+        : id === "OR" ? 40 : 100 * m.esc[1],
+      reparto = reparte(amperios, m.esc[1]),
+      porPlaca = !reparto;
     const electronica = [
-      "GNSS",
-      ...(m.imuDetras ? [] : ["IMU1"]),
+      ...(m.imuDetras ? [] : ["GNSS", "IMU1"]),
       "RX",
       ...(m.mandos.length && id !== "DF" ? ["ASPD"] : []),
       "FC",
+      ...(reparto ? [reparto.ref] : []),
       ...Array(m.esc[1]).fill(m.esc[0]),
-      ...(m.imuDetras ? ["IMU1"] : []),
+      ...(m.imuDetras ? ["GNSS", "IMU1"] : []),
     ];
     const ancho = min(2 * semi(zt + 18) - 4, 2 * semi(zt) - 2, m.bandeja?.ancho ?? m.anchoMax ?? 150),
       renglones = [];
+    // Con poco largo, la controladora va sobre la placa de distribución.
+    const apilada = m.apila && reparto ? reparto.ref : null,
+      sube = apilada ? catalogo[apilada].medidas[2] + 2 : 0;
     for (const ref of electronica) {
-      const [cw, cd] = catalogo[ref].medidas,
+      if (ref === apilada) continue;
+      const [cw, cd] = (apilada && ref === "FC" ? [0, 1].map((i) => max(catalogo.FC.medidas[i], catalogo[apilada].medidas[i])) : catalogo[ref].medidas),
         real = ref === "RX" ? cw + 14 : cw + 4,
         fondo = ref === "RX" ? 62 : cd;
       // El primer renglón con hueco, sin estirarlo.
@@ -792,7 +808,7 @@
     };
     let avance = 4 - largo / 2;
     const cajas = renglones.map((r) => {
-      const c = [avance + r.fondo / 2, r.fondo, r.ancho / 2 - 1.5, zt, zt + (r.items.some((i) => i.ref === "FC") ? 18.5 : 12.5)];
+      const c = [avance + r.fondo / 2, r.fondo, r.ancho / 2 - 1.5, zt, zt + (r.items.some((i) => i.ref === "FC") ? 18.5 + sube : 12.5)];
       avance += r.fondo + 3;
       return c;
     });
@@ -830,8 +846,10 @@
     pon("BANDEJA", 0, yc, zt, [0, 0, 0], { medidas: [redondo(anchoB), redondo(largo), 2.5] }, true);
     let y = yc - largo / 2 + 4;
     for (const r of renglones) {
-      for (const i of r.items)
-        pon(i.ref, i.x - r.ancho / 2, y + r.fondo / 2, zt + 2.5 + (i.ref === "FC" ? 3 : 0.5), [0, 0, 0], {}, true);
+      for (const i of r.items) {
+        pon(i.ref, i.x - r.ancho / 2, y + r.fondo / 2, zt + 2.5 + (i.ref === "FC" ? 3 + sube : 0.5), [0, 0, 0], {}, true);
+        if (apilada && i.ref === "FC") pon(apilada, i.x - r.ancho / 2, y + r.fondo / 2, zt + 3, [0, 0, 0], {}, true);
+      }
       y += r.fondo + 3;
     }
     // Pitot en la punta del morro, o en el ala si hay hélice delante.
@@ -934,16 +952,13 @@
         `Los equipos no llegan a equilibrar: el centro de masas queda ${Math.round(Math.abs(cg - objetivo))} mm ${cg > objetivo ? "detrás" : "delante"} del objetivo.${lastre > 0 ? ` Harían falta unos ${Math.round(lastre)} g de lastre en el morro.` : ""}`,
       );
     }
-    // La placa de potencia de la controladora admite 90 A y dos variadores.
-    const amperios = m.empuje
-        ? m.empuje[1] * (ensayo[m.empuje[0]]?.at(-1)[3] ?? 70) + (id === "VTOL" ? ensayo["AT2312 8×6"].at(-1)[3] : 0)
-        : id === "OR" ? 40 : 100 * m.esc[1],
-      porPlaca = amperios <= 90 && m.esc[1] <= 2;
-    if (!porPlaca)
-      hallazgos.push(`La potencia no puede pasar por la controladora, que admite 90 A continuos y dos variadores. Hace falta una placa de distribución con medida de corriente, por elegir.`);
+    if (reparto) {
+      const p = catalogo[reparto.ref];
+      fila("Distribución", `${Math.round(amperios)} de ${p.total} A`, `${p.nombre.replace("Distribución ", "")}. Hasta ${Math.round(reparto.porToma)} A por toma, que admite ${p.toma} A continuos`);
+    }
     // Brújula junto a la potencia: dato geométrico, no una medida magnética.
     const g = lista.find((e) => e.ref === "GNSS"),
-      cerca = min(...lista.filter((e) => /^(ESC|B\d)/.test(e.ref)).map((e) => hypot(e.x - g.x, e.y - g.y, e.z - g.z)));
+      cerca = min(...lista.filter((e) => /^(ESC|B\d|PDB|FCHUB)/.test(e.ref)).map((e) => hypot(e.x - g.x, e.y - g.y, e.z - g.z)));
     if (cerca < 100) hallazgos.push(`La brújula queda a ${Math.round(cerca)} mm entre centros del equipo de potencia más cercano. Comprobar la interferencia magnética o elevar el GNSS.`);
     hallazgos.push(...m.hallazgos);
     return {
@@ -963,6 +978,7 @@
       minutos,
       amperios,
       porPlaca,
+      reparto: reparto && { ...reparto, apilada: !!apilada },
       bateria: m.bateria,
       esc: m.esc,
       ala: a,
@@ -971,6 +987,21 @@
       salidas: salidas(id, m, lista),
       dimensiones: casco ? casco.medidas.map((x) => Math.round(x * k)) : null,
     };
+  }
+  // La controladora admite 90 A continuos y dos variadores. Por encima, la placa
+  // de distribución más ligera con un 10 % de margen en total y en cada toma.
+  const MARGEN = 1.1;
+  function reparte(amperios, n) {
+    if (amperios <= 90 && n <= 2) return null;
+    const a = amperios / n;
+    for (const ref of ["PDBHEX", "FCHUB"]) {
+      const p = catalogo[ref],
+        porEsc = Math.ceil((a * MARGEN) / p.toma),
+        escs = porEsc > 1 ? 1 : Math.min(Math.floor(p.toma / (a * MARGEN)), Math.ceil(n / p.tomas)),
+        usadas = porEsc > 1 ? n * porEsc : Math.ceil(n / escs);
+      if (amperios * MARGEN <= p.total && usadas <= p.tomas) return { ref, porEsc, escs, usadas, porToma: (a * escs) / porEsc };
+    }
+    throw Error("Ninguna placa de distribución admite " + amperios + " A");
   }
   // Centro del componente a lo largo de y, según cómo está girado.
   function centroY(e) {
@@ -1011,7 +1042,7 @@
     return numera(o, deMotor, m.tipo === "sustentacion");
   }
   const ids = Object.keys(modelos);
-  const api = { ids, modelos, catalogo, ensayo, hipotesis, fuentes: F, grupoSalida, calcular, forma, movil, interpola, radio: radioFuselaje };
+  const api = { ids, modelos, catalogo, ensayo, hipotesis, fuentes: F, grupoSalida, reparte, calcular, forma, movil, interpola, radio: radioFuselaje };
   if (nodo) module.exports = api;
   else root.EquiposFlota = api;
 })(typeof window === "undefined" ? globalThis : window);

@@ -10,7 +10,7 @@ Referencia en NEXT_SESSION.md. C19 en revisión E, **M1 · Modelo digital**. No 
 | Madurez | Reglas y pruebas. Visible en el C19 | Interfaz de carga de evidencia |
 | Visor C19 | Seis vistas, siete piezas, corte, expediente | Selección directa, transparencia, teclado para girar |
 | Equipos de la flota | 19 modelos con catálogo, 3D, colocación, masas, salidas, armado, conexiones y ajuste geométrico | Estructura, soportes, cableado, precios, banco |
-| Equipos por separado | 31 fichas con despiece y conexiones | Medidas físicas e interior real |
+| Equipos por separado | 33 fichas con despiece y conexiones | Medidas físicas e interior real |
 | Sensores BySP | Calibración, ruido, trama, circuito impreso y cálculo MEMS | Revisión humana, placa fabricada, sensor y registros reales |
 | Motor Lab, Electronics Lab, Simulación | No existen | Todo |
 
