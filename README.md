@@ -1,6 +1,8 @@
 # BySP Aerospace OS V21
 
-[C19 · Cuadricóptero civil BySP](https://aerospace.historiasclinicas.net/c19.html) · Revisión B de ajuste mecánico con inventario COP y marco RP4TD. Ejecutar `node c19.test.cjs` y usar `python build_c19.py` para regenerar la cubierta. El prototipo no tiene validación de vuelo.
+[C19 · Cuadricóptero civil BySP](https://aerospace.historiasclinicas.net/c19.html) · Revisión C, montaje en seco, madurez M1. Corrige el carenado de la revisión B, que chocaba con la tornillería interior. Sin validación de vuelo.
+
+Pruebas: `node pruebas.cjs --e2e`. Estado y continuidad: [ingeniería](ENGINEERING_STATUS.md) · [auditoría](AUDIT.md) · [arquitectura](ARCHITECTURE.md) · [validación](VALIDATION_MATRIX.md) · [hoja de ruta](ROADMAP.md) · [limitaciones](KNOWN_LIMITATIONS.md) · [próxima sesión](NEXT_SESSION.md)
 
 [Explorar los 19 conceptos](https://aerospace.historiasclinicas.net/) · [Orbital O1](https://aerospace.historiasclinicas.net/#O1) · [Tailsitter](https://aerospace.historiasclinicas.net/#TS)
 
