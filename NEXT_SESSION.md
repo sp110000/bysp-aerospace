@@ -1,6 +1,6 @@
 # Próxima sesión
 
-La revisión C se fusionó en `main` (`b4ff259`, PR #16) y se comprobó en producción. Los sólidos STEP están en la rama `claude/modest-thompson-bc2gwr`, commit `@@H@@`. Comprueba si ya se fusionaron.
+La revisión C se fusionó en `main` (`b4ff259`, PR #16) y se comprobó en producción. Los sólidos STEP están en la rama `claude/modest-thompson-bc2gwr`, commit `5564b1e`. Comprueba si ya se fusionaron.
 
 **Hecho.** Registro maestro con contornos, piezas en build123d, STEP por pieza y de ensamble, comparación con los STL, variante paramétrica y autotest del comparador.
 
