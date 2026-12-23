@@ -11,7 +11,7 @@ Referencia en NEXT_SESSION.md. C19 en revisión E, **M1 · Modelo digital**. No 
 | Visor C19 | Seis vistas, siete piezas, corte, expediente | Selección directa, transparencia, teclado para girar |
 | Equipos de la flota | 19 modelos con catálogo, 3D, colocación, masas, salidas, armado, conexiones y ajuste geométrico | Estructura, soportes, cableado, precios, banco |
 | Equipos por separado | 31 fichas con despiece y conexiones | Medidas físicas e interior real |
-| Sensores BySP | Calibración, ruido, trama, conexiones de la placa y cálculo MEMS | Circuito impreso, placa, sensor y registros reales |
+| Sensores BySP | Calibración, ruido, trama, circuito impreso y cálculo MEMS | Revisión humana, placa fabricada, sensor y registros reales |
 | Motor Lab, Electronics Lab, Simulación | No existen | Todo |
 
 Holgura digital mínima entre carenado y unión interior: 0,99 mm. Masa impresa estimada, maciza en PETG: 308,1 g. Subtotal parcial de compras: 2 215 520 COP, consulta del 22 dic 2026.

@@ -30,6 +30,7 @@ tabla("bom", ["Pieza", "Descripción", "Cantidad"], S.materiales);
 tabla("target", ["Magnitud", "Valor típico del ICM-42688-P"], S.referencia);
 tabla("frame", ["Byte", "Tamaño", "Campo", "Contenido"], S.trama);
 q("hwdef").textContent = S.hwdef;
+q("boardSteps").replaceChildren(...S.montaje.map((t) => el("li", t)));
 q("sources").append(
   "Fuentes: ",
   ...[["ICM-42688-P", S.fuentes.icm], ["Puertos de la MatekH743", S.fuentes.hwdef], ["PolyMUMPs en Canadá", S.fuentes.mumps], ["Europractice", S.fuentes.europractice]].flatMap(([t, u]) => {

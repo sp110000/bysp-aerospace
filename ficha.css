@@ -314,3 +314,20 @@ pre {
     max-height: 45vh;
   }
 }
+figure {
+  margin: 0;
+}
+figure img {
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid #d6e0ee;
+  border-radius: 10px;
+}
+a.boton {
+  display: inline-block;
+  padding: 10px 14px;
+  border: 1px solid #d6e0ee;
+  border-radius: 10px;
+  text-align: center;
+}

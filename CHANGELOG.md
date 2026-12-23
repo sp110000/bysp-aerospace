@@ -1,5 +1,11 @@
 # Cambios
 
+## Placa BySP-IMU-1, revisión A · 2026-12-23
+- Esquema y circuito impreso de 20 × 20 mm en KiCad 7, generados por `tools/placa_imu.py` desde `projects/sensores/registro.js`. Archivos de fabricación, materiales y posiciones en un ZIP.
+- Corregida la orientación para ArduPilot: `ROTATION_ROLL_180`. La propuesta anterior decía `ROTATION_NONE` y habría invertido los ejes Y y Z.
+- El conector pasa de JST-GH a JST-SH: el GH no cabe entre los tornillos de una placa de 20 mm. Nuevo orden de pines.
+- Salida del cable del cubo de calibración ampliada a 14 mm.
+
 ## Armado, conexiones y sensores propios · 2026-12-23
 - Retiradas a petición del responsable la exclusión de D18 y L19 y el alcance de montaje en seco. Ambas aeronaves reciben motores, energía, electrónica y mandos.
 - `sistemas.html`: armado y desarmado paso a paso en 3D, esquema de conexiones y tabla de cables por aeronave, con CSV.

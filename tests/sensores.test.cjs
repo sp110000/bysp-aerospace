@@ -54,6 +54,16 @@ const redes = new Map();
 for (const [, , , n] of S.red) redes.set(n, (redes.get(n) ?? 0) + 1);
 for (const [n, k] of redes) assert(k >= 2, n + " suelta");
 assert.equal(redes.size, 8);
+// La placa publicada en KiCad lleva las mismas redes que el registro.
+const fs = require("node:fs"),
+  dir = __dirname + "/../projects/sensores/imu1/",
+  pcb = fs.readFileSync(dir + "BySP-IMU-1.kicad_pcb", "utf8"),
+  puestas = pcb.split("(footprint ").slice(1).flatMap((t) => {
+    const ref = /fp_text reference "([^"]+)"/.exec(t)[1];
+    return [...t.matchAll(/\(pad "([^"]+)"[^\n]*\n(?:(?!\(pad)[^\n]*\n)*?[^\n]*\(net \d+ "([^"]+)"\)/g)].map((m) => [ref, m[1], m[2]].join());
+  });
+assert.deepEqual(new Set(puestas), new Set(S.red.map(([a, b, , n]) => [a, b, n].join())));
+assert.match(S.hwdef, /ROTATION_ROLL_180/);
 // Cubo cerrado de 60 mm.
 const m = new Map(),
   cubo = S.cubo(BSP);

@@ -8,7 +8,7 @@
   };
   const etapas = [
     { id: "S0", nombre: "Sensor comercial", estado: "En el diseño", hecho: "Las dos unidades inerciales de la H743-WING en las 19 aeronaves.", falta: "Comprar una controladora y medir su ruido con esta herramienta." },
-    { id: "S1", nombre: "Placa BySP con chip comercial", estado: "Preparado", hecho: "Chip elegido, conexiones, lista de materiales, puerto reservado y espacio de 20 × 20 mm en cada bandeja.", falta: "Dibujar el circuito impreso, fabricarlo y soldarlo." },
+    { id: "S1", nombre: "Placa BySP con chip comercial", estado: "Circuito dibujado", hecho: "Esquema y circuito impreso de 20 × 20 mm en KiCad, con reglas de diseño sin errores y archivos de fabricación.", falta: "Revisión por una persona, fabricar, soldar y medir." },
     { id: "S2", nombre: "Calibración propia", estado: "Preparado", hecho: "Programa de seis posiciones, giro conocido y ruido de Allan. Cubo de calibración para imprimir.", falta: "Una mesa giratoria de velocidad conocida y registros reales." },
     { id: "S3", nombre: "Acelerómetro BySP", estado: "Cálculo inicial", hecho: "Calculadora de masa, muelle, capacidad y ruido.", falta: "Elementos finitos, máscaras, obleas compartidas y circuito de lectura." },
     { id: "S4", nombre: "Giroscopio BySP", estado: "Cálculo inicial", hecho: "Calculadora de excitación, lectura y ruido.", falta: "Primero cerrar S3. Necesita encapsulado al vacío y control de amplitud." },
@@ -50,29 +50,41 @@
     ["R2", "1", "10 kΩ, SYNC a tierra sin uso", "SYNC"],
     ["R2", "2", "", "GND"],
     ["J1", "1", "Conector", "3V3"],
-    ["J1", "2", "Conector", "SCK"],
-    ["J1", "3", "Conector", "MISO"],
+    ["J1", "2", "Conector", "CS"],
+    ["J1", "3", "Conector", "SCK"],
     ["J1", "4", "Conector", "MOSI"],
-    ["J1", "5", "Conector", "CS"],
+    ["J1", "5", "Conector", "MISO"],
     ["J1", "6", "Conector", "INT"],
     ["J1", "7", "Conector", "SYNC"],
     ["J1", "8", "Conector", "GND"],
+    ["J1", "MP", "Fijación del conector", "GND"],
   ];
   const materiales = [
     ["U1", "TDK ICM-42688-P, LGA-14 de 2,5 × 3 × 0,91 mm", 1],
-    ["C1", "Condensador X7R de 0,1 µF", 1],
-    ["C2", "Condensador X7R de 2,2 µF", 1],
-    ["C3", "Condensador X7R de 10 nF", 1],
-    ["R1, R2", "Resistencia de 10 kΩ", 2],
-    ["J1", "Conector JST-GH de 8 pines, paso de 1,25 mm", 1],
+    ["C1", "Condensador X7R 0603 de 0,1 µF", 1],
+    ["C2", "Condensador X7R 0603 de 2,2 µF", 1],
+    ["C3", "Condensador X7R 0603 de 10 nF", 1],
+    ["R1, R2", "Resistencia 0603 de 10 kΩ", 2],
+    ["J1", "Conector JST SM08B-SRSS-TB, 8 pines, paso de 1 mm", 1],
   ];
   // El controlador del chip ya existe en ArduPilot. Estas líneas son una
   // propuesta sin compilar para una copia del hwdef de la MatekH743.
   const hwdef = [
+    "# Chip boca arriba con X al morro y Z hacia arriba: ArduPilot pide media vuelta de alabeo.",
     "# IMU BySP en el puerto SPI3 externo. Propuesta sin compilar ni probar.",
     "SPIDEV bysp_imu SPI3 DEVID2 EXT_CS2 MODE3 2*MHZ 16*MHZ",
-    "IMU Invensensev3 SPI:bysp_imu ROTATION_NONE",
+    "IMU Invensensev3 SPI:bysp_imu ROTATION_ROLL_180",
   ].join("\n");
+  const montaje = [
+    "Revisar el diseño con una persona de electrónica antes de pedir la placa.",
+    "Soldar U1 por reflujo con plantilla. El punto del chip coincide con el triángulo de la placa, abajo a la izquierda de U1.",
+    "Soldar C1, C2, C3, R1, R2 y el conector J1.",
+    "Sin conectar nada, medir que no haya corto entre 3V3 (1) y GND (8).",
+    "Alimentar con 3,3 V y corriente limitada. No usar 5 V: el chip admite hasta 3,6 V.",
+    "Conectar cada pin de J1 a la señal del mismo nombre en SPI3, con CS a CS2. SYNC e INT quedan libres. Cable corto.",
+    "Fijar con tornillos M2 de cabeza de hasta 3,8 mm, sin doblar la placa, y la flecha X hacia el morro.",
+    "Compilar ArduPilot con las líneas propuestas y comprobar cada eje con el cubo. Para desarmar, quitar la energía, el cable y los tornillos.",
+  ];
   const trama = [
     ["0", "2", "Inicio", "0xB5 0x1D"],
     ["2", "1", "Versión", "1"],
@@ -91,9 +103,9 @@
     const { extrude, disk, move } = B,
       z = 48,
       agujeros = [-7.4, 7.4].flatMap((x) => [-7.4, 7.4].map((y) => disk(0.9, x, y, 16))),
-      base = [[-30, -30], [30, -30], [30, 30], [5, 30], [-5, 30], [-30, 30]],
-      marco = [[-30, -30], [30, -30], [30, 30], [5, 30], [5, 12], [12, 12], [12, -12], [-12, -12], [-12, 12], [-5, 12], [-5, 30], [-30, 30]],
-      fondo = [[5, 30], [-5, 30], [-5, 12], [-12, 12], [-12, -12], [12, -12], [12, 12], [5, 12]],
+      base = [[-30, -30], [30, -30], [30, 30], [7, 30], [-7, 30], [-30, 30]],
+      marco = [[-30, -30], [30, -30], [30, 30], [7, 30], [7, 12], [12, 12], [12, -12], [-12, -12], [-12, 12], [-7, 12], [-7, 30], [-30, 30]],
+      fondo = [[7, 30], [-7, 30], [-7, 12], [-12, 12], [-12, -12], [12, -12], [12, 12], [7, 12]],
       junta = (t) => t.every((p) => p[2] === z);
     return [
       ...extrude(base, z, agujeros).filter((t) => !junta(t)),
@@ -101,7 +113,7 @@
       ...extrude(fondo, z, agujeros).filter(junta),
     ];
   }
-  const api = { etapas, referencia, red, materiales, hwdef, trama, cubo, fuentes: F };
+  const api = { etapas, referencia, red, materiales, hwdef, montaje, trama, cubo, fuentes: F };
   if (typeof module === "object") module.exports = api;
   else root.SensoresBySP = api;
 })(typeof window === "undefined" ? globalThis : window);

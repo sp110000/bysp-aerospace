@@ -1,3 +1,4 @@
 node_modules/
 __pycache__/
 *.zip
+!projects/sensores/imu1/*.zip
