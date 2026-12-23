@@ -208,7 +208,7 @@ function esquema(r) {
   linea([[170, 55], [950, 55]], rojo, 5);
   caja(20, 25, 160, 60, "Batería", EquiposFlota.catalogo[r.bateria].nombre.replace("Batería ", ""));
   if (r.porPlaca) caja(330, 25, 220, 60, "Placa de potencia", "integrada en la controladora");
-  else caja(330, 25, 220, 60, "Placa de distribución", "por elegir, con sensor", "#fff1d6", "#d99a2b");
+  else caja(330, 25, 220, 60, "Placa de distribución", EquiposFlota.catalogo[r.reparto.ref].nombre.replace("Distribución ", ""));
   caja(640, 25, 180, 60, n > 1 ? `${n} variadores` : "1 variador", EquiposFlota.catalogo[r.esc[0]].nombre.replace("Variador ", ""));
   caja(920, 25, 180, 60, n > 1 ? `${n} ${fases.toLowerCase()}` : "1 motor", "tres fases cada uno");
   // Controladora.

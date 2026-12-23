@@ -3,7 +3,7 @@
 - Los equipos de la flota son un diseño de escritorio. No están diseñados la estructura de las alas, los soportes, el cableado ni la refrigeración. El tamaño real es una propuesta.
 - VTOL: margen estático negativo en crucero. AV: necesita lastre en el morro. TW: cuatro motores en línea, sin control de cabeceo en vertical. OR: sin dato de sustentación. DF, OR, CX y AE: sin mezcla estándar de ArduPilot comprobada. TW: sin función de motor asignada.
 - Algunas piezas no tienen producto o medida publicada: hélices, Pitot, sensores de ángulo y revoluciones, transmisiones de CX y TA, batido de OR. Aparecen en ámbar o marcadas en la lista.
-- El armado describe el orden y las conexiones. Las fijaciones al casco y la placa de distribución están por diseñar o elegir. La sección de cable es una estimación.
+- El armado describe el orden y las conexiones. Las fijaciones al casco están por diseñar. Los límites de las placas de distribución son los publicados, sin ensayo térmico dentro del casco. Donde un variador usa dos tomas, el reparto entre ellas depende de cables iguales y hay que medirlo. La sección de cable es una estimación.
 - BySP-IMU-1: sin reglas eléctricas automáticas (KiCad 7 no las ofrece por consola). Las dos figuras de ejes de la ficha del chip se contradicen en Y; se usa la 15 y hay que confirmarla con el cubo. El conector no tiene cierre.
 - Sensores BySP: no hay placa fabricada, sensor ni registro real. Las líneas de ArduPilot están sin compilar. El cálculo MEMS omite efectos parásitos y no se ha comparado con elementos finitos.
 - Los precios de los equipos de la flota no se han consultado.

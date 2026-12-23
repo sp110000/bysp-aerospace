@@ -23,8 +23,8 @@
       va = (de, a, que, como, n, tipo) => o.push({ de, a, que, como, n, tipo });
     va("Batería", reparto, "Positivo y negativo", `${calibre(r.amperios)} o más para ${Math.round(r.amperios)} A. ${r.amperios > 60 ? "Un XT60 no basta" : "Conector XT60"}`, 1, "potencia");
     if (!r.porPlaca) va("Placa de distribución", "Controladora", "Alimentación BAT y GND", "18 AWG. Solo alimenta la placa y los servos", 1, "potencia");
-    if (!r.porPlaca) va("Placa de distribución", "Controladora", "Medida de corriente", "Entrada Curr, según el sensor elegido", 1, "senal");
-    va(reparto, "Variadores", "Positivo y negativo", `${calibre(porEsc)} o el cable de fábrica del variador`, nEsc, "potencia");
+    if (!r.porPlaca) va("Placa de distribución", "Controladora CU2", "Medida de corriente, Curr y GND", `BATT_CURR_PIN = 7, BATT_AMP_PERVLT = ${E.catalogo[r.reparto.ref].escala}`, 1, "senal");
+    va(reparto, "Variadores", "Positivo y negativo", `${calibre(porEsc)} o el cable de fábrica del variador${!r.reparto ? "" : r.reparto.porEsc > 1 ? `. ${r.reparto.porEsc} tomas por variador, con cables iguales` : r.reparto.escs > 1 ? `. Hasta ${r.reparto.escs} por toma` : ". Uno por toma"}`, nEsc, "potencia");
     const interna = id === "H1";
     va("Variadores", id === "O1" ? "Ventiladores" : "Motores", "Tres fases", "Orden libre. Invertir dos cambia el giro", nEsc, "potencia");
     const motor = r.salidas.filter((s) => !/ervo|Actuador|Paso de cola/.test(s[1])),
@@ -110,9 +110,10 @@
       );
     paso(
       "Bandeja, fuera de la aeronave",
-      [...de((e) => e.ref === "BANDEJA"), ...de(es.electronica), ...de(es.variador)],
+      [...de((e) => e.ref === "BANDEJA"), ...de(es.electronica), ...de((e) => e.forma === "distribucion"), ...de(es.variador)],
       [
-        "Montar la controladora sobre goma, con la flecha al morro.",
+        ...(r.reparto ? [`Fijar la ${E.catalogo[r.reparto.ref].nombre.replace("Distribución", "placa")} sobre separadores aislantes. Soldar batería y variadores, y su condensador en la entrada.`] : []),
+        r.reparto?.apilada ? "Montar la controladora encima, con separadores de nailon, goma y una lámina aislante. La flecha va al morro." : "Montar la controladora sobre goma, con la flecha al morro.",
         `Fijar ${plural(r.esc[1], "variador", "variadores")} con el disipador descubierto.`,
         "Pegar el receptor con las antenas a 90°.",
         ...(L.some((e) => e.ref === "ASPD") ? ["Fijar el sensor de velocidad del aire."] : []),

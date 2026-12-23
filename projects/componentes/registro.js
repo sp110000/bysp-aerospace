@@ -52,6 +52,24 @@
       desarmar: ["Desconectar la batería.", "Soltar las tres fases y la sujeción del aro.", "Sacar el conjunto por la popa de la góndola."],
       conectar: [["Fases A, B y C", "Salidas del variador", "Orden libre. Invertir dos cambia el sentido de giro"]],
     },
+    distribucion: {
+      piezas: [["Placa", 2, [0, 0, 0]], ["Resistencia de medida", 1, [0, 0, 8]], ["Regulador", 1, [0, 0, 16]], ["Conector", 1, [0, 0, 8]], ["Contactos de batería", 2, [0, 0, 4]], ["Tomas", 6, [0, 0, 4]]],
+      armar: [
+        "Fijarla con tornillos M3 y separadores aislantes de nailon.",
+        "Soldar a la entrada los cables de batería y el condensador, con la polaridad marcada en la placa.",
+        "Soldar cada variador a su toma, rojo a + y negro a −.",
+        "Medir que no haya corto entre + y − antes de conectar la batería.",
+      ],
+      desarmar: ["Desconectar la batería y esperar a que se descargue el condensador.", "Desoldar variadores y batería. Aislar cada punta.", "Soltar los tornillos."],
+      conectar: [
+        ["Entrada + y −", "Batería", "Más de 6S no corresponde a esta flota"],
+        ["Tomas + y −", "Variadores", "Reparto indicado en la tabla de cada aeronave"],
+        ["Vbat y G", "BAT y GND de la controladora", "Alimenta la controladora"],
+        ["Curr y G", "CU2 y GND de la controladora", "Señal de 0 a 3,3 V"],
+        ["Salidas del regulador", "Sin conectar", "La controladora ya tiene sus reguladores"],
+        ["S y Tlm", "Sin conectar", "La señal va directa de la controladora al variador"],
+      ],
+    },
     variador: {
       piezas: [["Placa y funda", 1, [0, 0, 0]], ["Etiqueta", 1, [0, 0, 8]], ["Disipador", 7, [0, 0, 16]]],
       armar: [
@@ -202,13 +220,14 @@
       op = e.forma === "transmision" ? { mastil: e.medidas[2] + 20 } : {},
       s = C.construir(e, op),
       f = formas[e.forma],
-      total = f.piezas.reduce((a, p) => a + (p[0] === "Palas" || p[0].startsWith("Rotor de 12") ? (e.palas ?? p[1]) : p[1]), 0);
+      varia = (p) => (p[0] === "Tomas" ? e.tomas : p[0] === "Palas" || p[0].startsWith("Rotor de 12") ? (e.palas ?? p[1]) : p[1]),
+      total = f.piezas.reduce((a, p) => a + varia(p), 0);
     if (total !== s.length) throw Error(`${ref}: ${s.length} sólidos y ${total} nombrados`);
     let i = 0;
     // El despiece se ajusta al tamaño de cada equipo.
     const alto = Math.max(e.medidas[2], 12) / (e.forma === "motor" || e.forma === "edf" ? 55 : e.forma === "transmision" ? 74 : 24);
     return f.piezas.map(([nombre, n, d]) => {
-      const m = nombre.startsWith("Rotor de 12") ? (e.palas ?? n) : n,
+      const m = varia([nombre, n]),
         solidos = s.slice(i, (i += m));
       return { nombre, cantidad: m, d: d.map((x) => x * Math.min(1.6, Math.max(0.5, alto))), solidos };
     });

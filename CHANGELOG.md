@@ -1,5 +1,11 @@
 # Cambios
 
+## Placa de distribución · 2026-12-23
+- Elegida para las 10 aeronaves que superan lo que admite la controladora, con un 10 % de margen en total y por toma. Matek PDB-HEX (140 A) en TW, H1, TA, Y3 y X4. Matek FCHUB-12S V2 (280 A) en O1, VTOL, CX, X6 y X8.
+- Medida de corriente a la entrada CU2 de la controladora, con la escala publicada para cada placa.
+- En H1, CX, X4 y X6 la controladora va montada sobre la placa, por falta de largo. Bandejas y masas recalculadas, sin choques. Los cascos no cambian.
+- Dos fichas nuevas en `componentes.html`. El catálogo suma 33.
+
 ## Placa BySP-IMU-1, revisión A · 2026-12-23
 - Esquema y circuito impreso de 20 × 20 mm en KiCad 7, generados por `tools/placa_imu.py` desde `projects/sensores/registro.js`. Archivos de fabricación, materiales y posiciones en un ZIP.
 - Corregida la orientación para ArduPilot: `ROTATION_ROLL_180`. La propuesta anterior decía `ROTATION_NONE` y habría invertido los ejes Y y Z.

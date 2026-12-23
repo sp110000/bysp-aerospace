@@ -248,6 +248,23 @@
       o.push({ color: C.metal, f: cil(0, 0, 0, rb * 0.86, l * 0.6) });
       return o;
     },
+    // Placa con lengüeta de entrada, tomas doradas a los lados y resistencia de medida.
+    distribucion({ medidas: [w, d, h], tomas }) {
+      const cola = w > 45 ? 5 : 9,
+        fondo = d - cola,
+        y0 = -cola / 2,
+        o = [
+          { color: C.azul, f: extrude(rect(w, fondo, 0, y0, 4), 1.6, [-15.25, 15.25].flatMap((x) => [-15.25, 15.25].map((y) => disk(1.5, x, y0 + y, 14)))) },
+          { color: C.azul, f: caja(0, d / 2 - cola / 2 - 0.5, 0, 18, cola + 1, 1.6) },
+          { color: C.metal, f: caja(0, d / 2 - cola - 5, 1.6, 9, 5, 1.6) },
+          { color: C.negro, f: caja(-6, y0 + 3, 1.6, 10, 10, h - 1.6) },
+          { color: C.blanco, f: caja(0, -d / 2 + 7, 1.6, 10, 4, 2.95) },
+        ];
+      for (const x of [-4.5, 4.5]) o.push({ color: C.cobre, f: caja(x, d / 2 - 2.5, 1.6, 6, 4, 0.15) });
+      for (let i = 0; i < tomas; i++)
+        o.push({ color: C.cobre, f: caja((i % 2 ? 1 : -1) * (w / 2 - 2.6), y0 + ((i >> 1) - (tomas / 2 - 1) / 2) * 8, 1.6, 4, 5, 0.15) });
+      return o;
+    },
     variador({ medidas: [w, d, h] }) {
       const o = [
         { color: C.negro, f: caja(0, 0, 0, w, d, h * 0.62, 1.2) },

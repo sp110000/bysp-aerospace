@@ -38,6 +38,21 @@ for (const id of E.ids) {
     assert.equal(r.lista.some((e) => e.ref === ref), re.test(t), id + " " + ref);
   assert.equal(r.porPlaca, r.amperios <= 90 && r.esc[1] <= 2);
   assert.equal(c.some((x) => x.de === "Placa de distribución"), !r.porPlaca);
+  // La placa elegida admite la corriente con un 10 % de margen, en total y por toma.
+  assert.equal(r.lista.filter((e) => e.forma === "distribucion").length, r.porPlaca ? 0 : 1, id);
+  if (r.reparto) {
+    const placa = E.catalogo[r.reparto.ref],
+      { porEsc, escs, usadas } = r.reparto,
+      n = r.esc[1];
+    assert(1.1 * r.amperios <= placa.total, id + " total");
+    assert((1.1 * (r.amperios / n) * escs) / porEsc <= placa.toma, id + " toma");
+    assert(usadas <= placa.tomas && usadas * escs >= n * porEsc, id + " tomas");
+    assert(c.some((x) => x.a === "Controladora CU2" && x.como.endsWith("= " + placa.escala)), id);
+  }
 }
+assert.equal(E.reparte(90, 2), null);
+assert.equal(E.reparte(100, 1).ref, "PDBHEX");
+assert.equal(E.reparte(130, 4).ref, "FCHUB");
+assert.throws(() => E.reparte(300, 8), /Ninguna placa/);
 assert.equal(M.calibre(30), "12 AWG");
 console.log("Montaje: 19 aeronaves y " + R.refs.length + " equipos");
