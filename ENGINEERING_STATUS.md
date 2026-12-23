@@ -1,11 +1,11 @@
 # Estado de ingeniería · 23 dic 2026
 
-Commit de referencia: `4b144be`. C19 en revisión C, **M1 · Modelo digital**. No hay piezas fabricadas, medidas ni ensayadas registradas.
+Referencia en NEXT_SESSION.md. C19 en revisión C, **M1 · Modelo digital**. No hay piezas fabricadas, medidas ni ensayadas registradas.
 
 | Módulo | Implementado y probado | Falta |
 |---|---|---|
-| Registro C19 | Parámetros, uniones, volúmenes, BOM, madurez, historial | Contornos de tres piezas |
-| Exportación | STL, 3MF, CSV, JSON y ZIP verificados al reabrir | STEP, DXF, SVG, OBJ, PDF. GLB existe solo en Colección |
+| Registro C19 | Parámetros, uniones, volúmenes, BOM, madurez, historial | Posiciones de componentes comerciales |
+| Exportación | STL, 3MF, CSV, JSON, ZIP y STEP verificados al reabrir | DXF, SVG, OBJ, PDF. GLB existe solo en Colección |
 | Interferencias | 64 sólidos, tornillería nominal de cinco uniones | Cables, antenas, cintas, tornillos de motor y torre |
 | Madurez | Reglas y pruebas. Visible en el C19 | Interfaz de carga de evidencia |
 | Visor C19 | Seis vistas, siete piezas, corte, expediente | Selección directa, transparencia, teclado para girar |

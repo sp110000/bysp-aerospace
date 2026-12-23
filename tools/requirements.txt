@@ -3,3 +3,5 @@ trimesh==5.2.6
 numpy==2.5.5
 scipy==1.18.1
 networkx
+build123d==0.15.0
+rtree

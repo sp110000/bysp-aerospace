@@ -11,6 +11,7 @@ pip install -r tools/requirements.txt && python build_c19.py --check && python t
 
 - Los datos del C19 se editan en `projects/c19/registro.js`.
 - Geometría nueva implica revisión nueva e historial.
+- Tras cambiar el registro, ejecuta `python tools/cad_c19.py` y después `--check`, `--variante` y `python tools/test_cad_c19.py`.
 - No subas la madurez sin la evidencia que pide `core/madurez.js`.
 - No inventes precios, medidas ni ensayos. Usa `null`, que se imprime como "Sin dato".
 - Fusionar en `main` publica el sitio.

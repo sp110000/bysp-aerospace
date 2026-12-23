@@ -45,7 +45,11 @@
         semiancho: 32,
         alto: 45,
         pared: 2,
-        oreja: { x: 39, y: 10, espesor: 2.5 },
+        // Fracción del semilargo donde empiezan los casquetes elípticos.
+        nariz: 0.57,
+        cola: 0.42,
+        oreja: { x: 39, y: 10, espesor: 2.5, x0: 29, x1: 44, largo: 32 },
+        entradas: { y: [34, 40, 46], ancho: 28, paso: 2.6, z: 23 },
         // Alivio para arandela Ø7 y tuerca M3 en las cuatro uniones interiores.
         alivio: { radio: 4.5, alto: 8 },
       },
@@ -59,41 +63,6 @@
       origen: "fabricante",
       fuente: "DIN 125 y DIN 985, valores nominales de catálogo",
     },
-    // zs y zi son las caras de apoyo superior e inferior del paquete unido.
-    uniones: [
-      {
-        id: "U1",
-        nombre: "Unión interior de brazo",
-        polar: 43,
-        zs: 10,
-        zi: -3,
-      },
-      { id: "U2", nombre: "Unión exterior y pata", polar: 56, zs: 10, zi: -58 },
-      {
-        id: "U3",
-        nombre: "Orejas del carenado",
-        xy: [39, 10],
-        y0: 0,
-        zs: 12.5,
-        zi: 7,
-      },
-      {
-        id: "U4",
-        nombre: "Adaptador óptico",
-        xy: [12, 12],
-        y0: -54,
-        zs: 0,
-        zi: -6,
-      },
-      {
-        id: "U5",
-        nombre: "Marco del receptor",
-        xy: [17, 0],
-        y0: 39,
-        zs: 13,
-        zi: 7,
-      },
-    ],
     volumenes: {
       ESC: {
         size: [44, 45.6, 8],
@@ -307,7 +276,7 @@
         },
       ],
       bloqueos: [
-        "M2 · El carenado se genera por script como malla. Falta un sólido paramétrico con exportación STEP.",
+        "M2 · Los sólidos STEP existen y coinciden con los STL. Falta que una persona responsable los abra y revise en CAD.",
         "M3 · Ninguna dimensión comercial se ha medido sobre una pieza física.",
         "M4 · No hay registro de piezas impresas.",
       ],
@@ -333,19 +302,191 @@
       },
     ],
   };
-  // Centros XY de una unión, en el orden de los cuadrantes.
-  registro.puntos = (u) =>
-    u.polar
-      ? registro.parametros.angulos.map((g) => {
-          const a = (g * Math.PI) / 180;
-          return [Math.cos(a) * u.polar, Math.sin(a) * u.polar];
-        })
-      : [-1, 1].flatMap((s) =>
-          (u.xy[1] ? [-1, 1] : [0]).map((k) => [
-            s * u.xy[0],
-            u.y0 + k * u.xy[1],
-          ]),
-        );
+  // Todo lo que depende de los parámetros. Coordenadas de pieza con apoyo en Z = 0.
+  // taladros: [x, y, radio]. calados: [ancho, largo, x, y, chaflán de esquina].
+  // poses: [x, y, z, giro en radianes, separación en el despiece].
+  function derivar(P) {
+    const giros = P.angulos.map((g) => (g * Math.PI) / 180);
+    const polar = (a, r) => [Math.cos(a) * r, Math.sin(a) * r];
+    const m3 = P.taladro / 2,
+      mastil = P.diametroMotores / 2,
+      cima = P.brazo + P.placa,
+      adaptador = 3;
+    const par = (x, ys) => ys.flatMap((y) => [-x, x].map((u) => [u, y, m3]));
+    const brazos = giros.flatMap((a) =>
+      [P.unionInterior, P.unionExterior].map((r) => [...polar(a, r), m3]),
+    );
+    const placa = [
+      [-50, -44],
+      [-23, -78],
+      [23, -78],
+      [50, -44],
+      [50, 44],
+      [22, 76],
+      [-22, 76],
+      [-50, 44],
+    ];
+    const grafito = "#34455f",
+      blanco = "#eef3fa",
+      rojo = "#ca1036";
+    const piezas = [
+      {
+        id: "01",
+        nombre: "Quilla y soporte de cámara",
+        color: grafito,
+        contorno: placa,
+        alto: P.placa,
+        taladros: [...brazos, ...par(12, [-66, -42])],
+        calados: [-1, 1].flatMap((s) =>
+          [-11, 11].map((y) => [4, 15, s * 24, y, 0.75]),
+        ),
+        poses: [[0, 0, -P.placa, 0, -1]],
+      },
+      {
+        id: "02",
+        nombre: "Brazo C19",
+        color: blanco,
+        contorno: [
+          [32, -8],
+          [35, -11],
+          [mastil - 21, -11],
+          [mastil - 12, -16],
+          [mastil + 10, -16],
+          [mastil + 17, -9],
+          [mastil + 17, 9],
+          [mastil + 10, 16],
+          [mastil - 12, 16],
+          [mastil - 21, 11],
+          [35, 11],
+          [32, 8],
+        ],
+        alto: P.brazo,
+        taladros: [
+          [P.unionInterior, 0, m3],
+          [P.unionExterior, 0, m3],
+          [mastil, 0, 3.6],
+          ...[-8, 8].flatMap((y) =>
+            [mastil - 8, mastil + 8].map((x) => [x, y, m3]),
+          ),
+        ],
+        poses: giros.map((a) => [0, 0, 0, a, 0]),
+      },
+      {
+        id: "03",
+        nombre: "Puente superior",
+        color: "#a5b2bf",
+        contorno: placa,
+        alto: P.placa,
+        taladros: [
+          ...brazos,
+          ...par(15.25, [-15.25, 15.25]),
+          ...par(17, [39]),
+          ...par(P.carenado.oreja.x, [-P.carenado.oreja.y, P.carenado.oreja.y]),
+          [0, 0, 6.5],
+        ],
+        poses: [[0, 0, P.brazo, 0, 1]],
+      },
+      {
+        id: "04",
+        nombre: "Pata",
+        color: grafito,
+        cilindro: 7,
+        alto: P.pata,
+        taladros: [[0, 0, m3]],
+        poses: giros.map((a) => [
+          ...polar(a, P.unionExterior),
+          -P.placa - P.pata,
+          0,
+          -2,
+        ]),
+      },
+      {
+        id: "05",
+        nombre: "Carenado Colombia",
+        color: blanco,
+        carenado: true,
+        poses: [[0, 0, cima, 0, 3.2]],
+      },
+      {
+        id: "06",
+        nombre: "Adaptador óptico de banco",
+        color: rojo,
+        rectangulo: [38, 36, 0, 0, 4],
+        alto: adaptador,
+        taladros: [...par(12, [-12, 12]), [0, 0, 8]],
+        calados: [-1, 1].map((s) => [3, 14, s * 13, 0, 0.6]),
+        poses: [[0, -54, -P.placa - adaptador, 0, -1.8]],
+      },
+      {
+        id: "07",
+        nombre: "Marco del receptor RP4TD",
+        color: rojo,
+        rectangulo: [41, 22, 0, 0, 2],
+        alto: 3,
+        ventana: [24.5, 17.2, 0, 0, 0],
+        taladros: par(17, [0]),
+        poses: [[0, 39, cima, 0, 1.6]],
+      },
+    ];
+    // zs y zi son las caras de apoyo superior e inferior del paquete unido.
+    const uniones = [
+      {
+        id: "U1",
+        nombre: "Unión interior de brazo",
+        polar: P.unionInterior,
+        zs: cima,
+        zi: -P.placa,
+      },
+      {
+        id: "U2",
+        nombre: "Unión exterior y pata",
+        polar: P.unionExterior,
+        zs: cima,
+        zi: -P.placa - P.pata,
+      },
+      {
+        id: "U3",
+        nombre: "Orejas del carenado",
+        xy: [P.carenado.oreja.x, P.carenado.oreja.y],
+        y0: 0,
+        zs: cima + P.carenado.oreja.espesor,
+        zi: P.brazo,
+      },
+      {
+        id: "U4",
+        nombre: "Adaptador óptico",
+        xy: [12, 12],
+        y0: -54,
+        zs: 0,
+        zi: -P.placa - adaptador,
+      },
+      {
+        id: "U5",
+        nombre: "Marco del receptor",
+        xy: [17, 0],
+        y0: 39,
+        zs: cima + 3,
+        zi: P.brazo,
+      },
+    ];
+    // Centros XY de una unión, en el orden de los cuadrantes.
+    const puntos = (u) =>
+      u.polar
+        ? giros.map((a) => polar(a, u.polar))
+        : [-1, 1].flatMap((s) =>
+            (u.xy[1] ? [-1, 1] : [0]).map((k) => [
+              s * u.xy[0],
+              u.y0 + k * u.xy[1],
+            ]),
+          );
+    return { parametros: P, piezas, uniones, puntos };
+  }
+  // Variante con otros parámetros. Sirve para comprobar la propagación.
+  registro.con = (cambios) => ({
+    ...registro,
+    ...derivar({ ...registro.parametros, ...cambios }),
+  });
+  Object.assign(registro, derivar(registro.parametros));
   if (typeof module === "object") module.exports = registro;
   else root.RegistroC19 = registro;
 })(typeof window === "undefined" ? globalThis : window);

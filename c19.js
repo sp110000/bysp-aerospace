@@ -18,24 +18,6 @@ function civilQuad(B, O, skin, R) {
   const xy = (a, r) => [Math.cos(a) * r, Math.sin(a) * r];
   const stations = P.angulos.map((g) => (g * Math.PI) / 180);
   const mast = P.diametroMotores / 2;
-  const hole = (x, y) => B.disk(P.taladro / 2, x, y, 32, 0.031);
-  const pairs = (x, ys) => ys.flatMap((y) => [-x, x].map((u) => hole(u, y)));
-  const armHoles = stations.flatMap((a) =>
-    [P.unionInterior, P.unionExterior].map((r) => hole(...xy(a, r))),
-  );
-  const rim = [
-    [-50, -44],
-    [-23, -78],
-    [23, -78],
-    [50, -44],
-    [50, 44],
-    [22, 76],
-    [-22, 76],
-    [-50, 44],
-  ];
-  const slots = [-1, 1].flatMap((s) =>
-    [-11, 11].map((y) => B.rect(4, 15, s * 24, y, 0.75)),
-  );
   const [n, encoded] = skin;
   const buf = Uint8Array.from(atob(encoded), (a) => a.charCodeAt(0)).buffer;
   const v = new Float32Array(buf, 0, n * 3),
@@ -131,92 +113,46 @@ function civilQuad(B, O, skin, R) {
         );
         d.items.at(-1).union = u.id;
       }
-  const foot = d.parts.find((t) => t.id === "04").f;
+  // Sólidos de malla de cada pieza. tools/cad_c19.py construye los mismos en STEP.
+  function malla(t) {
+    if (t.carenado) return cover;
+    const foot = t.cilindro;
+    return B.extrude(
+      foot ? B.disk(foot) : (t.contorno ?? B.rect(...t.rectangulo)),
+      t.alto,
+      [
+        ...(t.ventana ? [B.rect(...t.ventana)] : []),
+        ...t.taladros.map(([x, y, r]) =>
+          foot || r !== P.taladro / 2
+            ? B.disk(r, x, y, 24, foot ? 0.021 : 0)
+            : B.disk(r, x, y, 32, 0.031),
+        ),
+        ...(t.calados ?? []).map((q) => B.rect(...q)),
+      ],
+    );
+  }
   d.parts = [];
-  function add(id, label, f, color, poses) {
-    const volume = B.vol(f);
-    const part = {
-      id,
-      label,
+  for (const t of R.piezas) {
+    const f = malla(t),
+      volume = B.vol(f);
+    d.parts.push({
+      id: t.id,
+      label: t.nombre,
       f,
-      color,
+      color: t.color,
       volume,
-      qty: poses.length,
+      qty: t.poses.length,
       grams: (volume * 1.27) / 1000,
       ...B.bounds(f),
-    };
-    d.parts.push(part);
-    for (const [x, y, z, a, explode] of poses)
-      d.items.push({ id, color, explode, f: B.move(f, x, y, z, a) });
+    });
+    for (const [x, y, z, a, explode] of t.poses)
+      d.items.push({
+        id: t.id,
+        color: t.color,
+        explode,
+        f: B.move(f, x, y, z, a),
+      });
   }
-  const frame = "#34455f",
-    white = "#eef3fa",
-    red = "#ca1036";
-  add(
-    "01",
-    "Quilla y soporte de cámara",
-    B.extrude(rim, P.placa, [...armHoles, ...slots, ...pairs(12, [-66, -42])]),
-    frame,
-    [[0, 0, -P.placa, 0, -1]],
-  );
-  const arm = [
-    [32, -8],
-    [35, -11],
-    [mast - 21, -11],
-    [mast - 12, -16],
-    [mast + 10, -16],
-    [mast + 17, -9],
-    [mast + 17, 9],
-    [mast + 10, 16],
-    [mast - 12, 16],
-    [mast - 21, 11],
-    [35, 11],
-    [32, 8],
-  ];
-  add(
-    "02",
-    "Brazo C19",
-    B.extrude(arm, P.brazo, [
-      hole(P.unionInterior, 0),
-      hole(P.unionExterior, 0),
-      B.disk(3.6, mast, 0),
-      ...[-8, 8].flatMap((y) => [mast - 8, mast + 8].map((x) => hole(x, y))),
-    ]),
-    white,
-    stations.map((a) => [0, 0, 0, a, 0]),
-  );
-  add(
-    "03",
-    "Puente superior",
-    B.extrude(rim, P.placa, [
-      ...armHoles,
-      ...pairs(15.25, [-15.25, 15.25]),
-      ...pairs(17, [39]),
-      ...pairs(39, [-10, 10]),
-      B.disk(6.5),
-    ]),
-    "#a5b2bf",
-    [[0, 0, P.brazo, 0, 1]],
-  );
-  add(
-    "04",
-    "Pata",
-    foot,
-    frame,
-    stations.map((a) => [...xy(a, P.unionExterior), -P.placa - P.pata, 0, -2]),
-  );
-  add("05", "Carenado Colombia", cover, white, [[0, 0, 10, 0, 3.2]]);
-  add(
-    "06",
-    "Adaptador óptico de banco",
-    B.extrude(B.rect(38, 36, 0, 0, 4), 3, [
-      ...pairs(12, [-12, 12]),
-      B.disk(8),
-      ...[-1, 1].map((s) => B.rect(3, 14, s * 13, 0, 0.6)),
-    ]),
-    red,
-    [[0, -54, -6, 0, -1.8]],
-  );
   d.items.push(
     {
       id: "buy",
@@ -232,16 +168,6 @@ function civilQuad(B, O, skin, R) {
       explode: -2.5,
       f: B.move(B.extrude(B.disk(7), 6), 0, -54, -27),
     },
-  );
-  add(
-    "07",
-    "Marco del receptor RP4TD",
-    B.extrude(B.rect(41, 22, 0, 0, 2), 3, [
-      B.rect(24.5, 17.2),
-      ...pairs(17, [0]),
-    ]),
-    "#ca1036",
-    [[0, 39, 10, 0, 1.6]],
   );
   const shopping = R.compras.map((t) => [
     t.articulo,

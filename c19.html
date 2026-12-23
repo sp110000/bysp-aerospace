@@ -244,6 +244,12 @@
         <p id="detail">Selecciona una pieza para ver su ficha.</p>
         <button id="zip">↓ Descargar STL, 3MF e inventario</button
         ><small id="stats"></small>
+        <p>
+          <a id="step" href="projects/c19/step/C19-ensamble.step" download
+            >↓ Ensamble STEP</a
+          >
+          · 13 sólidos impresos para CAD, sin componentes comerciales.
+        </p>
         <p id="check" role="status"></p>
         <details>
           <summary>Montaje sin energía ni hélices</summary>
@@ -263,8 +269,9 @@
       <small>EXPEDIENTE</small>
       <h2 id="level"></h2>
       <p>
-        El nivel describe el proyecto digital. Desde M3 cada paso exige un
-        documento físico con responsable humano.
+        El nivel describe el proyecto digital. M2 exige que una persona revise
+        los sólidos. Desde M3 cada paso exige un documento físico con
+        responsable humano.
       </p>
       <ul id="blocks"></ul>
       <details open>
@@ -286,10 +293,10 @@
   <script src="export.js?v=2200"></script>
   <script src="view.js?v=1600"></script>
   <script src="core/paquete.js?v=2200"></script>
-  <script src="core/madurez.js?v=2200"></script>
-  <script src="projects/c19/registro.js?v=2200"></script>
+  <script src="core/madurez.js?v=2210"></script>
+  <script src="projects/c19/registro.js?v=2210"></script>
   <script src="c19-skin.js?v=2200"></script>
-  <script src="c19.js?v=2200"></script>
+  <script src="c19.js?v=2210"></script>
   <script>
     const q = (id) => document.getElementById(id),
       R = RegistroC19,
@@ -467,7 +474,12 @@
             `${t.id} · ${t.label}. ${t.size.map((x) => num(x)).join(" × ")} mm · ${num(t.volume / 1000)} cm³ · ` +
             `${num(t.grams)} g por unidad en ${p.material} macizo (estimación) · ${t.qty} por conjunto · ` +
             `cama ${beds.flatMap((b, i) => (b.list.some((x) => x.id === t.id) ? [i + 1] : [])).join(" y ")}. ` +
-            "IMPRIMIR. Sin pieza fabricada ni inspeccionada registrada.";
+            "IMPRIMIR. Sin pieza fabricada ni inspeccionada registrada. ";
+          const a = document.createElement("a");
+          a.href = `projects/c19/step/C19-${t.id}.step`;
+          a.download = "";
+          a.textContent = "↓ STEP";
+          q("detail").append(a);
         },
       ),
     );

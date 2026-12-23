@@ -1,5 +1,5 @@
-// Escala M0–M8. El software puede sostener hasta M2. Desde M3 cada nivel exige
-// evidencia física con responsable humano y huella del documento.
+// Escala M0–M8. El software solo puede sostener M1. M2 exige que una persona revise
+// el sólido, y desde M3 se añade evidencia física con huella del documento.
 (function (root) {
   const niveles = [
     ["Concepto", ["concepto"]],
@@ -23,10 +23,10 @@
       return `M${e.nivel} no admite evidencia "${e.tipo}"`;
     if (typeof e.ref !== "string" || !e.ref.trim()) return "falta referencia";
     if (!fecha(e.fecha)) return "fecha inválida";
-    if (e.nivel >= 3) {
+    if (e.nivel >= 2) {
       if (typeof e.responsable !== "string" || !e.responsable.trim())
         return `M${e.nivel} exige responsable humano`;
-      if (!/^[0-9a-f]{64}$/.test(e.sha256 ?? ""))
+      if (e.nivel >= 3 && !/^[0-9a-f]{64}$/.test(e.sha256 ?? ""))
         return `M${e.nivel} exige huella SHA-256 del documento`;
     }
     return null;

@@ -10,8 +10,15 @@ const solido = {
   tipo: "solido-parametrico",
   ref: "x.step",
   fecha: "2027-01-10",
+  responsable: "Persona responsable",
 };
 assert(evaluar({ declarado: 2, evidencia: [...base, solido] }).ok);
+assert(
+  !evaluar({
+    declarado: 2,
+    evidencia: [...base, { ...solido, responsable: undefined }],
+  }).ok,
+);
 // Una prueba de software no sostiene un nivel físico.
 const m3 = { nivel: 3, tipo: "prueba-software", ref: "x", fecha: "2027-01-10" };
 assert(!evaluar({ declarado: 3, evidencia: [...base, solido, m3] }).ok);
