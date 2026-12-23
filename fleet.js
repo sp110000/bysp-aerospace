@@ -19,9 +19,7 @@
     return Master.resolve(id, db, d);
   }
   function mesh19(id) {
-    return FlightView.mesh(
-      activeDesign(id).items.map((t) => Master.paint(t, finishes[color])),
-    );
+    return FlightView.mesh(Master.dress(activeDesign(id), finishes[color]));
   }
   document.body.append($("art19"));
   $("artBtn19").onclick = () => compare20(selected, color, model);

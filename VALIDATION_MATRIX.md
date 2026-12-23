@@ -9,7 +9,8 @@ Clases: CONCEPTO, ESTIMACIÓN, SIMULACIÓN, MEDICIÓN, VALIDACIÓN FÍSICA. Una 
 | BOM = STL = camas = ensamble | Conteo cruzado | `tests/paquete.test.cjs`, 23 daños detectados | Digital | Cumple |
 | Sin interferencias nuevas | Booleanas | `tools/interferencias_c19.py` | Digital | Cumple, un contacto abierto con la cámara |
 | Cubierta publicada = registro | Diferencia simétrica | `build_c19.py --check` | Digital | Cumple |
-| STEP = STL publicado | Relectura, volumen, diferencia simétrica y distancia | `tools/cad_c19.py --check` | Digital | Cumple. Separación máxima 0,127 mm en el carenado, por faceteado del STL |
+| STEP = STL publicado | Relectura, volumen, diferencia simétrica y distancia | `tools/cad_c19.py --check` | Digital | Cumple. Separación máxima 0,036 mm en el carenado, por faceteado del STL |
+| El acabado no altera piezas | Geometría, área y bandera en 19 aeronaves y C19 | `tests/acabado.test.cjs` | Digital | Cumple |
 | Propagación de parámetros | Variante de cuatro parámetros | `tools/cad_c19.py --variante` | Digital | Cumple |
 | El comparador CAD detecta errores | Siete sabotajes | `tools/test_cad_c19.py` | Digital | Cumple |
 | Interferencias en variante | Booleanas con cuatro parámetros distintos | `tools/interferencias_c19.py --variante` | Digital | Cumple |

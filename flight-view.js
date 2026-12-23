@@ -4,6 +4,7 @@ const FlightView = (() => {
       norm = [],
       col = [],
       idx = [],
+      met = [],
       lookup = new Map();
     let bounds = [
       Infinity,
@@ -13,7 +14,10 @@ const FlightView = (() => {
       -Infinity,
       -Infinity,
     ];
-    for (const { color, f } of groups) {
+    let mate = 0;
+    for (const { color, f, acero } of [...groups].sort(
+      (a, b) => !!a.acero - !!b.acero,
+    )) {
       lookup.clear();
       const rgb = [1, 3, 5].map(
         (i) => parseInt(color.slice(i, i + 2), 16) / 255,
@@ -28,16 +32,19 @@ const FlightView = (() => {
             pos.push(...p);
             norm.push(0, 0, 0);
             col.push(...rgb);
+            met.push(acero ? 1 : 0);
             lookup.set(p, j);
             for (let k = 0; k < 3; k++) {
               bounds[k] = Math.min(bounds[k], p[k]);
               bounds[k + 3] = Math.max(bounds[k + 3], p[k]);
             }
           }
-          for (let k = 0; k < 3; k++) norm[j * 3 + k] += n[k];
+          // Las piezas cortadas por color traen la normal de la pieza entera.
+          for (let k = 0; k < 3; k++) norm[j * 3 + k] += (p.n ?? n)[k];
           idx.push(j);
         }
       }
+      if (!acero) mate = idx.length;
     }
     for (let i = 0; i < norm.length; i += 3) {
       const d = Math.hypot(norm[i], norm[i + 1], norm[i + 2]);
@@ -48,6 +55,8 @@ const FlightView = (() => {
       pos: new Float32Array(pos),
       norm: new Float32Array(norm),
       col: new Float32Array(col),
+      met: new Float32Array(met),
+      mate,
       idx: new Uint32Array(idx),
       bounds,
     };
@@ -76,6 +85,22 @@ const FlightView = (() => {
       count: a.length / (i === 3 ? 1 : 3),
       type: i === 3 ? "SCALAR" : "VEC3",
     }));
+    // Un tramo de índices por material: pintado y acero.
+    const tramos = [
+      [0, m.mate ?? m.idx.length],
+      [m.mate ?? m.idx.length, m.idx.length],
+    ]
+      .map(([a, b], material) => ({ a, n: b - a, material }))
+      .filter((t) => t.n);
+    accessors.pop();
+    for (const t of tramos)
+      accessors.push({
+        bufferView: 3,
+        byteOffset: t.a * 4,
+        componentType: 5125,
+        count: t.n,
+        type: "SCALAR",
+      });
     const min = [Infinity, Infinity, Infinity],
       max = min.map(() => -Infinity);
     data[0].forEach((v, i) => {
@@ -93,19 +118,22 @@ const FlightView = (() => {
       nodes: [{ mesh: 0 }],
       meshes: [
         {
-          primitives: [
-            {
-              attributes: { POSITION: 0, NORMAL: 1, COLOR_0: 2 },
-              indices: 3,
-              material: 0,
-            },
-          ],
+          primitives: tramos.map((t, i) => ({
+            attributes: { POSITION: 0, NORMAL: 1, COLOR_0: 2 },
+            indices: 3 + i,
+            material: t.material,
+          })),
         },
       ],
       materials: [
         {
           doubleSided: true,
           pbrMetallicRoughness: { metallicFactor: 0.23, roughnessFactor: 0.36 },
+        },
+        {
+          name: "Acero satinado",
+          doubleSided: true,
+          pbrMetallicRoughness: { metallicFactor: 0.95, roughnessFactor: 0.3 },
         },
       ],
       buffers: [{ byteLength: length }],
@@ -145,14 +173,14 @@ const FlightView = (() => {
     shader(
       gl.VERTEX_SHADER,
       `#version 300 es
- layout(location=0) in vec3 a;layout(location=1) in vec3 n;layout(location=2) in vec3 c;
- uniform mat3 camera;uniform vec3 offset,scale;out vec3 normal;out vec3 color;
- void main(){normal=camera*n;color=c;gl_Position=vec4((camera*a-offset)*scale,1.);}`,
+ layout(location=0) in vec3 a;layout(location=1) in vec3 n;layout(location=2) in vec3 c;layout(location=3) in float m;
+ uniform mat3 camera;uniform vec3 offset,scale;out vec3 normal;out vec3 color;out float metal;
+ void main(){metal=m;normal=camera*n;color=c;gl_Position=vec4((camera*a-offset)*scale,1.);}`,
     );
     shader(
       gl.FRAGMENT_SHADER,
       `#version 300 es
- precision highp float;in vec3 normal;in vec3 color;out vec4 result;
+ precision highp float;in vec3 normal;in vec3 color;in float metal;out vec4 result;
  void main(){
  vec3 n=normalize(normal);if(n.z<0.)n=-n;
  vec3 L=normalize(vec3(-.55,.82,.53));
@@ -164,14 +192,21 @@ const FlightView = (() => {
  vec3 base=color*(.48+.44*diff+.095*n.y+.07*n.x);
  vec3 shine=vec3(.74,.87,1.)*(spec*.39+strip*.076+rim*.29);
  float white=step(.7,color.g);
- result=vec4(base+shine*(1.-.45*white),1.);}`,
+ vec3 paint=base+shine*(1.-.45*white);
+ // Acero satinado: entorno de estudio con cielo, horizonte oscuro y suelo claro.
+ float sky=mix(.42,.98,smoothstep(-.05,1.,ref.y));
+ float ground=mix(.62,.3,smoothstep(-.9,-.08,ref.y));
+ float env=mix(ground,sky,smoothstep(-.1,.1,ref.y));
+ env+=.34*smoothstep(.3,.42,ref.x)*(1.-smoothstep(.55,.72,ref.x));
+ vec3 steel=color*(.2+env)+vec3(.8,.9,1.)*(spec*.5+rim*.16);
+ result=vec4(mix(paint,steel,metal),1.);}`,
     );
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS))
       throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
     gl.enable(gl.DEPTH_TEST);
-    const buffers = [0, 1, 2, 3].map(() => gl.createBuffer());
+    const buffers = [0, 1, 2, 3, 4].map(() => gl.createBuffer());
     const uni = (k) => gl.getUniformLocation(program, k);
     let active;
     return (m, yaw, pitch, zoom = 1) => {
@@ -189,6 +224,14 @@ const FlightView = (() => {
             gl.enableVertexAttribArray(i);
           }
         });
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffers[4]);
+        gl.bufferData(
+          gl.ARRAY_BUFFER,
+          m.met ?? new Float32Array(m.pos.length / 3),
+          gl.STATIC_DRAW,
+        );
+        gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(3);
         active = m;
       }
       const { mat, cx, cy, scale } = project(m, yaw, pitch, w, h, zoom);

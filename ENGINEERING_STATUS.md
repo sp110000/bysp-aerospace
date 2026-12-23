@@ -1,6 +1,6 @@
 # Estado de ingeniería · 23 dic 2026
 
-Referencia en NEXT_SESSION.md. C19 en revisión C, **M1 · Modelo digital**. No hay piezas fabricadas, medidas ni ensayadas registradas.
+Referencia en NEXT_SESSION.md. C19 en revisión D, **M1 · Modelo digital**. No hay piezas fabricadas, medidas ni ensayadas registradas.
 
 | Módulo | Implementado y probado | Falta |
 |---|---|---|

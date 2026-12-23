@@ -24,7 +24,7 @@
   });
   const registro = {
     codigo: "C19",
-    revision: "C",
+    revision: "D",
     fecha: "2026-12-23",
     titulo: "C19 · Inspección y cartografía",
     alcance: "Montaje en seco. Sin validación de vuelo.",
@@ -63,6 +63,8 @@
       origen: "fabricante",
       fuente: "DIN 125 y DIN 985, valores nominales de catálogo",
     },
+    // Delante de las entradas de aire. Fracción de la longitud del carenado.
+    acabado: { rotuloTransversal: 0.703 },
     volumenes: {
       ESC: {
         size: [44, 45.6, 8],
@@ -297,8 +299,15 @@
       {
         revision: "C",
         fecha: "2026-12-23",
+        commit: "3da9ad8",
         cambio:
           "Cuatro alivios en la base del carenado. En B, las tuercas y arandelas de las uniones interiores invadían la pared unos 51 mm³ cada una e impedían asentar la cubierta. Tornillería incluida en el control de interferencias.",
+      },
+      {
+        revision: "D",
+        fecha: "2026-12-23",
+        cambio:
+          "El carenado se obtiene del sólido exacto y deja de tener facetas gruesas. Cambia el STL 05 en menos de 0,13 mm. Acabado de acero, cóndor y bandera de Colombia en el visor y en la guía de pintura.",
       },
     ],
   };

@@ -294,9 +294,9 @@ function scene() {
     label = t.id + " / " + t.label;
   } else {
     view.set(
-      d.items
-        .map((t) => Master.paint(t, Aero.finishes[+finish.value]))
-        .filter((x) => (mode !== "frame" && mode !== "bed") || x.id !== "buy"),
+      Master.dress(d, Aero.finishes[+finish.value]).filter(
+        (x) => (mode !== "frame" && mode !== "bed") || x.id !== "buy",
+      ),
       mode === "split" ? 35 : 0,
     );
     if (mode === "bed") label = "Camas pendientes";

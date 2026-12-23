@@ -104,9 +104,29 @@ function viewer(canvas) {
           (Math.PI * (nh * nh * (alpha2 - 1) + 1) ** 2) /
           (4 * (nv * (1 - g) + g) * (nl * (1 - g) + g));
         const metal = obj.metal ? 0.45 : 0.06;
+        // Acero satinado: el mismo entorno de estudio que flight-view.js.
+        const ry = (-2 * ny * nz) / norm ** 2,
+          rx = (2 * nx * nz) / norm ** 2,
+          paso = (a, b, x) => {
+            const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+            return t * t * (3 - 2 * t);
+          },
+          suelo = 0.62 - 0.32 * paso(-0.9, -0.08, ry),
+          cielo = 0.42 + 0.56 * paso(-0.05, 1, ry),
+          reflejo = obj.acero
+            ? 0.2 +
+              suelo +
+              (cielo - suelo) * paso(-0.1, 0.1, ry) +
+              0.34 * paso(0.3, 0.42, rx) * (1 - paso(0.55, 0.72, rx))
+            : 0;
         const shade = (k) => {
           const channel = ((color >> k) & 255) / 255,
             linear = channel ** 2.2;
+          if (obj.acero)
+            return (
+              Math.min(255, 255 * (channel * reflejo + 0.16 * (1 - nv) ** 3)) |
+              0
+            );
           const f0 = 0.04 * (1 - metal) + linear * metal;
           const fr = f0 + (1 - f0) * (1 - 0.951) ** 5;
           const radiance =

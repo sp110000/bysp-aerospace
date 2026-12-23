@@ -1,6 +1,6 @@
 # BySP Aerospace OS V21
 
-[C19 · Cuadricóptero civil BySP](https://aerospace.historiasclinicas.net/c19.html) · Revisión C, montaje en seco, madurez M1. Corrige el carenado de la revisión B, que chocaba con la tornillería interior. Sin validación de vuelo.
+[C19 · Cuadricóptero civil BySP](https://aerospace.historiasclinicas.net/c19.html) · Revisión D, montaje en seco, madurez M1. Corrige el carenado de la revisión B, que chocaba con la tornillería interior. Sin validación de vuelo.
 
 Pruebas: `node pruebas.cjs --e2e`. Estado y continuidad: [ingeniería](ENGINEERING_STATUS.md) · [auditoría](AUDIT.md) · [arquitectura](ARCHITECTURE.md) · [validación](VALIDATION_MATRIX.md) · [hoja de ruta](ROADMAP.md) · [limitaciones](KNOWN_LIMITATIONS.md) · [próxima sesión](NEXT_SESSION.md)
 

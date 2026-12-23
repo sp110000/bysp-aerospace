@@ -1,6 +1,6 @@
 // Every route resolves a family through this registry. Only the approved artwork
 // dialog can bypass it, and that dialog has no manufacturing or export actions.
-(function (root, B, M) {
+(function (root, B, M, A) {
   const types = Object.fromEntries(
     Object.entries(B.families).map(([n, [, id]]) => [id, +n]),
   );
@@ -279,12 +279,17 @@
   function paint(t, finish) {
     if (t.id === "buy" || ["Electrónica", "Interior"].includes(t.group))
       return t;
+    if (finish[4]) return A.pieza(t);
     const [, base, trim] = finish;
     const accent =
       t.group === "Cubierta" ||
       t.group === "Propulsión" ||
       ["04", "05"].includes(t.id);
     return { ...t, color: accent ? trim : base };
+  }
+  // Conjunto montado con su acabado, listo para el visor.
+  function dress(d, finish) {
+    return finish[4] ? A.vestir(d) : d.items.map((t) => paint(t, finish));
   }
   function count(d) {
     return d.parts.reduce((s, t) => s + t.qty, 0);
@@ -303,10 +308,12 @@
     shape,
     resolve,
     paint,
+    dress,
     count,
   };
 })(
   typeof module === "object" ? module.exports : window,
   typeof module === "object" ? require("./model.js").BSP : BSP,
   typeof module === "object" ? require("./modules.js").Modules : Modules,
+  typeof module === "object" ? require("./core/acabado.js") : Acabado,
 );

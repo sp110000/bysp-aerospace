@@ -1,5 +1,11 @@
 # Cambios
 
+## C19 D y acabado común · 2026-12-23
+- La malla 05 se construye con vértices sobre las superficies exactas del sólido. Separación máxima 0,036 mm, antes 0,127 mm.
+- `core/acabado.js`: acero a la vista, morro blanco con bandera de Colombia, matrícula, cóndor rojo y rótulo BySP en las 19 aeronaves y el C19. Inspirado en la composición del Zhuque-3, sin su emblema ni su rótulo. Solo afecta al visor y al GLB.
+- Guía de pintura con medidas en el paquete del C19.
+- Sección 14 retirada de `CLAUDE.md` a petición del responsable del proyecto.
+
 ## C19 C · Sólidos STEP · 2026-12-23
 - Siete piezas y ensamble de 13 sólidos en `projects/c19/step/`, con descarga en el visor. La geometría de la revisión C no cambia.
 - Contornos, taladros y posiciones de las piezas en el registro.

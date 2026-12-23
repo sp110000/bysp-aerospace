@@ -234,6 +234,22 @@ function civilQuad(B, O, skin, R) {
     "05 · Apoyar las orejas del carenado sobre el puente. Comprobar los cuatro orificios laterales sin forzar.",
     "Revisar holguras y retirar la cubierta para inspeccionar. No energizar ni volar. Faltan ensayos mecánicos, térmicos, eléctricos, vibración, control y carga útil.",
   ];
+  // Guía para pintar la pieza impresa con el mismo dibujo del visor.
+  function guia() {
+    const A =
+        typeof Acabado === "undefined" ? require("./core/acabado") : Acabado,
+      { semilargo: L, semiancho } = P.carenado,
+      t = A.trazado(-L, L, semiancho, R.codigo),
+      Z = A.zonas,
+      mm = (k) => (t.y(k) + L).toFixed(1).replace(".", ",");
+    return `Acabado BySP Acero. Guía visual. Los STL no contienen color.
+05 · Distancias desde la punta del morro, sobre el eje longitudinal, en mm.
+0 a ${mm(Z.morro)} blanco · ${mm(Z.franja[0])} a ${mm(Z.franja[1])} franja blanca con ${R.codigo} · ${mm(Z.popa)} a ${2 * L} grafito · resto acero satinado
+Bandera de Colombia de ${t.bandera.ancho.toFixed(1).replace(".", ",")} × ${t.bandera.alto.toFixed(1).replace(".", ",")} mm con centro a ${mm(Z.bandera)}. Rojo hacia el morro.
+Cóndor rojo de ${mm(Z.emblema[0])} a ${mm(Z.emblema[1])}. Rótulo BySP AEROSPACE transversal, centrado a ${mm(R.acabado.rotuloTransversal)}, delante de las entradas de aire.
+01 y 04 grafito · 02 blanco con banda roja · 03 acero satinado · 06 y 07 rojo
+Colores de pantalla: acero ${A.color.acero}, blanco ${A.color.blanco}, grafito ${A.color.grafito}, rojo ${A.color.rojo}, bandera #ffcd00 #003893 #ce1126. Falta elegir pinturas y comprobar su adherencia. Prototipo mecánico sin validación de vuelo.`;
+  }
   const beds = O.pack(p, d);
   function bundle() {
     const extra = {
@@ -253,8 +269,7 @@ Antes de cualquier vuelo faltan pruebas de resistencia y vibraciones, balance, c
         { list: d.items.filter((t) => t.id !== "buy") },
         d,
       ),
-      "Acabado.txt":
-        "05 blanco mate con banda roja y panel plata. 03 plata, 01 y 04 grafito, 02 blanco, 06 rojo. Los STL no contienen color. Prototipo mecánico sin validación de vuelo.",
+      "Acabado.txt": guia(),
     };
     return O.bundle(
       p,
