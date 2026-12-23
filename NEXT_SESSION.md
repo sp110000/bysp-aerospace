@@ -1,6 +1,6 @@
 # Próxima sesión
 
-La revisión C se fusionó en `main` (`b4ff259`, PR #16) y se comprobó en producción. Los sólidos STEP están en la rama `claude/modest-thompson-bc2gwr`. Pull request #17, abierta. Primer commit `5564b1e`. Comprueba si ya se fusionaron.
+La revisión C (PR #16) y sus sólidos STEP (PR #17) están en `main`, commit `3da9ad8`, y se comprobaron en producción el 23 dic 2026: archivos servidos idénticos, recorrido en navegador con descargas y actualización desde la caché de la versión anterior.
 
 **Hecho.** Registro maestro con contornos, piezas en build123d, STEP por pieza y de ensamble, comparación con los STL, variante paramétrica y autotest del comparador.
 
