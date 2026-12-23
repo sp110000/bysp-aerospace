@@ -1,0 +1,24 @@
+# Arquitectura
+
+Sitio estático sin compilación, publicado desde `main`. Los módulos son guiones clásicos que también cargan en Node, por lo que las pruebas ejecutan el mismo código que el navegador.
+
+```
+projects/c19/registro.js   definición maestra del C19
+        │
+        ├── build_c19.py ──► c19-skin.js   cubierta 05 (malla)
+        ├── c19.js                         piezas, ensamble, BOM, paquete
+        │     └── export.js                STL, 3MF, ZIP, camas
+        ├── c19.html                       visor y expediente
+        └── tools/interferencias_c19.py    booleanas del ensamble
+core/paquete.js    reabre el ZIP y lo contrasta con el inventario
+core/madurez.js    escala M0–M8 con evidencia
+master.js          registro de los 19 conceptos (pendiente de migrar)
+```
+
+Reglas:
+- Un dato del C19 se escribe una vez, en el registro. La excepción actual son los contornos de quilla, puente y adaptador, que siguen en `c19.js`.
+- `core/paquete.js` no importa `export.js`. Un error del exportador no puede ocultarse a sí mismo.
+- Cambiar geometría exige revisión nueva, entrada en `historial`, `python build_c19.py` y `--check`.
+- Cambiar un recurso exige subir su `?v=` en HTML y en `sw.js`, además del identificador de la caché. `tests/sitio.test.cjs` comprueba la coincidencia.
+
+Decisiones en [docs/adr](docs/adr).

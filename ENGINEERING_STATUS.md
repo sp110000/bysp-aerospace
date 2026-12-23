@@ -1,0 +1,14 @@
+# Estado de ingeniería · 23 dic 2026
+
+Commit de referencia: `4b144be`. C19 en revisión C, **M1 · Modelo digital**. No hay piezas fabricadas, medidas ni ensayadas registradas.
+
+| Módulo | Implementado y probado | Falta |
+|---|---|---|
+| Registro C19 | Parámetros, uniones, volúmenes, BOM, madurez, historial | Contornos de tres piezas |
+| Exportación | STL, 3MF, CSV, JSON y ZIP verificados al reabrir | STEP, DXF, SVG, OBJ, PDF. GLB existe solo en Colección |
+| Interferencias | 64 sólidos, tornillería nominal de cinco uniones | Cables, antenas, cintas, tornillos de motor y torre |
+| Madurez | Reglas y pruebas. Visible en el C19 | Interfaz de carga de evidencia |
+| Visor C19 | Seis vistas, siete piezas, corte, expediente | Selección directa, transparencia, teclado para girar |
+| Motor Lab, Electronics Lab, Simulación | No existen | Todo |
+
+Holgura digital mínima entre carenado y unión interior: 0,99 mm. Masa impresa estimada, maciza en PETG: 308,1 g. Subtotal parcial de compras: 2 215 520 COP, consulta del 22 dic 2026.

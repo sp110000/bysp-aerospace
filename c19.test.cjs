@@ -1,38 +1,69 @@
-const B = require("./model").BSP,
-  O = require("./export").Output;
-const { d, beds, bundle } = require("./c19")(B, O, require("./c19-skin"));
 const assert = require("node:assert/strict");
-assert.equal(d.errors.length, 0);
-assert.equal(d.parts.length, 7);
-for (const t of d.parts) {
-  assert(t.volume > 0);
-  assert.equal(d.items.filter((x) => x.id === t.id).length, t.qty);
-  assert.equal(
-    beds.flatMap((b) => b.list).filter((x) => x.id === t.id).length,
-    t.qty,
+const { BSP: B } = require("./model"),
+  { Output: O } = require("./export"),
+  R = require("./projects/c19/registro"),
+  { evaluar } = require("./core/madurez"),
+  { verificar } = require("./core/paquete");
+const { d, beds, bundle, total, shopping, p, esperado } = require("./c19")(
+  B,
+  O,
+  require("./c19-skin"),
+  R,
+);
+(async () => {
+  assert.equal(d.errors.length, 0);
+  // Referencia de la entrega: 7 referencias, 13 piezas, 2 camas.
+  assert.deepEqual(Object.fromEntries(d.parts.map((t) => [t.id, t.qty])), {
+    "01": 1,
+    "02": 4,
+    "03": 1,
+    "04": 4,
+    "05": 1,
+    "06": 1,
+    "07": 1,
+  });
+  assert.equal(beds.length, 2);
+  assert.equal(beds.flatMap((x) => x.list).length, 13);
+  for (const t of d.parts)
+    assert.equal(d.items.filter((x) => x.id === t.id).length, t.qty);
+  assert.equal(total, 2215520);
+  assert.equal(shopping.length, 8);
+  assert.equal(p.prop, 5.1);
+  assert.equal(d.items.filter((x) => x.label === "V2207").length, 4);
+  // Cada envolvente dibujada mide lo que declara el registro.
+  for (const [label, { size, origen }] of Object.entries(R.volumenes)) {
+    assert(["plano", "fabricante", "medicion", "estimacion"].includes(origen));
+    const f = d.items
+      .filter((x) => x.label === label)
+      .slice(0, label === "Cámara provisional" ? 2 : 1)
+      .flatMap((x) => x.f);
+    B.bounds(f).size.forEach((x, i) =>
+      assert(Math.abs(x - size[i]) < 1e-6, label + " " + x),
+    );
+  }
+  // Una tuerca y una cabeza por punto de unión. Las de brazo cuadran con la BOM.
+  const puntos = R.uniones.map((u) => R.puntos(u).length);
+  assert.deepEqual(puntos, [4, 4, 4, 4, 2]);
+  assert.equal(d.items.filter((x) => x.union).length, 2 * 18);
+  const cant = (id) => R.pendientes.find((t) => t.id.endsWith(id)).cantidad;
+  assert.equal(cant("C15"), 8);
+  assert.equal(cant("C16"), 16);
+  assert.equal(cant("C21"), 8);
+  assert.equal(cant("C18"), 2);
+  const ids = [...R.compras, ...R.pendientes].map((t) => t.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(R.historial.at(-1).revision, R.revision);
+  assert.deepEqual(evaluar(R.madurez).errores, []);
+
+  const bytes = new Uint8Array(await bundle().arrayBuffer());
+  const informe = verificar(bytes, esperado);
+  assert.deepEqual(informe.errores, []);
+  assert.equal(informe.piezas.length, 7);
+  if (process.argv[2]) require("fs").writeFileSync(process.argv[2], bytes);
+  console.log(
+    `C19 ${R.revision} · ${informe.piezas.length} referencias · 13 piezas · ${informe.camas} camas · ${d.grams.toFixed(1)} g macizo · paquete verificado`,
   );
-}
-console.log(d.grams, beds.length);
-if (process.argv[2])
-  bundle()
-    .arrayBuffer()
-    .then((b) => require("fs").writeFileSync(process.argv[2], Buffer.from(b)));
-const { total, shopping, p } = require("./c19")(B, O, require("./c19-skin"));
-assert.equal(total, 2215520);
-assert.equal(shopping.length, 8);
-assert.equal(p.prop, 5.1);
-assert.equal(d.items.filter((x) => x.label === "V2207").length, 4);
-assert.equal(beds.flatMap((x) => x.list).length, 13);
-for (const [label, size] of Object.entries({
-  ESC: [44, 45.6, 8],
-  FC: [39.4, 41.6, 7.8],
-  RP4TD: [23.7, 16.3, 4],
-  "Ovonic máximo": [42, 80, 38],
-  V2207: [27.5, 27.5, 31.35],
-})) {
-  const actual = B.bounds(d.items.find((x) => x.label === label).f).size;
-  assert(
-    actual.every((x, i) => Math.abs(x - size[i]) < 1e-6),
-    label,
-  );
-}
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

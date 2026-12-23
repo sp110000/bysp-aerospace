@@ -1,19 +1,72 @@
-"""Generate the C19 cover from the same profile law as the approved artwork."""
-import manifold3d as mf,numpy as np,subprocess,json,trimesh,base64
-M=mf.Manifold
-raw=subprocess.check_output(['node','-e',"""let s=require('fs').readFileSync('master.js','utf8');eval(s.slice(s.indexOf('  function cowl'),s.indexOf('  function bench'))+';console.log(JSON.stringify(cowl(72,32,45,2)))')"""])
-t=trimesh.Trimesh(**trimesh.triangles.to_kwargs(np.array(json.loads(raw))))
-c=M(mf.Mesh(t.vertices.astype('f'),t.faces.astype('I')))
-for s in [-1,1]:
- c+=M.cube([15,32,2.5]).translate([29 if s>0 else -44,-16,0])
- for k in [-1,1]:
-  c-=M.cylinder(5,1.7,1.7,32).translate([39*s,k*10,-1])
-# Narrow transverse air openings above the rear portion of the housing.
-for y in [34,40,46]:
- c-=M.cube([28,2.6,30]).translate([-14,y,23])
-mesh=c.to_mesh()
-v=mesh.vert_properties[:,:3].astype('<f4');f=mesh.tri_verts.astype('<u2')
-a=trimesh.Trimesh(v,f,process=False)
-assert a.is_volume and a.body_count==1
-print(len(v),a.volume)
-open('c19-skin.js','w').write('const C19Skin=['+str(len(v))+',"'+base64.b64encode(v.tobytes()+f.tobytes()).decode()+'"];if(typeof module==="object")module.exports=C19Skin;\n')
+"""Genera la cubierta del C19 desde projects/c19/registro.js.
+
+python build_c19.py          regenera c19-skin.js
+python build_c19.py --check  falla si el archivo publicado no corresponde al registro
+"""
+import base64, json, math, pathlib, subprocess, sys
+import manifold3d as mf, numpy as np, trimesh
+
+RAIZ = pathlib.Path(__file__).resolve().parent
+M = mf.Manifold
+
+
+def node(codigo):
+    return json.loads(subprocess.check_output(["node", "-e", codigo], cwd=RAIZ))
+
+
+def cubierta():
+    p = node("console.log(JSON.stringify(require('./projects/c19/registro').parametros))")
+    c, o, a = p["carenado"], p["carenado"]["oreja"], p["carenado"]["alivio"]
+    medidas = ",".join(str(c[k]) for k in ("semilargo", "semiancho", "alto", "pared"))
+    # Misma ley de perfil que el arte aprobado.
+    raw = node(
+        "let s=require('fs').readFileSync('master.js','utf8');"
+        "eval(s.slice(s.indexOf('  function cowl'),s.indexOf('  function bench'))"
+        f"+';console.log(JSON.stringify(cowl({medidas})))')"
+    )
+    t = trimesh.Trimesh(**trimesh.triangles.to_kwargs(np.array(raw)))
+    s = M(mf.Mesh(t.vertices.astype("f"), t.faces.astype("I")))
+    for lado in (-1, 1):
+        s += M.cube([15, 32, o["espesor"]]).translate([29 if lado > 0 else -44, -16, 0])
+        for k in (-1, 1):
+            s -= M.cylinder(5, p["taladro"] / 2, p["taladro"] / 2, 32).translate(
+                [o["x"] * lado, k * o["y"], -1]
+            )
+    # Entradas de aire transversales en la parte trasera.
+    for y in (34, 40, 46):
+        s -= M.cube([28, 2.6, 30]).translate([-14, y, 23])
+    # Alivios para la tornillería de las uniones interiores.
+    for g in p["angulos"]:
+        x, y = (p["unionInterior"] * f(math.radians(g)) for f in (math.cos, math.sin))
+        s -= M.cylinder(a["alto"] + 1, a["radio"], a["radio"], 48).translate([x, y, -1])
+    return s
+
+
+def malla(s):
+    m = s.to_mesh()
+    v = m.vert_properties[:, :3].astype("<f4")
+    f = m.tri_verts.astype("<u2")
+    t = trimesh.Trimesh(v, f, process=False)
+    assert len(v) < 65536 and t.is_volume and t.body_count == 1
+    return v, f, t
+
+
+if __name__ == "__main__":
+    s = cubierta()
+    v, f, t = malla(s)
+    destino = RAIZ / "c19-skin.js"
+    if "--check" in sys.argv:
+        n, b64 = node("console.log(JSON.stringify(require('./c19-skin')))")
+        raw = base64.b64decode(b64)
+        V = np.frombuffer(raw, "<f4", n * 3).reshape(-1, 3)
+        F = np.frombuffer(raw, "<u2", offset=n * 12).reshape(-1, 3)
+        otro = M(mf.Mesh(V.copy(), F.astype("I")))
+        # Diferencia simétrica: no depende del orden de triángulos del núcleo.
+        dif = (s - otro).volume() + (otro - s).volume()
+        print(f"Diferencia con c19-skin.js: {dif:.4f} mm³ de {s.volume():.1f}")
+        sys.exit(dif > 1)
+    destino.write_text(
+        'const C19Skin=[%d,"%s"];if(typeof module==="object")module.exports=C19Skin;\n'
+        % (len(v), base64.b64encode(v.tobytes() + f.tobytes()).decode())
+    )
+    print(len(v), "vértices ·", round(t.volume, 1), "mm³")

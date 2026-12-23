@@ -263,7 +263,7 @@
         "Cantidad total",
         "Detalle",
         "Masa maciza total (g)",
-        "Material total (COP)",
+        "Material total (COP, a " + p.price + " COP/kg configurado)",
       ],
     ];
     for (let t of d.parts)

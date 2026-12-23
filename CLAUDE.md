@@ -1,13 +1,11 @@
-<!-- Inicio de sesión para Opus · BySP Aerospace -->
+## Punto de partida · C19 revisión C
 
-## Punto de partida · C19 revisión B
+Empieza por NEXT_SESSION.md. Trabaja desde la punta actual de main. La base histórica de la revisión B es [94613a9](https://github.com/sp110000/bysp-aerospace/commit/94613a9df233fe94eed3f130942f4221e525f883).
 
-La base de ingeniería es [94613a9](https://github.com/sp110000/bysp-aerospace/commit/94613a9df233fe94eed3f130942f4221e525f883), integrada mediante la PR #15. Trabaja desde la punta actual de main, sin restablecer el árbol a ese commit. Consulta NEXT_SESSION.md cuando exista.
-
-1. Lee README.md y revisa el estado de Git antes de editar. Ejecuta `node c19.test.cjs`. Para regenerar el paquete localmente usa `node c19.test.cjs /tmp/BySP-C19-B.zip`. El ZIP es un artefacto generado.
-2. Comprueba 7 referencias, 13 piezas y 2 camas en la revisión B. Sirve la raíz con `python -m http.server 8000` y abre [el visor local](http://localhost:8000/c19.html). Compara Interior, Montado, Despiece, las camas y la descarga.
-3. Empieza la auditoría por c19.js, c19.test.cjs, model.js, export.js, build_c19.py y el visor. Traza cada pieza hasta su STL, su cantidad en la BOM y su ubicación en el ensamblaje. Como primera mejora, automatiza la comprobación de los archivos exportados frente al inventario.
-4. Conserva el alcance de montaje en seco. El C19 es un cuadricóptero civil. La cámara es provisional, el GNSS carece de alojamiento y quedan por verificar fijaciones, cableado, antenas, retención y medidas físicas. Los precios son una instantánea del 22 de diciembre de 2026. No hay evidencia de ensayos de vuelo.
+1. Revisa el estado de Git y ejecuta `node pruebas.cjs --e2e`. Para guardar el paquete usa `node c19.test.cjs /tmp/BySP-C19-C.zip`. El ZIP es un artefacto generado.
+2. La revisión C mantiene 7 referencias, 13 piezas y 2 camas. Los datos se editan en `projects/c19/registro.js`. La cubierta se regenera con `python build_c19.py` y se comprueba con `--check` y `python tools/interferencias_c19.py`. Dependencias en `tools/requirements.txt`.
+3. No imprimas la cubierta de la revisión B: choca con las tuercas de las uniones interiores.
+4. Conserva el alcance de montaje en seco. El C19 es un cuadricóptero civil. La cámara es provisional, el GNSS carece de alojamiento y quedan por verificar cableado, antenas, retención y medidas físicas. Los precios son una instantánea del 22 de diciembre de 2026. No hay evidencia de ensayos de vuelo.
 
 ---
 

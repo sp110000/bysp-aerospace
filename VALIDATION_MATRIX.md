@@ -1,0 +1,17 @@
+# Matriz de validación · C19 C
+
+Clases: CONCEPTO, ESTIMACIÓN, SIMULACIÓN, MEDICIÓN, VALIDACIÓN FÍSICA. Una comprobación digital no pertenece a las dos últimas.
+
+| Requisito | Comprobación | Evidencia | Clase | Resultado |
+|---|---|---|---|---|
+| 7 referencias, 13 piezas, 2 camas | Reapertura del ZIP | `c19.test.cjs` | Digital | Cumple |
+| Mallas cerradas y un cuerpo por STL | Aristas opuestas y componentes | `core/paquete.js`, contraste manual con trimesh | Digital | Cumple |
+| BOM = STL = camas = ensamble | Conteo cruzado | `tests/paquete.test.cjs`, 23 daños detectados | Digital | Cumple |
+| Sin interferencias nuevas | Booleanas | `tools/interferencias_c19.py` | Digital | Cumple, un contacto abierto con la cámara |
+| Cubierta publicada = registro | Diferencia simétrica | `build_c19.py --check` | Digital | Cumple |
+| Visor y descarga | Chromium, escritorio y Pixel 7 emulado | `tests/c19.e2e.cjs` | Digital | Cumple |
+| Masa impresa | Volumen × densidad nominal | `c19.js` | ESTIMACIÓN | 308,1 g |
+| Dimensiones comerciales | Calibre sobre pieza recibida | Ninguna | MEDICIÓN | Pendiente |
+| Encaje impreso | Montaje en seco | Ninguna | VALIDACIÓN FÍSICA | Pendiente |
+| Resistencia, vibración, térmica, empuje, control | Banco | Ninguna | VALIDACIÓN FÍSICA | Pendiente |
+| Vuelo | No autorizado por este proyecto | Ninguna | VALIDACIÓN FÍSICA | Pendiente |
