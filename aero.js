@@ -126,7 +126,10 @@ const Aero = (() => {
   ];
   const { sin, cos, PI, sqrt } = Math,
     T = PI * 2;
-  function geometry(code, finish = 3, lite = false) {
+  // Con recoge, cada superficie se entrega por separado y con un espesor mínimo
+  // imprimible. build_modules.py las une como sólidos exactos.
+  function geometry(code, finish = 3, lite = false, recoge) {
+    const minimo = recoge ? 1.1 : 0;
     const [, white, red, light] = finishes[finish],
       carbon = "#18253a",
       steel = "#a4afba",
@@ -137,6 +140,12 @@ const Aero = (() => {
       if (lite) {
         n = Math.max(4, Math.ceil(n * 0.55));
         m = Math.max(6, Math.ceil(m * 0.56));
+      }
+      if (recoge) {
+        const filas = Array.from({ length: n + 1 }, (_, i) =>
+          Array.from({ length: m + 1 }, (_, j) => point(i / n, j / m)),
+        );
+        return recoge(filas, cap);
       }
       let a;
       for (let i = 0; i <= n; i++) {
@@ -294,7 +303,13 @@ const Aero = (() => {
               0.3516 * t * t +
               0.2843 * t ** 3 -
               0.1036 * t ** 4);
-          const q = depth * (foil * (v < 0.5 ? 1 : -1) + 0.11 * sin(PI * t));
+          // Borde redondeado con el espesor mínimo. Sin recoge es el perfil puro.
+          const medio = Math.max(
+            depth * foil,
+            minimo * Math.min(1, sqrt(t / 0.04), sqrt((1 - t) / 0.02)),
+          );
+          const q =
+            medio * (v < 0.5 ? 1 : -1) + depth * 0.11 * sin(PI * t);
           return [
             s * (base + span * u + q * sin(bank)),
             lead + t * chord,
@@ -320,7 +335,7 @@ const Aero = (() => {
     }
     function fin(s, x, y, z, h, l, dx) {
       const surf = (u, v) => [
-        s * (x + dx * u ** 1.25 + sin(T * v) * (1 - u * 0.87) * 2.2),
+        s * (x + dx * u ** 1.25 + sin(T * v) * Math.max((1 - u * 0.87) * 2.2, minimo)),
         y + l * (0.52 * u + 0.5 * (1 - cos(T * v)) * (1 - 0.76 * u)),
         z + h * u,
       ];
@@ -365,7 +380,7 @@ const Aero = (() => {
             return map(
               r * t * cos(a) - q * sin(a),
               r * t * sin(a) + q * cos(a),
-              w * 0.23 * sin(T * v) + q * 0.14,
+              Math.max(w * 0.23, minimo) * sin(T * v) + q * 0.14,
             );
           },
           (u) => (u > 0.92 ? red : u > 0.86 ? white : carbon),

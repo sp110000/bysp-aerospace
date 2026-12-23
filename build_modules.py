@@ -1,15 +1,56 @@
-import struct,numpy as np,manifold3d as mf,trimesh,pathlib
+"""Piezas de los 19 estudios a partir de las superficies exactas de aero.js.
+
+Uso: python build_modules.py [CODIGO ...]
+Cada superficie cerrada es un sólido y todas se unen. Hasta la versión 23 las
+piezas salían de una malla de vóxeles, con facetas visibles.
+"""
+import struct,subprocess,numpy as np,manifold3d as mf,trimesh,pathlib
+from scipy.spatial import cKDTree
 M=mf.Manifold
-def load(c):
- b=open("models16/"+c+".bin","rb").read()
- parts=[]
- while b:
-  n,f=struct.unpack('<HH',b[:4]);v=np.frombuffer(b[4:4+n*12],'<f4').reshape(-1,3).copy();t=np.frombuffer(b[4+n*12:4+n*12+6*f],'<u2').astype('I').reshape(-1,3);b=b[4+n*12+10*f:]
-  parts.append(M(mf.Mesh(v,t)))
- a=parts[0]+parts[1]
+SUP=None
+def solido(s):
+ g=np.array(s['filas'])[:,:-1]
+ if s['toro']:g=g[:-1]
+ r,m=g.shape[:2];v=list(g.reshape(-1,3));t=[]
+ for i in range(r if s['toro'] else r-1):
+  for j in range(m):
+   a,b,c,d=i*m+j,(i+1)%r*m+j,(i+1)%r*m+(j+1)%m,i*m+(j+1)%m
+   t+=[(a,b,c),(a,c,d)]
+ if not s['toro']:
+  for i,paso in ((0,1),(r-1,-1)):
+   v.append(g[i].mean(0))
+   t+=[(len(v)-1,i*m+j,i*m+(j+1)%m)[::paso] for j in range(m)]
+ u,inv=np.unique(np.array(v).round(4),axis=0,return_inverse=True)
+ t=inv.reshape(-1)[np.array(t)]
+ t=t[(t[:,0]!=t[:,1])&(t[:,1]!=t[:,2])&(t[:,0]!=t[:,2])]
+ q=u[t]
+ if np.einsum('ij,ij->',q[:,0],np.cross(q[:,1],q[:,2]))<0:t=t[:,::-1]
+ a=M(mf.Mesh(u.astype('f'),t.astype('I')))
+ assert a.volume()>0,a.status()
  return a
+def barra(p,q,r):
+ d=np.array(q)-p;l=np.linalg.norm(d)
+ giro=[0,np.degrees(np.arccos(d[2]/l)),np.degrees(np.arctan2(d[1],d[0]))]
+ return M.cylinder(l,r,r,20).rotate(giro).translate(list(map(float,p)))
+def load(c):
+ global SUP
+ if SUP is None:SUP=json.loads(subprocess.check_output(['node',str(pathlib.Path(__file__).parent/'tools/superficies.cjs')]))
+ a=M.batch_boolean([solido(s) for s in SUP[c]],mf.OpType.Add)
+ if c=='DF':
+  # Estátor de tres brazos: une el buje del ventilador con su conducto.
+  for x in (-64,64):
+   for g in np.radians([90,210,330]):a+=barra([x,0,1],[x+40*np.cos(g),40*np.sin(g),1],1.3)
+ # Une las plumas y el rotor de cola que quedan separados del cuerpo.
+ while len(l:=sorted(a.decompose(),key=lambda s:-s.volume()))>1:
+  v=[np.array(s.to_mesh().vert_properties[:,:3],float) for s in l[:2]]
+  d,i=cKDTree(v[0]).query(v[1]);j=d.argmin()
+  p,q=v[0][i[j]],v[1][j];e=(q-p)/max(d[j],1e-6)*1.5
+  assert d[j]<12,(c,d[j])
+  a+=barra(p-e,q+e,1.3)
+ return a.scale([ESCALA[c]]*3)
 # Inert multipart visual studies. No mechanical fits or electrical connections.
 import json,sys
+ESCALA={c:v[3] for c,v in json.load(open("display_origins.json")).items()}
 def block(x,y,z,w,d,h):
  return M.cube([w,d,h]).translate([x-w/2,y-d/2,z])
 def center(a):
@@ -21,9 +62,6 @@ def pieces(a):
  return sorted(a.decompose(),key=lambda s:tuple(center(s)))
 def build(code):
  a=load(code)
- origin=np.array(json.load(open("display_origins.json"))[code][:3])
- a=a.translate(-origin)
- stock=a.volume()
  parts=[]
  def add(label,g,m,vec,shade):
   assert m.volume()>0 and len(m.decompose())==1,(label,m.status(),m.volume(),len(m.decompose()))
@@ -68,7 +106,7 @@ def build(code):
   tail,a=sl(a,1,{'H1':69,'CX':69,'TA':48,'AE':72}[code]+.34)
   group('Conjunto trasero','Estructura',tail,white)
  else:
-  half={'O1':44,'TS':30,'L19':20,'D18':33,'DF':32,'AV':22,'OR':23}.get(code,21)
+  half={'O1':48.5,'TS':30,'L19':20,'D18':33,'DF':32,'AV':22,'OR':23}.get(code,21)
   right,a=sl(a,0,half+.143)
   a,left=sl(a,0,-half-.143)
   for side,w in [('izq.',left),('der.',right)]:
@@ -91,6 +129,13 @@ def build(code):
  lid,a=a.split(opening)
  cover,discard=sl(lid,2,5.13)
  cover=cover^block(0,y,5.13,13.8,49.6,100)
+ # El hueco puede rozar un pilón y dejar una esquirla suelta. Se descarta.
+ trozos=sorted(cover.decompose(),key=lambda t:-t.volume())
+ cover=trozos[0]
+ assert sum(t.volume() for t in trozos[1:])<10,code
+ cuerpos=sorted(a.decompose(),key=lambda t:-t.volume())
+ assert sum(t.volume() for t in cuerpos[1:])<1,(code,[t.volume() for t in cuerpos])
+ a=cuerpos[0]
  add('Chasis central','Estructura',a,[0,0,-.5],white)
  add('Cubierta superior','Cubierta',cover,[0,0,2.35],silver)
  add('Bandeja interior','Interior',block(0,y,-5.4,13.6,49,2),[0,0,.31],dark)
@@ -116,7 +161,7 @@ def build(code):
  add('Ventilador · relieve fijo','Muestrario',ring.translate([0,0,10]),[0,0,.8],red)
  meta=[];out=bytearray()
  for i,(label,g,p,vec,color) in enumerate(parts):
-  mesh=p.simplify(.002).to_mesh()
+  mesh=p.simplify(.03).to_mesh()
   v=np.array(mesh.vert_properties[:,:3],'<f4')
   f=np.array(mesh.tri_verts,'<u2')
   t=trimesh.Trimesh(v,f,process=False)
@@ -132,4 +177,4 @@ def build(code):
  print(code,len(parts),[i[0] for i in meta[:-8]],flush=True)
 for code in sys.argv[1:] or sorted(json.load(open("display_origins.json"))):
  try:build(code)
- except Exception as e: print('FAIL',code,repr(e),flush=True);raise
+ except AssertionError as e: print('FAIL',code,e.args)
