@@ -58,6 +58,7 @@
     ["etaHeliceSub", "Rendimiento de la hélice en subida", "", 0.65, 0.4, 0.85, 0.01, "Hipótesis"],
     ["etaMotor", "Rendimiento de motor y controlador", "", 0.86, 0.6, 0.95, 0.01, "Hipótesis"],
     ["paracaidas", "Paracaídas balístico", "kg", 10, 0, 20, 1, "Hipótesis"],
+    ["contrapeso", "Contrapeso de los alerones", "% del equilibrio", 50, 0, 100, 5, "Hipótesis"],
   ];
   const opciones = {
     arquitectura: [["sandwich", "S1 · sándwich de carbono"], ["tubular", "S1-T · jaula 4130"]],
@@ -109,6 +110,7 @@
     ["S1-T V8", "Integración y validación de software", "Hecho", "Pruebas automáticas de cálculo, geometría y página."],
     ["S1 rev. A", "Cambio de arquitectura", "Hecho", "El sándwich de carbono pasa a principal y el tubular queda como comparación. Masas y costos recalculados por separado."],
     ["S1 rev. A1", "Flameo, divergencia y torsión del ala", "Hecho", "Ala y alerón con aerodinámica no estacionaria. VD corregida según CS 22.335(f)."],
+    ["S1 rev. A2", "Contrapeso de los alerones", "Hecho", "Lastre al 50 % del equilibrio, sumado a la masa, el centro de gravedad y el modelo 3D."],
   ];
   const api = { fuentes, variantes, parametros, opciones, base, sol, motor, celda, acum, H, referencia, versiones, revision: "A", madurez: "M1", presupuesto: 200e6, cambio: { USD: 3405.82, EUR: 3405.82 * 1.069, GBP: 3405.82 * 1.2786, COP: 1 } };
   if (typeof module === "object") module.exports = api;

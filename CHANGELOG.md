@@ -1,5 +1,10 @@
 # Cambios
 
+## Cóndor S1, revisión A2 · 2026-12-23
+- Contrapeso de los alerones al 50 % del equilibrio, editable. Suma 3,0 kg al S1 y 0,9 kg al S1-T en masa, centro de gravedad, flameo y modelo 3D. El S1 supera 1,2 VD (285 frente a 238 km/h).
+- El S1 queda en 302 kg, 2,5 sobre la meta, y en 361 km de alcance.
+- Corregido un escalón en la simulación: el último minuto de subida se cobraba entero.
+
 ## Cóndor S1, revisión A1 · 2026-12-23
 - Flameo, divergencia, inversión de alerón y torsión del ala, en la pestaña Estructuras. Se calcula en segundo plano con las hipótesis que edites.
 - Corregida VD: 198 km/h según CS 22.335(f), no 169. La estructura no cambia.

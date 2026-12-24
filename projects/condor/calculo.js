@@ -234,6 +234,24 @@
     return { nudos: n, barras: b, dia, metros, seccion: S8, masa, masaConNudos: masa * 1.12, euler: (Math.PI ** 2 * 205e9 * I) / peor ** 2, peor };
   }
 
+  function naca(x, arriba, t = 0.15, m = 0.04, p = 0.4) {
+    const { sqrt, max, min, atan, sin, cos, hypot, abs } = Math;
+    const yt = 5 * t * (0.2969 * sqrt(max(0, x)) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4);
+    if (!m) return [x, arriba ? yt : -yt];
+    const yc = x < p ? (m / p ** 2) * (2 * p * x - x * x) : (m / (1 - p) ** 2) * (1 - 2 * p + 2 * p * x - x * x), d = Math.atan(x < p ? ((2 * m) / p ** 2) * (p - x) : ((2 * m) / (1 - p) ** 2) * (p - x));
+    return arriba ? [x - yt * sin(d), yc + yt * cos(d)] : [x + yt * sin(d), yc - yt * cos(d)];
+  }
+
+  // Contrapeso por delante de la charnela, a 0,05 cuerdas. Compensa P.contrapeso % del momento estático del alerón.
+  const brazoLastre = 0.05;
+  // Momento, en cuerdas, que deja detrás de la charnela 1 kg repartido por la piel entre x0 y 1.
+  const trasCharnela = (x0, n = 200) => { let l = 0, s = 0; for (const ar of [true, false]) for (let i = 0; i < n; i++) { const p = naca(x0 + ((1 - x0) * i) / n, ar), q = naca(x0 + ((1 - x0) * (i + 1)) / n, ar), d = Math.hypot(q[0] - p[0], q[1] - p[1]); l += d; s += d * Math.max(0, (p[0] + q[0]) / 2 - charnela); } return s / l; };
+  const enPiel = trasCharnela(0), enTela = trasCharnela(0.3), enCostilla = (0.95 - charnela) ** 2 / 2 / 0.9;
+  function lastre(P, G, filas) {
+    const [a, b] = alabeo.map((e) => e * G.s), parte = ((b - a) * G.cuerda((a + b) / 2)) / (P.S / 2);
+    return (P.contrapeso / 100 / brazoLastre) * parte * filas.reduce((t, f) => t + f[2] * (/^(Pieles sándwich|Tela ORATEX)/.test(f[1]) ? (f[1][0] === "T" ? enTela : enPiel) : /^Costillas/.test(f[1]) ? enCostilla : 0), 0);
+  }
+
   function masas(P) {
     const G = planta(P), w = superficies(P, G), bat = bateria(P), pv = solar(P),
       tela = M.ver("carbonoTela"), nuc = M.ver(P.nucleo), hum = P.proceso === "humedo" ? H.humedo : 1,
@@ -274,6 +292,7 @@
       est.push(["Uniones", "Pintura", H.pintura * (w.gondola + w.tubo + w.cola + (tubular ? 0 : w.ala - pv.area)), 2.8 * G.k, "hipotesis"]);
       filas = [
         ...est.map((f) => [...f, true]),
+        ["Mandos", "Contrapeso de los alerones", lastre(P, G, e), G.borde(0.8 * G.s) + (charnela - brazoLastre) * G.cuerda(0.8 * G.s), "calculada"],
         ["Energía", "Batería con carcasa", bat.masa, null, "hipotesis"],
         ["Energía", "Células y encapsulado", pv.area * (H.celdaM2 + H.encapsulado), G.xAla + 0.5 * G.cr, "hipotesis"],
         ["Energía", "Reguladores solares", H.mppt, 2.3 * G.k, "hipotesis"],
@@ -290,7 +309,7 @@
         ["Ocupante", "Piloto", P.piloto, 1.5 * G.k, "objetivo"],
       ].filter((f) => f[2] > 0);
       const nueva = filas.reduce((a, f) => a + f[2], 0);
-      mAla = filas.filter((f) => ["Pieles", "Interior", "Larguero"].includes(f[0]) || f[1].startsWith("Células")).reduce((a, f) => a + f[2], 0);
+      mAla = filas.filter((f) => ["Pieles", "Interior", "Larguero"].includes(f[0]) || /^(Células|Contrapeso)/.test(f[1])).reduce((a, f) => a + f[2], 0);
       if (Math.abs(nueva - m) < 0.001) break;
       m = nueva;
     }
@@ -399,7 +418,8 @@
       let con = av, vx = 0, vz = 0;
       if (fase === "subida") {
         const f = (h - hSuelo) / Math.max(1, techo - hSuelo); con += mezcla(s0.elec, s1.elec, f); vz = mezcla(s0.v, s1.v, f); vx = mezcla(s0.V, s1.V, f);
-        if (h + vz * dt >= techo) { vz = (techo - h) / dt; fase = "crucero"; techoInicio = t; }
+        // Al llegar arriba, solo se cobra de subida la parte del minuto que falta.
+        if (h + vz * dt >= techo) { const p = (techo - h) / (vz * dt); con = av + (con - av) * p + (crucero.potencia / eje) * (1 - p); vx = vx * p + V * (1 - p); vz = (techo - h) / dt; fase = "crucero"; techoInicio = t; }
       } else if (fase === "crucero") {
         const activa = mc && hr >= 10.5 && hr <= 16;
         if (activa) vx = mc.vm; else { vx = V; con += crucero.potencia / eje; }
@@ -492,7 +512,7 @@
     p("moldes", "Herramientas", tubular ? "Moldes de borde de ataque, cola y carenado" : "Moldes de ala, góndola y cola", 1, "conjunto", null, "COP", "", null, `Unos ${Math.round(tubular ? 0.32 * w.ala + w.cola : w.ala + w.gondola + w.cola)} m² de superficie de molde.`, true);
     p("horno", "Herramientas", "Horno o cabina caliente y vacío", 1, "conjunto", null, "COP", "", null, "", true);
     p("filamento", "Herramientas", "Filamento para utillajes y maquetas", 40, "kg", 71900, "COP", "publicado", "pla", "PETG. La cantidad es una hipótesis.", true);
-    p("tren", "Materiales", "Rueda, freno, mandos y herrajes", 1, "conjunto", null, "COP", "", null);
+    p("tren", "Materiales", "Rueda, freno, mandos, contrapesos y herrajes", 1, "conjunto", null, "COP", "", null);
     p("instr", "Instrumentación", "Instrumentos, radio y arneses", 1, "conjunto", null, "USD", "", null);
     if (P.paracaidas) p("paraca", "Instrumentación", "Paracaídas balístico", 1, "ud", null, "EUR", "", null);
     p("obra", "Mano de obra", "Fabricación propia", a.horas, "h", hora, "COP", "estimacion", "salario", "Salario mínimo y auxilio de 2026, factor 1,52 y 210 h al mes. Horas y factor son hipótesis editables.", true);
@@ -504,7 +524,7 @@
   }
 
   function todo(P) { const B = masas(P), m = mision(P, B); return { P, B, m, E: estructura(P, B), C: comprobaciones(P, B, m), estab: estabilidad(P, B.G) }; }
-  const api = { aire, planta, ala, perfil, superficies, estaciones, celdas, alabeo, charnela, vuelo, perdida, polar, masas, solar, bateria, larguero, jaula, estabilidad, cargas, estructura, elevacion, haurwitz, irradiancia, fotovoltaica, mision, comprobaciones, sensibilidad, incertidumbre, presupuesto, todo, nLimite, factor };
+  const api = { aire, planta, ala, perfil, superficies, estaciones, celdas, naca, brazoLastre, alabeo, charnela, vuelo, perdida, polar, masas, solar, bateria, larguero, jaula, estabilidad, cargas, estructura, elevacion, haurwitz, irradiancia, fotovoltaica, mision, comprobaciones, sensibilidad, incertidumbre, presupuesto, todo, nLimite, factor };
   if (nodo) module.exports = api;
   else root.CalculoCondor = api;
 })(typeof window === "object" ? window : globalThis);

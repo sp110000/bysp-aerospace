@@ -1,13 +1,13 @@
 # Continuidad
 
-Fecha: 2026-12-23. Punto de partida de la última sesión: `main` en `cd9cafa`, fusión de la pull request 22, desplegada y verificada. El flameo se desarrolló en `claude/modest-thompson-bc2gwr`. El commit vigente es la punta de `main`.
+Fecha: 2026-12-23. Punto de partida de la última sesión: `main` en `8060926`, fusión de la pull request 23, desplegada y verificada. El contrapeso se desarrolló en `claude/modest-thompson-bc2gwr`. El commit vigente es la punta de `main`.
 
 ## Cóndor S1 Solar
 
 - Datos en `projects/condor/registro.js`, física en `calculo.js`, forma en `geometria.js`, página en `condor.html` y `condor-ui.js`. Lee `docs/condor/MEMORIA.md` y `docs/condor/DECISIONES.md`.
 - Tras cambiar masas, planta o laminado: `python3 tools/condor_fem.py`, `node tests/condor.test.cjs` y `node tests/condor.e2e.cjs`.
-- Flameo en `aeroelastica.js`, con pruebas en `tests/condor-flameo.test.cjs`. El S1 sin contrapeso de alerón no llega a 1,2 VD.
-- Siguiente: decidir el contrapeso y sumarlo a la masa, flameo de cola y timones, contraste con OpenVSP, perfil laminar, superficies STEP y cotizar moldes, hélice, ingeniería y ensayos. Confirmar los RAC vigentes con Aerocivil.
+- Flameo en `aeroelastica.js`, con pruebas en `tests/condor-flameo.test.cjs`. El S1 lleva contrapeso de alerón al 50 % (`contrapeso` en `registro.js`). Sin él no llega a 1,2 VD.
+- Siguiente: bajar 2,5 kg para volver a la meta de 300, flameo de cola y timones, contraste con OpenVSP, perfil laminar, superficies STEP y cotizar moldes, hélice, ingeniería y ensayos. Confirmar los RAC vigentes con Aerocivil.
 
 ## Hecho
 
