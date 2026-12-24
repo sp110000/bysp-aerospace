@@ -13,7 +13,8 @@ Fecha: 2026-12-24. Punto de partida de la última sesión: `main` en `5700158`, 
 - Alcance: concepto y actuaciones. No se hace diseño interno de motores, propelentes ni guiado. Los motores serán propiedad de Toysco y aquí solo están sus requisitos.
 - Revisión B: segunda etapa de hidrógeno. Faltan aislamiento y evaporación.
 - Revisión C: regreso de la nave en `nave.js`, contrastado con el STS-3. Lo más débil son las masas.
-- Siguiente: espesores y pandeo de tanques, concepto de escape de la tripulación.
+- Revisión D: `estructura.js` (paredes y masas), `partes.js` (98 piezas) y `core/ensamble.js` (armado). Si cambias `hip` o los parámetros, compara `eps1` y `eps2` de `registro.js` con el cálculo; la prueba exige 0,1 de diferencia como máximo.
+- Siguiente: probetas de soldadura de acero 301, visitas a talleres, elementos finitos de una cúpula, concepto de escape de la tripulación.
 
 ## Cóndor S1 Solar
 

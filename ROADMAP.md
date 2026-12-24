@@ -19,7 +19,7 @@
 
 ## Jaguar R1
 
-1. Estructura de la nave y espesores, presión y pandeo de los tanques, para sustituir las masas supuestas.
+1. Hecho, primer cálculo: estructura de tanques y nave, y armado por piezas. Sigue ensayar probetas de soldadura y visitar talleres.
 2. Estabilidad y control de la nave en el planeo.
 3. Concepto de escape de la tripulación, con especialistas.
 

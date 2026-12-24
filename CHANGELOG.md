@@ -1,5 +1,12 @@
 # Cambios
 
+## Jaguar R1, revisión D · 2026-12-24
+- Estructura calculada: pared de 35 anillos, 6 cúpulas, partes secas y nave. Paredes de 1,3 a 3,4 mm de acero 301.
+- Las masas vacías ya no son supuestas: 8,8 % y 10,9 %. La primera etapa pesa 11 t más y la carga baja de 15,9 a 12,6 t aterrizando lejos. La nave de 10 t sigue cabiendo.
+- Ensamble pieza por pieza: 98 piezas en 7 conjuntos con orden de armado, vista interior, guardado y descargas en CSV y DXF. Motor general en `core/ensamble.js`.
+- Hecho en Colombia: qué se puede hacer aquí, con quién, qué se importa y qué hay que desarrollar.
+- La interetapa crece 1,5 m para que quepan las cúpulas y el motor. El cohete mide 75,3 m.
+
 ## Jaguar R1, revisión C · 2026-12-24
 - Regreso de la nave alada desde la órbita: planeo 3D, calor en nariz, bordes y vientre, espesor de tejas, masas, aterrizaje, mecánica y electrónica. Pestañas nuevas Nave, Sistemas y Motores.
 - Contraste con el transbordador, misión STS-3: calor del vientre dentro de un 25 % de lo medido en vuelo; nariz 75 °C por encima de lo publicado.
