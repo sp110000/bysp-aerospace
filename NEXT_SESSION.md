@@ -11,7 +11,7 @@ Fecha: 2026-12-24. Punto de partida de la última sesión: `main` en `5700158`, 
 - Lee `docs/jaguar/MEMORIA.md`. Datos en `projects/jaguar/registro.js`, cálculo en `calculo.js`, forma en `geometria.js`, página en `jaguar.html` y `jaguar-ui.js`.
 - Tras editar: `node tests/jaguar.test.cjs` y `node tests/jaguar.e2e.cjs`. La primera comprueba el contraste con el Falcon 9.
 - Alcance: concepto y actuaciones. No se diseñan motores, propelentes ni guiado.
-- Decidir si la segunda etapa pasa a hidrógeno: es la mejora más grande calculada.
+- Revisión B: segunda etapa de hidrógeno. Faltan aislamiento y evaporación.
 - Siguiente: reentrada y planeo de la nave, espesores y pandeo de tanques, concepto de escape de la tripulación.
 
 ## Cóndor S1 Solar

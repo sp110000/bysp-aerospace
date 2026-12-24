@@ -1,6 +1,6 @@
 # Limitaciones conocidas
 
-- Jaguar R1: masa puntual en un plano, masas vacías supuestas y factor de carga ajustado con un solo cohete. El regreso es un presupuesto de propelente, no una trayectoria. Sin térmica, estructura, estabilidad ni control. Las cifras publicadas llegan en parte por Wikipedia.
+- Jaguar R1: masa puntual en un plano, masas vacías supuestas y factor de carga ajustado con un solo cohete. El regreso es un presupuesto de propelente, no una trayectoria. Sin aislamiento ni evaporación del hidrógeno. Sin térmica, estructura, estabilidad ni control. Las cifras publicadas llegan en parte por Wikipedia.
 - Cóndor S1: geometría conceptual sin plano. Flameo solo del ala y el alerón, sin cola ni herrajes. El S1 pesa 302 kg con el contrapeso de los alerones, sobre la meta de 300. Sin uniones, impacto ni CFD. Masas de equipos supuestas. 13 partidas sin cotizar. Textos RAC sin consultar. El detalle está en `docs/condor/MEMORIA.md`.
 
 - Los equipos de la flota son un diseño de escritorio. No están diseñados la estructura de las alas, los soportes, el cableado ni la refrigeración. El tamaño real es una propuesta.

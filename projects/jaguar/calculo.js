@@ -107,11 +107,11 @@
     let a = 0, b = e.prop - resv; if (b <= 0 || vuela(b).h < apogeo) return null; for (let i = 0; i < 24; i++) { const c = (a + b) / 2; vuela(c).h < apogeo ? (a = c) : (b = c); }
     const g = []; const r = vuela(b, g); return { ...r, prop: b + resv, resv, g };
   }
-  // Longitudes a partir del volumen de propelente. Densidades de punto de ebullición; mezcla 3,6 (Raptor).
-  const rho = { lox: 1141, ch4: 423, mezcla: 3.6 };
+  // Longitudes a partir del volumen de propelente. Densidades de punto de ebullición; mezclas 3,6 (Raptor) y 5,88 (RL10).
+  const rho = { lox: 1141, ch4: 423, lh2: 70.8, mezcla: 3.6, mezclaH: 5.88 };
   function medidas(P) {
-    const A = (Math.PI * P.d ** 2) / 4, t = (kg, f, r) => ((kg * f) / r) * 1.04 / A, x = rho.mezcla, fo = x / (1 + x), ff = 1 / (1 + x), k = P.d;
-    const L = { faldon: 0.55 * k, ch4a: t(P.prop1 * 1000, ff, rho.ch4), loxa: t(P.prop1 * 1000, fo, rho.lox), inter: 1.5 * k, ch4b: t(P.prop2 * 1000, ff, rho.ch4), loxb: t(P.prop2 * 1000, fo, rho.lox), adap: 0.35 * k, punta: P.cabeza === "cofia" ? 3 * k : 2.6 * k };
+    const A = (Math.PI * P.d ** 2) / 4, t = (kg, f, r) => ((kg * f) / r) * 1.04 / A, x = rho.mezcla, fo = x / (1 + x), ff = 1 / (1 + x), k = P.d, H = P.comb2 === "hidrogeno", y = H ? rho.mezclaH : x;
+    const L = { faldon: 0.55 * k, ch4a: t(P.prop1 * 1000, ff, rho.ch4), loxa: t(P.prop1 * 1000, fo, rho.lox), inter: 1.5 * k, comb: t(P.prop2 * 1000, 1 / (1 + y), H ? rho.lh2 : rho.ch4), loxb: t(P.prop2 * 1000, y / (1 + y), rho.lox), adap: 0.35 * k, punta: P.cabeza === "cofia" ? 3 * k : 2.6 * k };
     return { ...L, total: Object.values(L).reduce((a, b) => a + b, 0) };
   }
   // Todo lo que muestra la página.
