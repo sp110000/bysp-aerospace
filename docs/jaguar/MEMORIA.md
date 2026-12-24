@@ -1,6 +1,6 @@
 # Jaguar R1 · Memoria
 
-Lanzador civil de dos etapas, acero, metano y oxígeno líquidos. Lleva una nave alada o una cofia. Concepto digital, madurez M1, revisión A.
+Lanzador civil de dos etapas. La primera usa metano y oxígeno líquidos en acero; la segunda, hidrógeno y oxígeno. Lleva una nave alada o una cofia. Concepto digital, madurez M1, revisión B.
 
 ## Origen de los datos
 
@@ -27,32 +27,33 @@ Los tiempos no se ajustaron. Las cargas se multiplican por 0,9125. Ese factor sa
 
 ## Resultado
 
-| Regreso | Carga a 300 km |
-|---|---:|
-| No regresa | 17,6 t |
-| Aterriza lejos | 11,6 t |
-| Vuelve a la base | 8,3 t |
+| Regreso | Revisión A, metano arriba | Revisión B, hidrógeno arriba |
+|---|---:|---:|
+| No regresa | 17,6 t | 23,4 t |
+| Aterriza lejos | 11,6 t | 15,9 t |
+| Vuelve a la base | 8,3 t | 11,4 t |
 
-Despega con 534 t y mide 65 m. La carga es el 2,2 % de la masa al despegar; el Falcon 9 con barco está en 3,2 %. Con un motor de ciclo completo a este tamaño, que no existe, daría 17,5 t y 3,2 %.
+La revisión B despega con 529 t y mide 74 m. Aterrizando lejos, la carga es el 3,0 % de la masa al despegar; el Falcon 9 con barco está en 3,2 %.
+
+## Segunda etapa de hidrógeno
+
+- Un motor de la clase BE-3U: 889,5 kN y 445 s, publicados.
+- Masa vacía del 11 %, la del S-IVB con 109 t de propelente. La etapa Centaur III publica un 9,7 % y la de Ariane 6, un 15,8 %.
+- Mezcla 5,88 a 1, la del RL10. No se encontró la del BE-3U.
+- 80 t de propelente: máximo del barrido de reparto, el 16 % del total.
+- Sin calcular: aislamiento, evaporación y pérdidas en espera.
 
 ## Competidores
 
 Consulta del 24 de diciembre de 2026, casi toda por Wikipedia: Falcon 9, Starship, New Glenn, Neutron, Terran R, Nova, Zhuque-3E, Long March 12A, Tianlong-3, Vulcan y Ariane 64. New Glenn, Neutron y Terran R quedan sin porcentaje de carga porque no se encontró su masa al despegue.
 
-| Idea probada, aterrizando lejos | Carga a 300 km |
-|---|---:|
-| Datos actuales | 11,6 t |
-| 16 motores de la clase Zenith (Stoke Space) | 14,2 t |
-| Segunda etapa de hidrógeno (New Glenn, Vulcan, Ariane) | 16,9 t |
-| Las dos | 20,1 t |
-
-Con hidrógeno se supone una masa vacía del 10 %. Falta rehacer el volumen del tanque y elegir un motor. No se adoptaron como diseño base.
+Sobre la revisión B, 16 motores de la clase Zenith (Stoke Space) darían 19,1 t aterrizando lejos. Ese motor sigue en desarrollo y no se adopta.
 
 ## Decisiones
 
 - Nueve motores iguales: permiten aterrizar con uno. El empuje mínimo de un motor grande sería excesivo para la etapa vacía.
 - La segunda etapa no se recupera.
-- Empujes del Zhuque-3 (800 y 944 kN). Impulso del TQ-12 anterior, porque no se encontró el del TQ-12A.
+- Empuje de la primera etapa del Zhuque-3, 800 kN. Impulso del TQ-12 anterior, porque no se encontró el del TQ-12A.
 
 ## Fuera de alcance
 

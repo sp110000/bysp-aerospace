@@ -1,5 +1,10 @@
 # Cambios
 
+## Jaguar R1, revisión B · 2026-12-24
+- La segunda etapa pasa de metano a hidrógeno, con un motor de la clase BE-3U y 80 t de propelente. Aterrizando lejos lleva 15,9 t a 300 km, antes 11,6. La carga sube al 3,0 % de la masa al despegar; el Falcon 9 con barco está en 3,2 %.
+- La masa vacía de esa etapa es del 11 %, como en el S-IVB, en lugar del 10 % supuesto antes. Por eso resulta menos que las 16,9 t estimadas en la revisión A.
+- El cohete crece de 65 a 74 m por el volumen del hidrógeno. El metano sigue disponible en Datos y las configuraciones guardadas antes lo conservan.
+
 ## Jaguar R1, revisión A · 2026-12-24
 - Proyecto nuevo: lanzador civil de dos etapas con nave alada y primera etapa recuperable. Página `jaguar.html`, con nueve pestañas y acceso desde la portada.
 - Trayectoria calculada a órbita, a 100 km y a 40 km. El mismo modelo se contrasta con el Falcon 9 publicado: tiempos a menos de 7 s sin ajustar y carga un 10 % alta, corregida con un factor de 0,9125.

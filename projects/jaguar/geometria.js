@@ -18,10 +18,10 @@
 
   function piezas(P, { patas = false } = {}) {
     const L = C.medidas(P), r = P.d / 2, out = [], pon = (id, nombre, etapa, capa, f, c, ex = 0, mas = {}) => out.push({ id, nombre, etapa, capa, f, color: c, metal: mas.metal ?? 0.1, rugoso: mas.rugoso ?? 0.45, alfa: 1, explota: Array.isArray(ex) ? ex : [0, 0, ex] }), inox = { metal: 0.85, rugoso: 0.3 }, mate = { metal: 0.2, rugoso: 0.6 };
-    const k = r / 2, z1 = 1.7 * k, zA = z1 + L.faldon, zB = zA + L.ch4a, zC = zB + L.loxa, zD = zC + L.inter, zE = zD + L.ch4b, zF = zE + L.loxb, zG = zF + L.adap, fin = zG + L.punta;
+    const k = r / 2, z1 = 1.7 * k, zA = z1 + L.faldon, zB = zA + L.ch4a, zC = zB + L.loxa, zD = zC + L.inter, zE = zD + L.comb, zF = zE + L.loxb, zG = zF + L.adap, fin = zG + L.punta;
     // Cuerpos de tanque: cúpulas elípticas interiores y pared exterior.
     const tanque = (a, b) => { const h = 0.35 * r; return [[0, a], [r, a], [r, b], [r * 0.93, b], ...[1, 2, 3, 4, 5, 6].map((i) => [r * 0.93 * cos((i * PI) / 12), b + h * sin((i * PI) / 12)]).slice(0, 5), [0, b + h]]; };
-    const ex = { mot: -1500, t1: 0, t2: 0, int: 2000, m2: 2600, t3: 3300, t4: 4000, nave: 5200 };
+    const ex = { mot: -1500, t1: 0, t2: 0, int: 2000, m2: 2600, t3: 3300, t4: 3300, nave: 4700 };
     // Motores: solo la campana, como volumen de referencia.
     const campana = (rs, h, z, cx, cy) => gira([[0.4 * rs, z + h], [0.42 * rs, z + 0.75 * h], [0.72 * rs, z + 0.42 * h], [0.9 * rs, z + 0.18 * h], [rs, z], [rs * 0.95, z], [0.85 * rs, z + 0.2 * h], [0.66 * rs, z + 0.44 * h], [0.3 * rs, z + 0.76 * h], [0.3 * rs, z + h]], 28, cx, cy, true);
     const n = P.n1, anillos = n === 1 ? [[1, 0]] : n <= 6 ? [[n, 0.62]] : n <= 10 ? [[1, 0], [n - 1, 0.7]] : [[1, 0], [min(10, Math.round((n - 1) * 0.35)), 0.42], [n - 1 - min(10, Math.round((n - 1) * 0.35)), 0.8]], paso = min(...anillos.map(([c, q]) => (c > 1 ? q * r * sin(PI / c) : r)), anillos.length > 1 ? (r * (anillos[1][1] - 0)) / 2 : r), rm = min(0.9 * paso, 0.45 * r), mot = [];
@@ -31,7 +31,7 @@
     pon("ch4-1", "Tanque de metano, primera etapa", "Primera etapa", "cuerpo", gira(tanque(zA, zB)), "acero", ex.t1, inox); pon("lox-1", "Tanque de oxígeno, primera etapa", "Primera etapa", "cuerpo", gira(tanque(zB, zC)), "acero", ex.t2, inox);
     pon("inter", "Interetapa", "Primera etapa", "cuerpo", gira([[r, zC], [r, zD], [r * 0.95, zD], [r * 0.95, zC]], 72, 0, 0, true), "grafito", ex.int, mate);
     pon("motor2", "Motor de vacío de la segunda etapa (volumen de referencia)", "Segunda etapa", "motores", campana(0.62 * r, L.inter * 0.66, zC + L.inter * 0.34, 0, 0), "tobera", ex.m2, { metal: 0.8, rugoso: 0.35 });
-    pon("ch4-2", "Tanque de metano, segunda etapa", "Segunda etapa", "cuerpo", gira(tanque(zD, zE)), "acero2", ex.t3, inox); pon("lox-2", "Tanque de oxígeno, segunda etapa", "Segunda etapa", "cuerpo", gira(tanque(zE, zF)), "acero2", ex.t4, inox);
+    pon("comb-2", `Tanque de ${P.comb2 === "hidrogeno" ? "hidrógeno" : "metano"}, segunda etapa`, "Segunda etapa", "cuerpo", gira(tanque(zD, zE)), "acero2", ex.t3, inox); pon("lox-2", "Tanque de oxígeno, segunda etapa", "Segunda etapa", "cuerpo", gira(tanque(zE, zF)), "acero2", ex.t4, inox);
     pon("adaptador", "Adaptador de la nave", "Segunda etapa", "cuerpo", gira([[0, zF], [r, zF], [r, zG - 0.05 * k], [r * 0.9, zG], [0, zG]]), "grafito", ex.t4 + 500, mate);
     // Aletas de rejilla y patas.
     for (let i = 0; i < 4; i++) {
