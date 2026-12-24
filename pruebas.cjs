@@ -10,7 +10,7 @@ const lista = [
   ...readdirSync(join(__dirname, "tests"))
     .filter((f) => f.endsWith(".test.cjs"))
     .map((f) => "tests/" + f),
-  ...(process.argv.includes("--e2e") ? ["tests/c19.e2e.cjs", "tests/sistemas.e2e.cjs", "tests/condor.e2e.cjs", "tests/jaguar.e2e.cjs"] : []),
+  ...(process.argv.includes("--e2e") ? ["tests/c19.e2e.cjs", "tests/sistemas.e2e.cjs", "tests/condor.e2e.cjs", "tests/jaguar.e2e.cjs", "tests/hidrogeno.e2e.cjs"] : []),
 ];
 // Las más largas primero para repartir mejor los hilos.
 const largas = [

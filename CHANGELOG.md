@@ -1,5 +1,12 @@
 # Cambios
 
+## Toysco Hidrógeno, revisión A · 2026-12-24
+- Página nueva `hidrogeno.html`: sistema para llevar una planta que licúa hidrógeno. Producción por lotes, tanques, evaporación, calidad, pedidos, despachos, mantenimiento, seguridad, personas y dinero.
+- Libro numerado que no se borra. Los errores se anulan con motivo.
+- No deja despachar sin análisis aprobado, revisión de carga completa, capacitación vigente ni con un incidente grave abierto.
+- Cálculo de energía, agua, enfriamiento, almacenamiento y días para reunir la carga de un Jaguar.
+- Guarda en el navegador, con copias en JSON y CSV. No controla equipos.
+
 ## Jaguar R1, revisión D · 2026-12-24
 - Estructura calculada: pared de 35 anillos, 6 cúpulas, partes secas y nave. Paredes de 1,3 a 3,4 mm de acero 301.
 - Las masas vacías ya no son supuestas: 8,8 % y 10,9 %. La primera etapa pesa 11 t más y la carga baja de 15,9 a 12,6 t aterrizando lejos. La nave de 10 t sigue cabiendo.

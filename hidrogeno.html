@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Toysco Hidrógeno · Sistema de la planta</title>
+  <link rel="icon" href="toysco-delta.svg" />
+  <link rel="stylesheet" href="ficha.css?v=2410" />
+  <link rel="stylesheet" href="condor.css?v=2500" />
+  <style>
+    td.ajusta { white-space: normal; } td small { letter-spacing: 0; font: 13px Arial, sans-serif; }
+    #panel li { margin: 5px 0; } #panel details { margin: 8px 0; } #panel summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+    .nuevo { border: 1px solid #dce4ed; border-radius: 12px; padding: 4px 14px; } .nuevo[open] { padding-bottom: 14px; background: #f7faff; } .nuevo summary { color: #15509c; }
+    fieldset.ancho { grid-column: 1 / -1; border: 1px solid #c6d3e3; border-radius: 8px; padding: 8px 12px; } legend { font-size: 13px; padding: 0 6px; } .campos .ck { display: flex; gap: 8px; align-items: center; min-height: 34px; font-size: 14px; } .campos .ck input { width: 18px; height: 18px; }
+    .barra { padding-left: 0; } .primary { background: #10243f; color: #fff; } #ej { display: flex; justify-content: space-between; align-items: center; gap: 12px; } #ej[hidden] { display: none; }
+    #aviso { min-height: 24px; margin: 8px 0 0; font-weight: 600; color: #0b4a8f; } #aviso:focus { outline: none; }
+    .alertas { list-style: none; padding: 0; } .alertas li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border-left: 4px solid #d99a1c; background: #fdf8ec; border-radius: 0 8px 8px 0; } .alertas .g { border-color: #a8201a; background: #fdf0ef; }
+    .tqs { display: flex; flex-wrap: wrap; gap: 24px; } .tqs > div { display: flex; gap: 14px; align-items: center; } .tqs p { margin: 0; } .tq { position: relative; width: 64px; height: 116px; border: 3px solid #8fa3ba; border-radius: 32px; overflow: hidden; background: #f2f6fb; } .tq i { position: absolute; inset: auto 0 0; background: #2a6fbb; } .tq em { position: absolute; left: 0; right: 0; border-top: 2px dashed #a8201a; }
+    .flujo2 { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; counter-reset: p; } .flujo2 li { counter-increment: p; background: #f2f6fb; border-radius: 12px; padding: 12px; display: grid; gap: 4px; align-content: start; } .flujo2 b::before { content: counter(p) ". "; } .flujo2 strong { color: #15509c; } .flujo2 span { font-size: 13px; }
+    .acc { display: flex; gap: 6px; margin-top: 6px; } td form input { display: block; padding: 6px; font: inherit; max-width: 180px; }
+  </style>
+  <main>
+    <header><a href="./">◀ Toysco Aerospace</a><b>Colombia</b></header>
+    <div class="titular"><div><small>EMPRESA DE HIDRÓGENO LÍQUIDO</small><h1>Toysco Hidrógeno</h1><p>El sistema para manejar una planta que licúa hidrógeno.</p></div></div>
+    <p class="alert">Registra y calcula. No controla equipos reales ni reemplaza los sistemas de seguridad de la planta.</p>
+    <p class="alert" id="ej" hidden><span><b>Estás viendo datos inventados de ejemplo.</b></span><button id="salir">Salir del ejemplo</button></p>
+    <p id="aviso" role="status" tabindex="-1"></p>
+    <div class="cuerpo"><div id="tabs" role="tablist" aria-label="Secciones"></div><div class="contenido"><div id="panel" role="tabpanel" tabindex="-1"></div></div></div>
+  </main>
+  <script src="projects/jaguar/registro.js?v=2840"></script>
+  <script src="projects/jaguar/calculo.js?v=2840"></script>
+  <script src="projects/hidrogeno/registro.js?v=2850"></script>
+  <script src="projects/hidrogeno/calculo.js?v=2850"></script>
+  <script src="projects/hidrogeno/operacion.js?v=2850"></script>
+  <script src="hidrogeno-ui.js?v=2850"></script>
+</html>

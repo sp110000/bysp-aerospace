@@ -13,7 +13,7 @@ const existe = (u) =>
     "No existe " + u,
   );
 cache.forEach(existe);
-for (const h of ["index.html", "c19.html", "sistemas.html", "componentes.html", "sensores.html", "condor.html", "campo.html", "taller.html"])
+for (const h of ["index.html", "c19.html", "sistemas.html", "componentes.html", "sensores.html", "condor.html", "jaguar.html", "hidrogeno.html", "campo.html", "taller.html"])
   for (const [, u] of leer(h).matchAll(/(?:src|href)="([^"#]+)"/g)) {
     if (/^(https?:|data:)/.test(u)) continue;
     existe(u.replace(/^\.\//, ""));
