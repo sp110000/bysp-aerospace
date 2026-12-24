@@ -111,7 +111,7 @@ const FlightView = (() => {
     const doc = {
       asset: {
         version: "2.0",
-        generator: "BySP Aerospace · concepto sin escala de fabricación",
+        generator: "Toysco Aerospace · concepto sin escala de fabricación",
       },
       scene: 0,
       scenes: [{ nodes: [0] }],

@@ -506,18 +506,18 @@ $("#title").oninput = (e) => {
 };
 $("#json").onclick = () =>
   download(
-    "BySP-" + d.code + ".json",
+    "Toysco-" + d.code + ".json",
     new Blob([project()], { type: "application/json" }),
   );
 $("#csv").onclick = () =>
   download(
-    "BySP-" + d.code + ".csv",
+    "Toysco-" + d.code + ".csv",
     new Blob([Output.csv(p, d)], { type: "text/csv" }),
   );
 $("#zip").onclick = () => {
   if (!d.errors.length)
     download(
-      "BySP-" + d.code + "-" + p.span + "mm.zip",
+      "Toysco-" + d.code + "-" + p.span + "mm.zip",
       Output.bundle(p, d, beds, project(), {
         ...Power.files(p),
         ...Trials.files(p),
@@ -807,7 +807,7 @@ $("#recordRun").onclick = () => {
 };
 $("#exportRuns").onclick = () =>
   download(
-    "BySP-" + d.code + "-ensayos.csv",
+    "Toysco-" + d.code + "-ensayos.csv",
     new Blob([Trials.csv(p)], { type: "text/csv;charset=utf-8" }),
   );
 

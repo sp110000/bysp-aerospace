@@ -260,7 +260,7 @@
     if (!escalonado) for (const s of [1, -1]) {
       const q = s > 0 ? "i" : "d", ex = [0, -400, -900], n = rot(nombre, 0.78 * k, 0.07, -0.055, s);
       calco("nombre-" + q, "Rótulo " + nombre, n.polis, lateral(s), "azul", "piel", ex);
-      calco("marca-" + q, "Rótulo BYSP AEROSPACE", rot("BYSP AEROSPACE", 1.78 * k, 0.055, 0.1, s).polis, lateral(s), "azul", "piel", ex);
+      calco("marca-" + q, "Rótulo TOYSCO AEROSPACE", rot("TOYSCO AEROSPACE", 1.78 * k, 0.055, 0.1, s).polis, lateral(s), "azul", "piel", ex);
       // Franjas a lo largo de la góndola y bandera de Colombia en 2:1:1.
       [["amarillo", 0.5], ["azulCo", 0.25], ["rojoCo", 0.25]].reduce((z, [c, f]) => { const al2 = 0.17, y0 = 2.62 * k, w = 0.255; calco("bandera-" + c + "-" + q, "Bandera de Colombia", [[[y0, z - al2 * f], [y0 + w, z - al2 * f], [y0 + w, z], [y0, z]]], lateral(s), c, "piel", ex); return z - al2 * f; }, 0.38);
       calco("franja-" + q, "Franja roja", Array.from({ length: 24 }, (_, i) => { const y = (j) => (0.5 + (2.35 * j) / 24) * k, z = (j) => { const q = g.en(y(j)); return q.z - q.b * 0.6 + 0.055; }, e = (j) => 0.016 * sin((PI * (j + 0.4)) / 24.8); return [[y(i), z(i) - e(i)], [y(i + 1), z(i + 1) - e(i + 1)], [y(i + 1), z(i + 1)], [y(i), z(i)]]; }).map((p) => p.map(([y, z]) => [y, z - 0.055])), lateral(s), "rojo", "piel", ex);
@@ -268,7 +268,7 @@
       calco("condor-" + q, "Cóndor rojo", A.arte.condor.map((p) => p.map(([a, b]) => [cy + a * w * 1.05, cz - (b - 0.45) * w * 1.25])), ([y, z]) => [s * lz(y, z), y, z], "rojo", "piel", [0, 900, 0]);
     }
     if (!escalonado) { // Rótulo bajo el ala izquierda, legible desde abajo con la proa arriba.
-      const t = A.texto("BYSP AEROSPACE", 0.15), h = 0.42, w = h * t.razon * 0.95, y0 = 2.1;
+      const t = A.texto("TOYSCO AEROSPACE", 0.15), y0 = 2.1, w = min(0.42 * t.razon * 0.95, 0.95 * G.s - y0), h = w / t.razon / 0.95; // no pasa de la punta
       calco("bajo-ala", "Rótulo bajo el ala", t.piezas.map((p) => p.map(([a, b]) => [y0 + a * w, 0.72 - b * h])), ([y, x]) => { const c = G.cuerda(y), yy = G.xAla + 0.16 + x * 0.9; return [y, yy, sup(y, min(1, max(0, (yy - G.borde(y)) / c)), false) - 0.0025]; }, "azul", "piel", [1100, 0, 650]);
     }
     const fuera = (f) => max(...f.flat().map((p) => { const q = g.en(p[1] / 1000); return p[1] > G.gondola * 1000 ? 0 : hypot(p[0] / 1000 / q.a, (p[2] / 1000 - q.z) / q.b); })), ocupa = Object.fromEntries(out.filter((p) => ["bateria", "reguladores", "controlador", "paracaidas", "piloto", "asiento", "tablero", "pedales", "casco", "palancas"].includes(p.id) || p.capa === "jaula").map((p) => [p.id, fuera(p.f)]));

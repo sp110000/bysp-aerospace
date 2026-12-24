@@ -227,7 +227,7 @@
     }
     files["piezas.csv"] = "\ufeff" + rows.join("\r\n");
     files["montaje.txt"] = [
-      "BySP Aerospace · " + kit.code + " · Maqueta estática",
+      "Toysco Aerospace · " + kit.code + " · Maqueta estática",
       "Todas las piezas son adornos sólidos. No hay alojamientos ni conexiones para elementos activos. No conectar energía ni intentar vuelo.",
       "Unidades en mm. Imprime tantas copias como indica piezas.csv, con la cara plana hacia la cama. Presenta en seco, comprueba las medidas con el laminador y fija con adhesivo compatible con tu material.",
       "El origen X/Y es el centro de la plantilla de diseño. X positivo a la derecha, Y positivo hacia la cola. Z indica la altura de la cara inferior desde la mesa. La nariz queda 54 mm por delante del origen.",

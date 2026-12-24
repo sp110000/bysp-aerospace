@@ -120,7 +120,7 @@
     ],
     compras: [
       compra(
-        "BYSP-C19-C01",
+        "TOYSCO-C19-C01",
         "T-Motor Velox V2 V2207 1750KV 6S",
         4,
         75000,
@@ -129,7 +129,7 @@
         { fabricante: "T-Motor" },
       ),
       compra(
-        "BYSP-C19-C02",
+        "TOYSCO-C19-C02",
         "SpeedyBee F405 V4 + BLS 55A 4 en 1",
         1,
         565250,
@@ -138,7 +138,7 @@
         { fabricante: "SpeedyBee" },
       ),
       compra(
-        "BYSP-C19-C03",
+        "TOYSCO-C19-C03",
         "Ovonic 6S 1300 mAh 130C XT60",
         1,
         105500,
@@ -147,7 +147,7 @@
         { fabricante: "Ovonic" },
       ),
       compra(
-        "BYSP-C19-C04",
+        "TOYSCO-C19-C04",
         "RadioMaster RP4TD ELRS 2.4 GHz",
         1,
         154700,
@@ -156,7 +156,7 @@
         { fabricante: "RadioMaster" },
       ),
       compra(
-        "BYSP-C19-C05",
+        "TOYSCO-C19-C05",
         "Gemfan Vanover 5136 juego de 4",
         1,
         16660,
@@ -165,7 +165,7 @@
         { fabricante: "Gemfan" },
       ),
       compra(
-        "BYSP-C19-C06",
+        "TOYSCO-C19-C06",
         "GNSS Quescan AN122 Mini",
         1,
         75000,
@@ -174,7 +174,7 @@
         { fabricante: "Quescan" },
       ),
       compra(
-        "BYSP-C19-C07",
+        "TOYSCO-C19-C07",
         "Tierra · RadioMaster Pocket ELRS 2.4 GHz",
         1,
         523600,
@@ -184,7 +184,7 @@
         { fabricante: "RadioMaster" },
       ),
       compra(
-        "BYSP-C19-C08",
+        "TOYSCO-C19-C08",
         "Tierra · HOTA D6 Pro",
         1,
         474810,
@@ -196,86 +196,86 @@
     // Sin cotización. unitario ausente, nunca cero.
     pendientes: [
       [
-        "BYSP-C19-C09",
+        "TOYSCO-C19-C09",
         "Cinta de sujeción",
         2,
         "Ancho máximo 14 mm · ranuras de 4 mm",
       ],
       [
-        "BYSP-C19-C10",
+        "TOYSCO-C19-C10",
         "Almohadilla de batería",
         1,
         "6 mm de referencia · aislar de la tornillería",
       ],
       [
-        "BYSP-C19-C11",
+        "TOYSCO-C19-C11",
         "Juego de cableado y conectores",
         1,
         "Verificar polaridad, corriente y recorrido",
       ],
       [
-        "BYSP-C19-C12",
+        "TOYSCO-C19-C12",
         "Tornillo de motor M3",
         16,
         "Brazo de 9 mm + rosca admitida por el fabricante",
       ],
       [
-        "BYSP-C19-C13",
+        "TOYSCO-C19-C13",
         "Tornillo M3 interior",
         4,
         "Espesor a sujetar 15 mm + arandelas y tuerca",
       ],
       [
-        "BYSP-C19-C14",
+        "TOYSCO-C19-C14",
         "Tornillo M3 exterior",
         4,
         "Espesor a sujetar 70 mm + arandelas y tuerca. Longitud poco habitual en M3. Confirmar que existe proveedor antes de fijar el diseño. Cabeza por debajo y tuerca arriba.",
       ],
       [
-        "BYSP-C19-C15",
+        "TOYSCO-C19-C15",
         "Tuerca autoblocante M3",
         8,
         "Uniones de brazo. Extremos salientes hacia arriba",
       ],
-      ["BYSP-C19-C16", "Arandela M3", 16, "Dos por unión de brazo"],
+      ["TOYSCO-C19-C16", "Arandela M3", 16, "Dos por unión de brazo"],
       [
-        "BYSP-C19-C17",
+        "TOYSCO-C19-C17",
         "Separadores y aisladores para torre",
         4,
         "Confirmar altura real y paso M3 en aisladores de 4 mm",
       ],
       [
-        "BYSP-C19-C18",
+        "TOYSCO-C19-C18",
         "Fijación M3 del marco y retención aislada",
         2,
         "Tornillo, tuerca y dos arandelas por juego",
       ],
       [
-        "BYSP-C19-C19",
+        "TOYSCO-C19-C19",
         "Celdas 18650 para emisora",
         2,
         "Confirmar modelo admitido",
       ],
       [
-        "BYSP-C19-C20",
+        "TOYSCO-C19-C20",
         "Cámara y almacenamiento",
         1,
         "Volumen ilustrativo. Pendientes óptica, sincronización, fijación y calibración",
       ],
       [
-        "BYSP-C19-C21",
+        "TOYSCO-C19-C21",
         "Fijaciones carenado y adaptador",
         8,
         "Tornillo, tuerca y dos arandelas por juego. Confirmar longitud y acceso",
       ],
       [
-        "BYSP-C19-C22",
+        "TOYSCO-C19-C22",
         "Fijación M3 de las torres del GNSS",
         2,
         "Espesor a sujetar 56 mm. Tornillo o varilla roscada M3, tuerca y dos arandelas por juego",
       ],
       [
-        "BYSP-C19-C23",
+        "TOYSCO-C19-C23",
         "Brida de nailon para el GNSS",
         2,
         "Ancho máximo 2,5 mm. Sin partes metálicas junto a la brújula",

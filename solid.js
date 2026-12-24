@@ -219,7 +219,7 @@
       piezas: [],
     };
     const guide = [
-      d.title + " · BySP V16 · " + p.code,
+      d.title + " · Toysco V16 · " + p.code,
       d.notice,
       "Miniatura maciza de exposición, sin piezas móviles. Los detalles finos se engrosaron al cerrar las superficies. No se ha probado la impresión física.",
       "Importa solo las camas 3MF, solo las camas STL o solo los STL individuales. Usa mm al 100 %. Comprueba los soportes, el contacto con la cama y los detalles finos antes de imprimir.",

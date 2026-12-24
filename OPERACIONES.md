@@ -1,4 +1,4 @@
-# BySP Aerospace V10 · Operaciones
+# Toysco Aerospace V10 · Operaciones
 
 En la raíz del repositorio ejecuta `python3 -m http.server 8080 --bind 127.0.0.1`. Abre [el estudio local](http://127.0.0.1:8080/) y despliega **V10 · Simulación, telemetría e inventario**. La primera visita carga las capturas y los módulos para uso posterior sin conexión. La aplicación mantiene datos locales por navegador, origen y proyecto. Evita abrir el mismo proyecto en varias pestañas a la vez.
 

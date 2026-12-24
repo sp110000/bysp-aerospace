@@ -34,7 +34,7 @@ for (const id of E.ids) {
   for (const [k] of r.salidas) assert(s.includes(k), `${id} S${k} sin cable`);
   // Todos los equipos eléctricos aparecen conectados.
   const t = c.map((x) => x.a + " " + x.de).join();
-  for (const [ref, re] of [["ASPD", /Velocidad del aire/], ["RX", /Receptor/], ["GNSS", /GNSS/], ["IMU1", /IMU BySP/], ["RPM", /Captador/]])
+  for (const [ref, re] of [["ASPD", /Velocidad del aire/], ["RX", /Receptor/], ["GNSS", /GNSS/], ["IMU1", /IMU Toysco/], ["RPM", /Captador/]])
     assert.equal(r.lista.some((e) => e.ref === ref), re.test(t), id + " " + ref);
   assert.equal(r.porPlaca, r.amperios <= 90 && r.esc[1] <= 2);
   assert.equal(c.some((x) => x.de === "Placa de distribución"), !r.porPlaca);

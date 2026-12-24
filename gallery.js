@@ -20,7 +20,7 @@ function bundle() {
   if (!d || !$("#controls").checkValidity() || !beds.length) return;
   if (code !== "LAB") {
     download(
-      "BySP-" + code + "-V16-" + p.scale + ".zip",
+      "Toysco-" + code + "-V16-" + p.scale + ".zip",
       Output.zip(Solid.files(p, d, beds)),
     );
     return;
@@ -54,7 +54,7 @@ function bundle() {
     );
   });
   files["LEEME.txt"] = lines.join("\r\n");
-  download("BySP-" + code + "-" + p.scale + ".zip", Output.zip(files));
+  download("Toysco-" + code + "-" + p.scale + ".zip", Output.zip(files));
 }
 function scene(reset = false) {
   if (!d) return;

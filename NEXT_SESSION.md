@@ -1,6 +1,18 @@
 # Continuidad
 
-Fecha: 2026-12-23. Punto de partida de la última sesión: `main` en `8060926`, fusión de la pull request 23, desplegada y verificada. El contrapeso se desarrolló en `claude/modest-thompson-bc2gwr`. El commit vigente es la punta de `main`.
+Fecha: 2026-12-24. Punto de partida de la última sesión: `main` en `5700158`, fusión de la pull request 24, desplegada y verificada. El cambio de nombre a Toysco y el Jaguar R1 se desarrollaron en `claude/modest-thompson-bc2gwr`. El commit vigente es la punta de `main`.
+
+## Nombre
+
+- La empresa se llama Toysco Aerospace. Conserva las claves `bysp.*` del navegador y el prefijo de caché: cambiarlas borra proyectos guardados.
+
+## Jaguar R1
+
+- Lee `docs/jaguar/MEMORIA.md`. Datos en `projects/jaguar/registro.js`, cálculo en `calculo.js`, forma en `geometria.js`, página en `jaguar.html` y `jaguar-ui.js`.
+- Tras editar: `node tests/jaguar.test.cjs` y `node tests/jaguar.e2e.cjs`. La primera comprueba el contraste con el Falcon 9.
+- Alcance: concepto y actuaciones. No se diseñan motores, propelentes ni guiado.
+- Decidir si la segunda etapa pasa a hidrógeno: es la mejora más grande calculada.
+- Siguiente: reentrada y planeo de la nave, espesores y pandeo de tanques, concepto de escape de la tripulación.
 
 ## Cóndor S1 Solar
 
@@ -15,7 +27,7 @@ Fecha: 2026-12-23. Punto de partida de la última sesión: `main` en `8060926`, 
 - Fuselajes de `modules17/` desde superficies exactas. Ejes de `aero.js`: morro en −y, izquierda en +x.
 
 - C19 revisión D: carenado desde superficies exactas, a 0,036 mm del sólido como máximo.
-- Acabado BySP Acero con bandera de Colombia y cóndor en las 19 aeronaves y el C19 (`core/acabado.js`). Solo afecta al visor y al GLB.
+- Acabado Toysco Acero con bandera de Colombia y cóndor en las 19 aeronaves y el C19 (`core/acabado.js`). Solo afecta al visor y al GLB.
 - Sección 14 de `CLAUDE.md` retirada a petición del usuario.
 - Sistemas del C19 (`projects/c19/sistemas.js`) y arquitectura de 19 plataformas (`projects/flota/sistemas.js`).
 
@@ -31,7 +43,7 @@ Fecha: 2026-12-23. Punto de partida de la última sesión: `main` en `8060926`, 
 - La tabla de T-Motor empieza en unos 550 gf por motor. El vuelo estacionario pide unos 200 gf y se extrapola con T^1,5.
 - Se omite la fila del 65 % con T5143S: repite la corriente del 60 %.
 - XT60: 30 A continuos y 60 A instantáneos, según Holybro. Otros vendedores publican valores mayores.
-- D18 y L19 llevan motores eléctricos y sistemas desde el 23 dic 2026, por decisión del responsable. El repositorio no contiene cohetes.
+- D18 y L19 llevan motores eléctricos y sistemas desde el 23 dic 2026, por decisión del responsable. Entonces no había cohetes; el Jaguar R1 se añadió el 24 dic 2026.
 
 ## Siguiente
 
@@ -39,7 +51,7 @@ Fecha: 2026-12-23. Punto de partida de la última sesión: `main` en `8060926`, 
 2. Elegir cámara. Condiciona masa, disparo y el contacto abierto con U4.
 3. Banco del motor con la Gemfan 5136, para sustituir la extrapolación.
 4. Elegir un modelo de la flota y diseñar su estructura, soportes y cableado. El X4 es el más sencillo.
-5. Revisión humana de la placa BySP-IMU-1 (`projects/sensores/imu1/`) y cotización de fabricación. Se regenera con `python3 tools/placa_imu.py` y se comprueba con `--check` (KiCad 7).
+5. Revisión humana de la placa Toysco-IMU-1 (`projects/sensores/imu1/`) y cotización de fabricación. Se regenera con `python3 tools/placa_imu.py` y se comprueba con `--check` (KiCad 7).
 6. Comprar una placa de distribución y medir su temperatura con la corriente máxima. Diseñar las fijaciones de los equipos al casco.
 7. Corregir la posición del ala o de los motores del VTOL: margen estático negativo.
 

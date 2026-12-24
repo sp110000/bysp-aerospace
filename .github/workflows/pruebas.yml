@@ -51,6 +51,7 @@ jobs:
       - run: node tests/c19.e2e.cjs
       - run: node tests/sistemas.e2e.cjs
       - run: node tests/condor.e2e.cjs
+      - run: node tests/jaguar.e2e.cjs
   condor:
     runs-on: ubuntu-24.04
     steps:

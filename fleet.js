@@ -254,7 +254,7 @@
     g.fillRect(0, 0, out.width, out.height);
     g.fillStyle = "#112440";
     g.font = "bold 37px Arial";
-    g.fillText("BySP Aerospace", 42, 66);
+    g.fillText("Toysco Aerospace", 42, 66);
     g.font = "25px Arial";
     g.fillText(
       "COMPARACIÓN DE SILUETAS     /     " + finishes[color][0].toUpperCase(),
@@ -294,7 +294,7 @@
   }
   $("export13").onclick = () =>
     $("sheet13").toBlob((blob) =>
-      download("BySP-D18-L19-" + finishes[color][0] + ".png", blob),
+      download("Toysco-D18-L19-" + finishes[color][0] + ".png", blob),
     );
   async function activate(code, scroll = true) {
     const ticket = ++request19;
@@ -534,7 +534,7 @@
   };
   $("saveModel").onclick = () =>
     download(
-      "BySP-" + selected + "-" + finishes[color][0] + ".glb",
+      "Toysco-" + selected + "-" + finishes[color][0] + ".glb",
       FlightView.glb(model),
     );
   $("saveShot").onclick = () => {
@@ -550,13 +550,13 @@
     g.fillStyle = src === canvas ? "#0e243d" : "white";
     g.font = "bold " + Math.max(11, Math.round(out.width / 55)) + "px Arial";
     g.fillText(
-      "BySP Aerospace  /  " +
+      "Toysco Aerospace  /  " +
         byCode.get(selected)[1] +
         (src === canvas ? "" : "   ·   Flujo 2D   " + $("angle").textContent),
       out.width * 0.025,
       out.height * 0.96,
     );
-    out.toBlob((blob) => download("BySP-" + selected + ".png", blob));
+    out.toBlob((blob) => download("Toysco-" + selected + ".png", blob));
   };
   function route() {
     const [hash, id] = location.hash.slice(1).split("/");

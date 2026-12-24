@@ -1,4 +1,4 @@
-// Programa de sensores inerciales BySP. Estado real de cada etapa.
+// Programa de sensores inerciales Toysco. Estado real de cada etapa.
 (function (root) {
   const F = {
     icm: "https://invensense.tdk.com/products/icm-42688-p/",
@@ -8,11 +8,11 @@
   };
   const etapas = [
     { id: "S0", nombre: "Sensor comercial", estado: "En el diseño", hecho: "Las dos unidades inerciales de la H743-WING en las 19 aeronaves.", falta: "Comprar una controladora y medir su ruido con esta herramienta." },
-    { id: "S1", nombre: "Placa BySP con chip comercial", estado: "Circuito dibujado", hecho: "Esquema y circuito impreso de 20 × 20 mm en KiCad, con reglas de diseño sin errores y archivos de fabricación.", falta: "Revisión por una persona, fabricar, soldar y medir." },
+    { id: "S1", nombre: "Placa Toysco con chip comercial", estado: "Circuito dibujado", hecho: "Esquema y circuito impreso de 20 × 20 mm en KiCad, con reglas de diseño sin errores y archivos de fabricación.", falta: "Revisión por una persona, fabricar, soldar y medir." },
     { id: "S2", nombre: "Calibración propia", estado: "Preparado", hecho: "Programa de seis posiciones, giro conocido y ruido de Allan. Cubo de calibración para imprimir.", falta: "Una mesa giratoria de velocidad conocida y registros reales." },
-    { id: "S3", nombre: "Acelerómetro BySP", estado: "Cálculo inicial", hecho: "Calculadora de masa, muelle, capacidad y ruido.", falta: "Elementos finitos, máscaras, obleas compartidas y circuito de lectura." },
-    { id: "S4", nombre: "Giroscopio BySP", estado: "Cálculo inicial", hecho: "Calculadora de excitación, lectura y ruido.", falta: "Primero cerrar S3. Necesita encapsulado al vacío y control de amplitud." },
-    { id: "S5", nombre: "IMU BySP completa", estado: "Sin empezar", hecho: "Trama de datos definida, la misma para S1 y S5.", falta: "Unir S3 y S4, y ensayar temperatura, vibración y golpe." },
+    { id: "S3", nombre: "Acelerómetro Toysco", estado: "Cálculo inicial", hecho: "Calculadora de masa, muelle, capacidad y ruido.", falta: "Elementos finitos, máscaras, obleas compartidas y circuito de lectura." },
+    { id: "S4", nombre: "Giroscopio Toysco", estado: "Cálculo inicial", hecho: "Calculadora de excitación, lectura y ruido.", falta: "Primero cerrar S3. Necesita encapsulado al vacío y control de amplitud." },
+    { id: "S5", nombre: "IMU Toysco completa", estado: "Sin empezar", hecho: "Trama de datos definida, la misma para S1 y S5.", falta: "Unir S3 y S4, y ensayar temperatura, vibración y golpe." },
   ];
   // Valores típicos de la ficha DS-000347. Sirven de meta para S3 y S4.
   const referencia = [
@@ -71,9 +71,9 @@
   // propuesta sin compilar para una copia del hwdef de la MatekH743.
   const hwdef = [
     "# Chip boca arriba con X al morro y Z hacia arriba: ArduPilot pide media vuelta de alabeo.",
-    "# IMU BySP en el puerto SPI3 externo. Propuesta sin compilar ni probar.",
-    "SPIDEV bysp_imu SPI3 DEVID2 EXT_CS2 MODE3 2*MHZ 16*MHZ",
-    "IMU Invensensev3 SPI:bysp_imu ROTATION_ROLL_180",
+    "# IMU Toysco en el puerto SPI3 externo. Propuesta sin compilar ni probar.",
+    "SPIDEV toysco_imu SPI3 DEVID2 EXT_CS2 MODE3 2*MHZ 16*MHZ",
+    "IMU Invensensev3 SPI:toysco_imu ROTATION_ROLL_180",
   ].join("\n");
   const montaje = [
     "Revisar el diseño con una persona de electrónica antes de pedir la placa.",
@@ -88,7 +88,7 @@
   const trama = [
     ["0", "2", "Inicio", "0xB5 0x1D"],
     ["2", "1", "Versión", "1"],
-    ["3", "1", "Sensor", "1 comercial, 2 BySP"],
+    ["3", "1", "Sensor", "1 comercial, 2 Toysco"],
     ["4", "2", "Número de serie de la trama", "Entero sin signo"],
     ["6", "4", "Tiempo", "µs"],
     ["10", "12", "Giro X, Y, Z", "Entero de 32 bits, millonésimas de °/s"],
@@ -115,5 +115,5 @@
   }
   const api = { etapas, referencia, red, materiales, hwdef, montaje, trama, cubo, fuentes: F };
   if (typeof module === "object") module.exports = api;
-  else root.SensoresBySP = api;
+  else root.SensoresToysco = api;
 })(typeof window === "undefined" ? globalThis : window);

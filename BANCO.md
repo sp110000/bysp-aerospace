@@ -1,4 +1,4 @@
-# BySP Aerospace · Cuaderno de banco V9.1
+# Toysco Aerospace · Cuaderno de banco V9.1
 
 El objetivo del primer ciclo es comparar un motor comercial y una muestra bobinada localmente bajo condiciones documentadas. La aplicación registra datos manuales. No controla un ESC, no ejecuta SITL ni autoriza vuelos. El perfil X4 es una hipótesis de integración. Las fichas y los enlaces de fabricante se encuentran en [README](README.md).
 

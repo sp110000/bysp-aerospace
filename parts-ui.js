@@ -184,7 +184,7 @@ function partsWorkspace() {
   }
   el("Zip").onclick = () =>
     download(
-      "BySP-" + code + "-Estudio.zip",
+      "Toysco-" + code + "-Estudio.zip",
       Output.zip(Modules.files(model, beds)),
     );
   for (const name of ["Scale", "Width", "Height", ...shapeFields])

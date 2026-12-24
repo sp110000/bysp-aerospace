@@ -275,11 +275,11 @@ function civilQuad(B, O, skin, R) {
       t = A.trazado(-L, L, semiancho, R.codigo),
       Z = A.zonas,
       mm = (k) => (t.y(k) + L).toFixed(1).replace(".", ",");
-    return `Acabado BySP Acero. Guía visual. Los STL no contienen color.
+    return `Acabado Toysco Acero. Guía visual. Los STL no contienen color.
 05 · Distancias desde la punta del morro, sobre el eje longitudinal, en mm.
 0 a ${mm(Z.morro)} blanco · ${mm(Z.franja[0])} a ${mm(Z.franja[1])} franja blanca con ${R.codigo} · ${mm(Z.popa)} a ${2 * L} grafito · resto acero satinado
 Bandera de Colombia de ${t.bandera.ancho.toFixed(1).replace(".", ",")} × ${t.bandera.alto.toFixed(1).replace(".", ",")} mm con centro a ${mm(Z.bandera)}. Rojo hacia el morro.
-Cóndor rojo de ${mm(Z.emblema[0])} a ${mm(Z.emblema[1])}. Rótulo BySP AEROSPACE transversal, centrado a ${mm(R.acabado.rotuloTransversal)}, delante de las entradas de aire.
+Cóndor rojo de ${mm(Z.emblema[0])} a ${mm(Z.emblema[1])}. Rótulo TOYSCO AEROSPACE transversal, centrado a ${mm(R.acabado.rotuloTransversal)}, delante de las entradas de aire.
 01 y 04 grafito · 02 blanco con banda roja · 03, 08 y 09 acero satinado · 06 y 07 rojo
 Colores de pantalla: acero ${A.color.acero}, blanco ${A.color.blanco}, grafito ${A.color.grafito}, rojo ${A.color.rojo}, bandera #ffcd00 #003893 #ce1126. Falta elegir pinturas y comprobar su adherencia. Prototipo mecánico sin validación de vuelo. No usar pintura metálica sobre 08 ni sobre el GNSS.`;
   }

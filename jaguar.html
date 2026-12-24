@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jaguar R1 · Toysco Aerospace</title>
+  <link rel="icon" href="toysco-delta.svg" />
+  <link rel="stylesheet" href="ficha.css?v=2410" />
+  <link rel="stylesheet" href="condor.css?v=2500" />
+  <style>
+    .escena { background: linear-gradient(#0c1524, #26364d 75%) !important; }
+    .escena > p, .barra label { color: #dbe6f3; }
+    .escena > .alert { color: #425a75; }
+    .linea { width: 100%; height: auto; display: block; touch-action: pan-y; }
+    .linea text { font: 12px Arial, sans-serif; fill: #425a75; }
+    .linea .t { font-weight: 700; fill: #10243f; }
+    .barras i { display: block; height: 14px; border-radius: 0 4px 4px 0; background: #2a6fbb; min-width: 2px; }
+    .barras i.r { background: #c8102e; }
+    .barras td:last-child { width: 45%; }
+    td small { letter-spacing: 0; font: 13px Arial, sans-serif; color: #425a75; }
+    td.ajusta { white-space: normal; }
+  </style>
+  <main>
+    <header><a href="./">◀ Toysco Aerospace</a><b>Colombia</b></header>
+    <div class="titular">
+      <div>
+        <small>LANZADOR REUTILIZABLE CIVIL</small>
+        <h1>Jaguar R1</h1>
+        <p id="rol"></p>
+      </div>
+      <div class="variante" id="mision" role="group" aria-label="Misión"></div>
+    </div>
+    <p class="alert">Concepto digital, madurez M1. No es apto para volar ni para llevar personas. Los resultados son estimaciones, sin ensayos.</p>
+    <div class="cuerpo">
+      <nav id="tabs" role="tablist" aria-label="Secciones del proyecto"></nav>
+      <div class="contenido">
+        <section id="escena" class="escena">
+          <canvas id="lienzo" tabindex="0" role="img" aria-label="Modelo 3D del Jaguar R1. Arrastra para girar, flechas para girar con el teclado, más y menos para acercar"></canvas>
+          <p id="sin3d" class="alert" hidden>Este navegador no ofrece WebGL2 y no puede mostrar el modelo. Los cálculos y las descargas siguen disponibles.</p>
+          <div class="sobre"><button id="acercar" aria-label="Acercar">+</button><button id="alejar" aria-label="Alejar">−</button><button id="completa" aria-label="Pantalla completa">⛶</button><button id="foto" aria-label="Guardar imagen">↓</button></div>
+          <div class="barra" id="vistas" role="group" aria-label="Vistas"></div>
+          <div class="barra regla"><label>Despiece <input id="despiece" type="range" min="0" max="1" step="0.01" value="0" /></label></div>
+          <p id="pieza" role="status">Toca una pieza para ver qué es.</p>
+        </section>
+        <div id="panel" role="tabpanel" tabindex="-1"></div>
+      </div>
+    </div>
+  </main>
+  <script src="earcut.min.js?v=800"></script>
+  <script src="core/acabado.js?v=2800"></script>
+  <script src="projects/jaguar/registro.js?v=2810"></script>
+  <script src="projects/jaguar/calculo.js?v=2810"></script>
+  <script src="projects/jaguar/geometria.js?v=2810"></script>
+  <script src="estudio3d.js?v=2500"></script>
+  <script src="jaguar-ui.js?v=2810"></script>
+</html>

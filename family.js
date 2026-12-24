@@ -13,7 +13,7 @@ const Family = (() => {
     ["inventario", "Operaciones"],
   ];
   nav.innerHTML =
-    '<a class="wordmark" href="./#coleccion"><svg width="38" height="35" viewBox="0 0 40 36" aria-hidden="true"><path fill="currentColor" d="M0 32 20 2 40 32 20 24Z"/><path fill="#f7f9fc" d="M9 26 20 12 30 26 20 20Z"/></svg>BySP <span>Aerospace</span></a><div class="navlinks"></div><div class="country"><i></i> Colombia</div>';
+    '<a class="wordmark" href="./#coleccion"><svg width="38" height="35" viewBox="0 0 40 36" aria-hidden="true"><path fill="currentColor" d="M0 32 20 2 40 32 20 24Z"/><path fill="#f7f9fc" d="M9 26 20 12 30 26 20 20Z"/></svg>Toysco <span>Aerospace</span></a><div class="navlinks"></div><div class="country"><i></i> Colombia</div>';
   function get(k, f) {
     try {
       return localStorage.getItem(k) ?? f;
@@ -59,7 +59,7 @@ const Family = (() => {
         bar.offsetLeft -
         (bar.clientWidth - item.clientWidth) / 2;
     const title = links.find((r) => r[0] === key)?.[1] || "Estudio";
-    document.title = title + " · BySP Aerospace";
+    document.title = title + " · Toysco Aerospace";
     if (document.getElementById("screenTitle"))
       document.getElementById("screenTitle").textContent =
         {

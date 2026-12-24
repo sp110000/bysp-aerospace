@@ -24,9 +24,9 @@ const Colombia = (() => {
       g.save();
       g.translate(x, y);
       g.font = "italic 900 12px Arial,sans-serif";
-      g.scale(w / g.measureText("BySP Aerospace").width, h / 9);
+      g.scale(w / g.measureText("Toysco Aerospace").width, h / 9);
       g.fillStyle = "#101824";
-      g.fillText("BySP Aerospace", 0, 0);
+      g.fillText("Toysco Aerospace", 0, 0);
       g.restore();
     }
     function flash() {
@@ -221,11 +221,11 @@ const Colombia = (() => {
     g.fillRect(a, 1.75 * a, 1.5 * a, 0.25 * a);
     g.fillStyle = "#f1f6ff";
     g.font = "italic bold " + a + "px Arial";
-    g.fillText("BySP Aerospace", 3 * a, 1.95 * a);
+    g.fillText("Toysco Aerospace", 3 * a, 1.95 * a);
     g.font = "bold " + a * 0.8 + "px monospace";
     g.fillText(code + "  /  " + title, a, h - 0.9 * a, w - 2 * a);
     out.toBlob((blob) => {
-      if (blob) download("BySP-Colombia-" + code + ".png", blob);
+      if (blob) download("Toysco-Colombia-" + code + ".png", blob);
     });
   }
   return { core, wing, decorate, poster, arm, side };

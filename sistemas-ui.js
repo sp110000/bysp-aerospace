@@ -144,7 +144,7 @@ function pinta(id) {
   const { r } = actual;
   q("title").textContent = titulo[id];
   q("rev").textContent = `${id} / SISTEMAS · ESCALA PROPUESTA`;
-  document.title = `${titulo[id]} · Sistemas · BySP Aerospace`;
+  document.title = `${titulo[id]} · Sistemas · Toysco Aerospace`;
   const grupos = new Map();
   for (const e of J.resumen(r)) {
     e.clave = e.ref + e.nombre;
@@ -298,7 +298,7 @@ q("stepNext").onclick = () => verPaso(paso === null ? 0 : paso + 1);
 q("wires").onclick = () =>
   actual &&
   guardar(
-    `BySP-${actual.r.id}-conexiones.csv`,
+    `Toysco-${actual.r.id}-conexiones.csv`,
     new Blob(
       [
         "\ufeff" +
@@ -335,7 +335,7 @@ function guardar(nombre, blob) {
 q("csv").onclick = () =>
   actual &&
   guardar(
-    `BySP-${actual.r.id}-equipos.csv`,
+    `Toysco-${actual.r.id}-equipos.csv`,
     new Blob([J.csv(actual.r.id)], { type: "text/csv;charset=utf-8" }),
   );
 q("glb").onclick = () => {
@@ -344,7 +344,7 @@ q("glb").onclick = () => {
     FlightView.mesh([...actual.exterior, ...actual.equipos.flatMap((e) => e.solidos)]),
   );
   guardar(
-    `BySP-${actual.r.id}-sistemas.glb`,
+    `Toysco-${actual.r.id}-sistemas.glb`,
     datos instanceof Blob ? datos : new Blob([datos], { type: "model/gltf-binary" }),
   );
 };

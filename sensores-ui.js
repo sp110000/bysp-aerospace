@@ -1,6 +1,6 @@
 "use strict";
 const q = (id) => document.getElementById(id),
-  S = SensoresBySP,
+  S = SensoresToysco,
   num = (x, d = 4) => (Math.abs(x) >= 1000 ? x.toLocaleString("es-CO", { maximumFractionDigits: 0 }) : String(+x.toPrecision(d)).replace(".", ",")),
   ejes = ["X", "Y", "Z"];
 let calibracion = null;
@@ -42,10 +42,10 @@ q("sources").append(
   }),
 );
 const csv = (f) => "\ufeff" + f.map((r) => r.map((v) => '"' + String(v).replaceAll('"', '""') + '"').join(";")).join("\r\n");
-q("netCsv").onclick = () => guardar("BySP-IMU-1-conexiones.csv", csv([["Pieza", "Patilla", "Nombre", "Red"], ...S.red]), "text/csv;charset=utf-8");
-q("hwFile").onclick = () => guardar("BySP-IMU-1-hwdef.txt", S.hwdef + "\n", "text/plain;charset=utf-8");
-q("template").onclick = () => guardar("BySP-registro-sintetico.csv", IMU.ejemplo(), "text/csv;charset=utf-8");
-q("cube").onclick = () => guardar("BySP-cubo-calibracion-60mm.stl", Output.stl(S.cubo(BSP)), "model/stl");
+q("netCsv").onclick = () => guardar("Toysco-IMU-1-conexiones.csv", csv([["Pieza", "Patilla", "Nombre", "Red"], ...S.red]), "text/csv;charset=utf-8");
+q("hwFile").onclick = () => guardar("Toysco-IMU-1-hwdef.txt", S.hwdef + "\n", "text/plain;charset=utf-8");
+q("template").onclick = () => guardar("Toysco-registro-sintetico.csv", IMU.ejemplo(), "text/csv;charset=utf-8");
+q("cube").onclick = () => guardar("Toysco-cubo-calibracion-60mm.stl", Output.stl(S.cubo(BSP)), "model/stl");
 
 // Curva log-log de los tres ejes de giro.
 function curva(series) {
@@ -120,7 +120,7 @@ q("file").onchange = async (e) => {
   }
   procesa(await f.text(), f.name);
 };
-q("saveCal").onclick = () => calibracion && guardar("BySP-calibracion-IMU.json", JSON.stringify(calibracion, null, 2), "application/json");
+q("saveCal").onclick = () => calibracion && guardar("Toysco-calibracion-IMU.json", JSON.stringify(calibracion, null, 2), "application/json");
 
 // Calculadora del elemento móvil.
 const comunes = [["masaX", "Masa, ancho µm", 300], ["masaY", "Masa, largo µm", 300], ["espesor", "Espesor µm", 2], ["viga", "Ancho de viga µm", 2], ["largo", "Largo de viga µm", 200]];
@@ -172,5 +172,5 @@ for (const k of ["accel", "gyro"])
       return l;
     }),
   );
-q("saveDesign").onclick = () => guardar("BySP-MEMS-estimacion.json", JSON.stringify(diseno, null, 2), "application/json");
+q("saveDesign").onclick = () => guardar("Toysco-MEMS-estimacion.json", JSON.stringify(diseno, null, 2), "application/json");
 calcula();

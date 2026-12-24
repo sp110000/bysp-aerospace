@@ -372,7 +372,7 @@
           ]),
         },
         { color: C.negro, f: caja(0, 0, 1.6, 2.5, 3, 0.91) },
-        // Conector JST SM08B-SRSS-TB de la placa BySP-IMU-1.
+        // Conector JST SM08B-SRSS-TB de la placa Toysco-IMU-1.
         { color: C.blanco, f: caja(0, d / 2 - 2.65, 1.6, 10, 4.25, 2.95) },
       ];
     },

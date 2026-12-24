@@ -74,7 +74,7 @@
       Object.assign(giro, ajusta(m, w));
       giro.residuo = rms(m.map((x, i) => aplica(giro, x).map((y, j) => y - w[i][j])));
     }
-    return { formato: "bysp-imu-cal-1", acel, giro };
+    return { formato: "toysco-imu-cal-1", acel, giro };
   }
   // Desviación de Allan con solape. Datos en reposo a intervalo constante.
   function allan(x, dt) {
@@ -115,7 +115,7 @@
     if (d.some((x) => Math.abs(x - dt) > 0.2 * dt)) throw Error("El intervalo entre muestras no es constante");
     return dt * 1e-6;
   };
-  // Trama propia de 40 bytes, igual para una placa comercial o un sensor BySP.
+  // Trama propia de 40 bytes, igual para una placa comercial o un sensor Toysco.
   function crc(b, n) {
     let c = 0xffff;
     for (let i = 0; i < n; i++) {
@@ -139,7 +139,7 @@
   }
   function decodifica(b) {
     const v = new DataView(b.buffer, b.byteOffset, b.byteLength);
-    if (b.length !== 40 || b[0] !== 0xb5 || b[1] !== 0x1d) throw Error("No es una trama BySP");
+    if (b.length !== 40 || b[0] !== 0xb5 || b[1] !== 0x1d) throw Error("No es una trama Toysco");
     if (b[2] !== 1) throw Error("Versión de trama desconocida");
     if (v.getUint16(38, true) !== crc(b, 38)) throw Error("Suma de control incorrecta");
     const tres = (o) => [0, 1, 2].map((i) => v.getInt32(o + 4 * i, true) / 1e6);

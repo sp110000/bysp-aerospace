@@ -117,7 +117,7 @@
         ["TX2 y RX2", "GNSS", "SERIAL3"],
         ["TX6 y RX6", "Receptor ELRS", "SERIAL7, con BRD_ALT_CONFIG = 1"],
         ["Dos puertos I²C", "Brújula y velocidad del aire", ""],
-        ["SPI3, CS1 y CS2", "IMU BySP", "Libre hoy. Es el puerto reservado"],
+        ["SPI3, CS1 y CS2", "IMU Toysco", "Libre hoy. Es el puerto reservado"],
         ["Vx", "Alimentación de servos", "5 V, 8 A continuos"],
       ],
       ficha: E.fuentes.fc,
@@ -165,7 +165,7 @@
       conectar: [["Presión total", "Toma del sensor", "Orificio frontal"], ["Presión estática", "La otra toma", "Orificios laterales"]],
     },
     imu: {
-      piezas: [["Placa BySP", 1, [0, 0, 0]], ["Sensor inercial", 1, [0, 0, 8]], ["Conector", 1, [0, 0, 16]]],
+      piezas: [["Placa Toysco", 1, [0, 0, 0]], ["Sensor inercial", 1, [0, 0, 8]], ["Conector", 1, [0, 0, 16]]],
       armar: ["Hoy solo se reserva el espacio.", "Cuando exista la placa, fijarla con cuatro tornillos y la flecha al morro.", "Cargar su calibración antes de usarla."],
       desarmar: ["Desconectar la batería.", "Soltar el conector y los cuatro tornillos."],
       conectar: [["SCK, MISO y MOSI", "SPI3 de la controladora", ""], ["CS", "CS2", "PE2 en el procesador"], ["3V3 y GND", "3,3 V y GND", ""], ["INT", "Sin conectar", "El programa actual lee por tiempo"]],

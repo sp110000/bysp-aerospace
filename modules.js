@@ -103,7 +103,7 @@
     }
     files["Inventario.csv"] = "\ufeff" + rows.join("\r\n");
     files["Leer.txt"] = [
-      "BySP Aerospace · " + model.code,
+      "Toysco Aerospace · " + model.code,
       "Milímetros · " + Math.round(model.scale / 0.006) + " % del estudio",
       note,
       "La referencia 3MF conserva posiciones montadas. Imprimir únicamente las camas o las piezas. Presentar la bandeja en el alojamiento central y apoyar la tapa sobre los dos extremos elevados. Verificar las juntas antes de cualquier fijación superficial.",

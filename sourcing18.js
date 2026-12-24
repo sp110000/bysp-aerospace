@@ -44,7 +44,7 @@ function sourcing18(id, project) {
       ),
     ];
     download(
-      "BySP-decisiones-19.csv",
+      "Toysco-decisiones-19.csv",
       new Blob(
         [
           "\ufeff" +
@@ -119,7 +119,7 @@ function sourcing18(id, project) {
   evaluate();
   q("#save18").onclick = () =>
     download(
-      "BySP-" + id + "-revision.json",
+      "Toysco-" + id + "-revision.json",
       new Blob([JSON.stringify(evaluate(), null, 2)], {
         type: "application/json",
       }),
@@ -179,7 +179,7 @@ function sourcing18(id, project) {
       b.textContent = "↓ Informe JSON";
       b.onclick = () =>
         download(
-          "BySP-" + id + "-lecturas.json",
+          "Toysco-" + id + "-lecturas.json",
           new Blob(
             [
               JSON.stringify(
