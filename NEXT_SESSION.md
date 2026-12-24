@@ -16,6 +16,12 @@ Fecha: 2026-12-24. Punto de partida de la última sesión: `main` en `5700158`, 
 - Revisión D: `estructura.js` (paredes y masas), `partes.js` (98 piezas) y `core/ensamble.js` (armado). Si cambias `hip` o los parámetros, compara `eps1` y `eps2` de `registro.js` con el cálculo; la prueba exige 0,1 de diferencia como máximo.
 - Siguiente: probetas de soldadura de acero 301, visitas a talleres, elementos finitos de una cúpula, concepto de escape de la tripulación.
 
+## Probetas de soldadura
+
+- `soldadura.html`, `soldadura-ui.js` y `projects/jaguar/soldadura.js`. Pruebas `tests/soldadura.*`. Clave guardada: `toysco-soldadura-1`.
+- Nada se ha ensayado. Al llegar resultados reales, revisar `hip.soldadura` en `estructura.js`, hoy 0,9.
+- El plan necesita aprobación de un ingeniero de soldadura y ASTM E8 vigente.
+
 ## Toysco Hidrógeno
 
 - Lee `docs/hidrogeno/MEMORIA.md`. Reglas en `projects/hidrogeno/operacion.js`, cálculo en `calculo.js`, página en `hidrogeno.html` y `hidrogeno-ui.js`.

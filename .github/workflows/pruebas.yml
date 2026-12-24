@@ -53,6 +53,7 @@ jobs:
       - run: node tests/condor.e2e.cjs
       - run: node tests/jaguar.e2e.cjs
       - run: node tests/hidrogeno.e2e.cjs
+      - run: node tests/soldadura.e2e.cjs
   condor:
     runs-on: ubuntu-24.04
     steps:

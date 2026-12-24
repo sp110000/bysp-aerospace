@@ -11,6 +11,8 @@ Clases: CONCEPTO, ESTIMACIÓN, SIMULACIÓN, MEDICIÓN, VALIDACIÓN FÍSICA. Una 
 | Cubierta publicada = registro | Diferencia simétrica | `build_c19.py --check` | Digital | Cumple |
 | STEP = STL publicado | Relectura, volumen, diferencia simétrica y distancia | `tools/cad_c19.py --check` | Digital | Cumple. Separación máxima 0,036 mm en el carenado, por faceteado del STL |
 | Paso de los cables de motor | Mazo de 5,4 × 1,8 mm contra 72 sólidos | `tools/interferencias_c19.py` | Digital, sección estimada | Cumple |
+| Probetas: plan | Cortes, exigencia, estadística y hoja | `tests/soldadura.test.cjs`, `tests/soldadura.e2e.cjs` | Digital | Cumple |
+| Soldadura 301 | Rotura y fluencia de la costura | Probetas físicas | Medición | Pendiente |
 | Hidrógeno: libro | Bloqueos, anulaciones y balance de masa | `tests/hidrogeno.test.cjs` | Digital | Cumple |
 | Hidrógeno: página | Registro completo, copias y móvil | `tests/hidrogeno.e2e.cjs` | Digital | Cumple |
 | Jaguar: subida | Repetición del Falcon 9 publicado | `tests/jaguar.test.cjs` | ESTIMACIÓN | Tiempos a menos de 7 s. Carga 10 % alta, corregida |

@@ -1,5 +1,10 @@
 # Cambios
 
+## Plan de probetas de soldadura del Jaguar, revisión A · 2026-12-24
+- Página nueva `soldadura.html`, imprimible: tres fases, 12 placas, cortes en DXF, instrucciones, hoja de resultados y lista para cotizar.
+- La exigencia sale de los anillos del diseño. Los resultados se evalúan con margen estadístico y muestran su efecto en la carga del Jaguar.
+- Una gráfica de la NASA para 301 más duro da 75 a 80 % de eficiencia TIG a temperatura ambiente. El 90 % del diseño queda señalado como dudoso, sin cambiarlo hasta medir.
+
 ## Toysco Hidrógeno, revisión A · 2026-12-24
 - Página nueva `hidrogeno.html`: sistema para llevar una planta que licúa hidrógeno. Producción por lotes, tanques, evaporación, calidad, pedidos, despachos, mantenimiento, seguridad, personas y dinero.
 - Libro numerado que no se borra. Los errores se anulan con motivo.
