@@ -1,6 +1,6 @@
 # Jaguar R1 · Memoria
 
-Lanzador civil de dos etapas. La primera usa metano y oxígeno líquidos en acero; la segunda, hidrógeno y oxígeno. Lleva una nave alada o una cofia. Concepto digital, madurez M1, revisión B.
+Lanzador civil de dos etapas. La primera usa metano y oxígeno líquidos en acero; la segunda, hidrógeno y oxígeno. Lleva una nave alada o una cofia. Concepto digital, madurez M1, revisión D.
 
 ## Origen de los datos
 
@@ -26,6 +26,8 @@ SpaceX no ha liberado sus cohetes: los protege como secreto comercial y casi no 
 Los tiempos no se ajustaron. Las cargas se multiplican por 0,9125. Ese factor sale de un solo cohete.
 
 ## Resultado
+
+La revisión D cambia las masas vacías supuestas por las calculadas: 8,8 % y 10,9 %. Carga: 21,5 t sin regreso, 12,6 t aterrizando lejos y 9,5 t volviendo a la base. Despega con 540 t y mide 75,3 m. La carga es el 2,3 % de la masa al despegar. Las tablas siguientes son de revisiones anteriores.
 
 | Regreso | Revisión A, metano arriba | Revisión B, hidrógeno arriba |
 |---|---:|---:|
@@ -66,6 +68,28 @@ Sobre la revisión B, 16 motores de la clase Zenith (Stoke Space) darían 19,1 t
 - Borde del ala: factor 1,7 por choque de ondas, de la figura 10 del mismo informe (530 frente a unos 310 kW/m²).
 - Masas: el HL-20 pesaba 10,4 t vacío con 8,8 m. Nuestra nave de 10,9 m sale más liviana; es el punto más débil.
 - Con 15 t la nariz iguala el límite del TUFROC y pide más radio.
+
+## Estructura (revisión D)
+
+`projects/jaguar/estructura.js`. ESTIMACIÓN con fórmulas, sin elementos finitos ni ensayos.
+
+- Acero 301 de media dureza (1.034 y 758 MPa, AZoM), factor 1,4 a rotura y 1,0 a fluencia con prototipo de ensayo (NASA-STD-5001B). Resistencia a temperatura ambiente; en frío el acero gana, y no se cuenta.
+- Cada anillo resiste presión más columna de líquido, y compresión axial más flexión con NASA SP-8007, ecuación 33. El refuerzo por presión se leyó de la figura 6.
+- Cuatro momentos: despegue, máxima presión del aire con 3° de ángulo de ataque, y final de cada etapa.
+- Cúpulas elípticas de proporción √2. Las comunes cuelgan hacia el tanque de abajo.
+- HIPÓTESIS: presión de 4 bar, soldadura al 90 %, paneles secos a 280 MPa, masa de motores por relación empuje a peso de 110 y 55, largueros 15 %, patas 9 %, margen 15 %.
+- 4 bar es casi el óptimo: con 2,5 bar la pared se decide por pandeo y se pierden 2 t de carga.
+- Contraste: anillo del Super Heavy, 3,97 mm publicados y 4,06 calculados a 6 bar. La aleación es distinta (304L), así que es solo una comprobación de orden.
+- Nave: 2,5 t calculadas frente a 3,2 reservadas. Se mantiene la reserva.
+- La segunda etapa de metano pasa del 5 al 7,7 %.
+
+## Armado y fabricación (revisión D)
+
+- `core/ensamble.js` es el motor general: dependencias, orden, montar, quitar, conjuntos y resumen. Sirve para otro cohete si se le da su lista de piezas.
+- `projects/jaguar/partes.js` genera las 98 piezas desde `estructura.js` y `nave.js`. Cada una tiene una pieza en 3D con `parte` en `geometria.js` (opción `E`).
+- Las masas de las piezas suman las etapas sin margen ni restos de propelente. Lo comprueba la prueba.
+- El origen colombiano es una valoración con información pública. No hay acuerdos con Tecnitanques, COTECMAR, CIAC ni Alutions.
+- El armado se guarda en el navegador con la clave `toysco-jaguar-armado-1`. No sube la madurez.
 
 ## Motores propios
 

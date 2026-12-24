@@ -39,8 +39,8 @@
   };
   // Combustible de la segunda etapa. Un motor. eps: masa vacía, % de la etapa.
   const arriba = {
-    hidrogeno: { nombre: "Hidrógeno", F: 889.5e3, isp: 445, eps: 11, conf: "Empuje e impulso publicados del BE-3U, uno solo. La masa vacía se toma del S-IVB, que llevaba 109 t de propelente con un 11 %. Mezcla del RL10, 5,88 a 1.", fuentes: ["be3", "sivb", "rl10"] },
-    metano: { nombre: "Metano", F: 944e3, isp: 337, eps: 5, conf: "Empuje publicado del TQ-15A e impulso del TQ-12 de vacío. La masa vacía es una hipótesis.", fuentes: ["zq3", "tq12"] },
+    hidrogeno: { nombre: "Hidrógeno", F: 889.5e3, isp: 445, eps: 10.9, conf: "Empuje e impulso publicados del BE-3U, uno solo. La masa vacía sale del cálculo de estructura; el S-IVB, con 109 t de propelente, tenía un 11 %. Mezcla del RL10, 5,88 a 1.", fuentes: ["be3", "sivb", "rl10"] },
+    metano: { nombre: "Metano", F: 944e3, isp: 337, eps: 7.7, conf: "Empuje publicado del TQ-15A e impulso del TQ-12 de vacío. La masa vacía sale del cálculo de estructura.", fuentes: ["zq3", "tq12"] },
   };
   // [clave, nombre, unidad, valor, mín, máx, paso, origen]
   const parametros = [
@@ -54,8 +54,8 @@
     ["ispSL", "Impulso específico en tierra", "s", 284.5, 240, 360, 0.5, "Publicado"],
     ["ispV", "Impulso específico en vacío, primera etapa", "s", 316, 260, 380, 0.5, "Hipótesis"],
     ["isp2", "Impulso específico de la segunda etapa", "s", 445, 280, 470, 0.5, "Publicado"],
-    ["eps1", "Masa seca de la primera etapa", "% de la etapa", 6.5, 4, 15, 0.1, "Hipótesis"],
-    ["eps2", "Masa seca de la segunda etapa", "% de la etapa", 11, 3, 18, 0.1, "Etapa similar"],
+    ["eps1", "Masa seca de la primera etapa", "% de la etapa", 8.8, 4, 15, 0.1, "Cálculo de estructura"],
+    ["eps2", "Masa seca de la segunda etapa", "% de la etapa", 10.9, 3, 18, 0.1, "Cálculo de estructura"],
     ["cofia", "Cofia o adaptador de la nave", "t", 1.5, 0, 10, 0.1, "Hipótesis"],
     ["orbita", "Altitud de la órbita", "km", 300, 180, 800, 10, "Objetivo"],
     ["lat", "Latitud del lanzamiento", "°", 11.5, 0, 60, 0.5, "Hipótesis"],
@@ -83,10 +83,10 @@
   // Ideas de los competidores que se prueban en el Jaguar.
   const ideas = [
     ["Dieciséis motores Toysco con el nivel del Zenith, de Stoke Space", { n1: 16, empuje: 444, ispSL: 310, ispV: 345 }, "Empuje e impulso publicados. El motor está en desarrollo. La segunda etapa no cambia.", "nova"],
-    ["Volver a metano en la segunda etapa", { comb2: "metano", empuje2: 944, isp2: 337, eps2: 5 }, "Un solo combustible y un cohete más corto, a cambio de carga.", "zq3"],
+    ["Volver a metano en la segunda etapa", { comb2: "metano", empuje2: 944, isp2: 337, eps2: 7.7 }, "Un solo combustible y un cohete más corto, a cambio de carga.", "zq3"],
   ];
   // Lo que falta para llevar algo real, y más aún personas.
-  const pendientes = [["Motores", "Serán propiedad de Toysco. Hoy solo están sus requisitos. Falta el equipo de propulsión, el banco de pruebas autorizado y los ensayos."], ["Escape de la tripulación", "Un cohete tripulado necesita sacar a la nave ante una falla en cualquier momento. No está diseñado."], ["Regreso de la nave", "Hay un primer cálculo de planeo, calor y tejas. Faltan estabilidad y control, túnel de viento, CFD, uniones entre tejas, daño por golpes y ensayos en chorro de plasma."], ["Estructura", "Las masas secas son hipótesis. Falta calcular paredes, pandeo, presión y uniones."], ["Hidrógeno", "Hierve a −253 °C, se escapa con facilidad y ocupa mucho espacio. Falta calcular el aislamiento y las pérdidas en espera."], ["Guiado y aterrizaje", "Solo se presupuesta el propelente del regreso. No hay control ni navegación."], ["Seguridad en tierra", "Oxígeno, metano e hidrógeno líquidos exigen instalaciones y zonas de exclusión autorizadas."], ["Permisos", "Lanzamiento, espacio aéreo, seguro y registro del objeto espacial. Consulta a la Fuerza Aeroespacial, la Aerocivil y la Cancillería."], ["Presupuesto", "Sin precio. No hay cotizaciones y no se inventan."]];
+  const pendientes = [["Motores", "Serán propiedad de Toysco. Hoy solo están sus requisitos. Falta el equipo de propulsión, el banco de pruebas autorizado y los ensayos."], ["Escape de la tripulación", "Un cohete tripulado necesita sacar a la nave ante una falla en cualquier momento. No está diseñado."], ["Regreso de la nave", "Hay un primer cálculo de planeo, calor y tejas. Faltan estabilidad y control, túnel de viento, CFD, uniones entre tejas, daño por golpes y ensayos en chorro de plasma."], ["Estructura", "Hay un primer cálculo de paredes, cúpulas y pandeo. Faltan elementos finitos, soldaduras ensayadas, vibración, fatiga, cargas del aterrizaje y prueba de presión."], ["Fabricación en Colombia", "La lista de piezas dice qué se puede hacer aquí y qué hay que importar o desarrollar. No hay acuerdos ni cotizaciones con ningún taller."], ["Hidrógeno", "Hierve a −253 °C, se escapa con facilidad y ocupa mucho espacio. Falta calcular el aislamiento y las pérdidas en espera."], ["Guiado y aterrizaje", "Solo se presupuesta el propelente del regreso. No hay control ni navegación."], ["Seguridad en tierra", "Oxígeno, metano e hidrógeno líquidos exigen instalaciones y zonas de exclusión autorizadas."], ["Permisos", "Lanzamiento, espacio aéreo, seguro y registro del objeto espacial. Consulta a la Fuerza Aeroespacial, la Aerocivil y la Cancillería."], ["Presupuesto", "Sin precio. No hay cotizaciones y no se inventan."]];
   const opciones = {
     mision: [["orbita", "Órbita baja"], ["espacio", "Salto al espacio, 100 km"], ["estratosfera", "Estratosfera, 40 km"]],
     regreso: [["barco", "Aterriza lejos, en barco o plataforma"], ["base", "Vuelve al punto de partida"], ["desechable", "No regresa"]],
@@ -95,6 +95,6 @@
     cabeza: [["nave", "Nave alada"], ["cofia", "Cofia de carga"]],
   };
   const base = { mision: "orbita", regreso: "barco", motor: "tq12", comb2: "hidrogeno", cabeza: "nave", ...Object.fromEntries(parametros.map((p) => [p[0], p[3]])) };
-  const api = { fuentes, falcon, motores, arriba, parametros, opciones, otros, competidores, ideas, pendientes, base, revision: "C", madurez: "M1" };
+  const api = { fuentes, falcon, motores, arriba, parametros, opciones, otros, competidores, ideas, pendientes, base, revision: "D", madurez: "M1" };
   if (typeof module === "object") module.exports = api; else root.RegistroJaguar = api;
 })(typeof window === "object" ? window : globalThis);

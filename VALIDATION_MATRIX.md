@@ -13,6 +13,8 @@ Clases: CONCEPTO, ESTIMACIÓN, SIMULACIÓN, MEDICIÓN, VALIDACIÓN FÍSICA. Una 
 | Paso de los cables de motor | Mazo de 5,4 × 1,8 mm contra 72 sólidos | `tools/interferencias_c19.py` | Digital, sección estimada | Cumple |
 | Jaguar: subida | Repetición del Falcon 9 publicado | `tests/jaguar.test.cjs` | ESTIMACIÓN | Tiempos a menos de 7 s. Carga 10 % alta, corregida |
 | Jaguar: regreso de la nave | Repetición del STS-3 publicado | `tests/jaguar.test.cjs` | ESTIMACIÓN | Calor del vientre a menos de 25 % de lo medido |
+| Jaguar: tanques | Anillo publicado del Super Heavy | `tests/jaguar.test.cjs` | ESTIMACIÓN | 4,06 mm frente a 3,97, con otra aleación |
+| Jaguar: armado | Orden, masas y pieza 3D de cada una | `tests/jaguar.test.cjs` | Digital | Cumple |
 | Jaguar: página | Pestañas, misiones, edición y descargas | `tests/jaguar.e2e.cjs` | Digital | Cumple |
 | Cóndor: física contra casos conocidos | ISA, Glauert, suma solar, equilibrio y balance de energía | `tests/condor.test.cjs` | Digital | Cumple |
 | Cóndor: perfil | Repetición de XFOIL | `tools/condor_xfoil.py --check` | SIMULACIÓN | Repetible |
