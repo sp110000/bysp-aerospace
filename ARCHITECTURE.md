@@ -35,7 +35,7 @@ Decisiones en [docs/adr](docs/adr).
 
 ## Jaguar R1
 
-`projects/jaguar/registro.js` guarda datos públicos con fuente e hipótesis. `calculo.js` deriva masas, subida y largos; `geometria.js` usa esos largos. `jaguar-ui.js` solo muestra y edita. El visor es `estudio3d.js`, a 200 unidades por metro.
+`projects/jaguar/registro.js` guarda datos públicos con fuente e hipótesis. `calculo.js` deriva masas, subida y largos; `geometria.js` usa esos largos. `nave.js` calcula el regreso de la nave, sus sistemas y los requisitos de los motores propios. `jaguar-ui.js` solo muestra y edita. El visor es `estudio3d.js`, a 200 unidades por metro.
 
 ## Cóndor S1
 

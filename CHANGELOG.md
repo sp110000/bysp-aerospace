@@ -1,5 +1,12 @@
 # Cambios
 
+## Jaguar R1, revisión C · 2026-12-24
+- Regreso de la nave alada desde la órbita: planeo 3D, calor en nariz, bordes y vientre, espesor de tejas, masas, aterrizaje, mecánica y electrónica. Pestañas nuevas Nave, Sistemas y Motores.
+- Contraste con el transbordador, misión STS-3: calor del vientre dentro de un 25 % de lo medido en vuelo; nariz 75 °C por encima de lo publicado.
+- Nave de 10 t: 30 minutos desde los 120 km, 1.508 °C en la nariz, 2,8 g y 310 km/h al tocar la pista. Quedan 1,3 t para personas y carga con un 20 % de margen de masa.
+- Motores propiedad de Toysco: TM-1, TH-2, TP-3 y TP-4. Son requisitos con metas tomadas de motores publicados; no existen y no se incluye diseño interno.
+- El modelo 3D muestra nariz, bordes de ataque y elevones. Planeo descargable en CSV.
+
 ## Jaguar R1, revisión B · 2026-12-24
 - La segunda etapa pasa de metano a hidrógeno, con un motor de la clase BE-3U y 80 t de propelente. Aterrizando lejos lleva 15,9 t a 300 km, antes 11,6. La carga sube al 3,0 % de la masa al despegar; el Falcon 9 con barco está en 3,2 %.
 - La masa vacía de esa etapa es del 11 %, como en el S-IVB, en lugar del 10 % supuesto antes. Por eso resulta menos que las 16,9 t estimadas en la revisión A.

@@ -55,6 +55,22 @@ Sobre la revisión B, 16 motores de la clase Zenith (Stoke Space) darían 19,1 t
 - La segunda etapa no se recupera.
 - Empuje de la primera etapa del Zhuque-3, 800 kN. Impulso del TQ-12 anterior, porque no se encontró el del TQ-12A.
 
+## Regreso de la nave (revisión C)
+
+`projects/jaguar/nave.js`. Todo es ESTIMACIÓN.
+
+- Planeo: masa puntual 3D sobre una Tierra que gira, Newton para placa inclinada y ángulo de ataque de 40° hasta Mach 12. Inclinación lateral de 60° con cambios de lado.
+- Calor: ecuaciones 40, 41, 48 y 56 de NASA TP-2914. Turbulento desde Mach 10, HIPÓTESIS.
+- Tejas: conducción de una dimensión con las propiedades de la tabla 3 de NASA TM 104773. La estructura no pasa de 177 °C contando 40 minutos en tierra. Por encima de 538 °C la conductividad se extrapola.
+- Contraste: figura 7 del TM 104773 (STS-3, 400 s), leída a ojo. La planta (350 m²), el radio de nariz (0,65 m) y el perigeo del transbordador son estimaciones; el perigeo se eligió para acercarse al vuelo.
+- Borde del ala: factor 1,7 por choque de ondas, de la figura 10 del mismo informe (530 frente a unos 310 kW/m²).
+- Masas: el HL-20 pesaba 10,4 t vacío con 8,8 m. Nuestra nave de 10,9 m sale más liviana; es el punto más débil.
+- Con 15 t la nariz iguala el límite del TUFROC y pide más radio.
+
+## Motores propios
+
+Decisión del responsable, 24 de diciembre de 2026: los motores deben ser propiedad de Toysco. `nave.js` guarda sus requisitos y la página explica cómo asegurar la propiedad. Las cifras del TQ-12, BE-3U y AR2-3 son metas, no compras. El secreto comercial no va en este repositorio, que es público.
+
 ## Fuera de alcance
 
-Diseño de motores, propelentes, guiado y aterrizaje automático. Requieren programas autorizados y especialistas.
+Diseño interno de motores, propelentes, guiado y aterrizaje automático. Requieren programas autorizados y especialistas.

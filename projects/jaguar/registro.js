@@ -31,7 +31,7 @@
     e1: { seca: 22200, prop: 410900, n: 9, F: 845e3, ispSL: 282, ispV: 311 }, e2: { seca: 4000, prop: 107500, n: 1, F: 981e3, ispV: 348 }, cofia: 1700,
     publicado: { desechable: 22800, barco: 17500, corte1: 145, corte2: 514, cofia: 195, maxQ: 67 },
   };
-  // Motores: solo empuje e impulso publicados. Son referencias de clase; ninguno está a la venta ni elegido.
+  // Metas de los motores Toysco: empuje e impulso publicados de motores reales. No son motores que se vayan a comprar.
   const motores = {
     tq12: { nombre: "Metano, clase TQ-12A", F: 800e3, F2: 944e3, n1: 9, ispSL: 284.5, ispV: 316, vac: 337, conf: "Empujes publicados del Zhuque-3. El impulso es el del TQ-12 anterior; el de vacío de la primera etapa se estima.", fuente: "tq12" },
     zenith: { nombre: "Metano, clase Zenith", F: 444e3, F2: 944e3, n1: 16, ispSL: 310, ispV: 345, vac: 337, conf: "Empuje e impulso publicados por Stoke Space, repartidos entre sus 7 motores. Está en desarrollo. La segunda etapa conserva las cifras de la clase TQ.", fuente: "nova" },
@@ -60,6 +60,8 @@
     ["orbita", "Altitud de la órbita", "km", 300, 180, 800, 10, "Objetivo"],
     ["lat", "Latitud del lanzamiento", "°", 11.5, 0, 60, 0.5, "Hipótesis"],
     ["gMax", "Aceleración máxima", "g", 4, 2.5, 6, 0.1, "Hipótesis"],
+    ["rn", "Radio de la nariz de la nave", "m", 0.6, 0.2, 1.5, 0.05, "Hipótesis"],
+    ["bq", "Inclinación lateral en el planeo", "°", 60, 30, 70, 1, "Hipótesis"],
   ];
   // Otras configuraciones con cifras publicadas: masa al despegue y carga en órbita baja, kg.
   const otros = [["Falcon 9, no regresa", 549054, 22800, "f9web"], ["Zhuque-3E, no regresa", 654500, 21300, "zq3"], ["Zhuque-3E, vuelve a la base", 654500, 12500, "zq3"], ["Long March 12A, no regresa", 437000, 9000, "cz12a"], ["Nova Pathfinder, no regresa", 227000, 7000, "nova"]];
@@ -80,19 +82,19 @@
   ];
   // Ideas de los competidores que se prueban en el Jaguar.
   const ideas = [
-    ["Dieciséis motores de la clase Zenith, de Stoke Space", { n1: 16, empuje: 444, ispSL: 310, ispV: 345 }, "Empuje e impulso publicados. El motor está en desarrollo. La segunda etapa no cambia.", "nova"],
+    ["Dieciséis motores Toysco con el nivel del Zenith, de Stoke Space", { n1: 16, empuje: 444, ispSL: 310, ispV: 345 }, "Empuje e impulso publicados. El motor está en desarrollo. La segunda etapa no cambia.", "nova"],
     ["Volver a metano en la segunda etapa", { comb2: "metano", empuje2: 944, isp2: 337, eps2: 5 }, "Un solo combustible y un cohete más corto, a cambio de carga.", "zq3"],
   ];
   // Lo que falta para llevar algo real, y más aún personas.
-  const pendientes = [["Motores", "No existen en Colombia y no se diseñan aquí. Haría falta un proveedor autorizado o un programa nacional con banco de pruebas."], ["Escape de la tripulación", "Un cohete tripulado necesita sacar a la nave ante una falla en cualquier momento. No está diseñado."], ["Reentrada de la nave", "El vientre oscuro es una reserva de espacio para la protección térmica. No hay cálculo térmico ni estabilidad."], ["Estructura", "Las masas secas son hipótesis. Falta calcular paredes, pandeo, presión y uniones."], ["Hidrógeno", "Hierve a −253 °C, se escapa con facilidad y ocupa mucho espacio. Falta calcular el aislamiento y las pérdidas en espera."], ["Guiado y aterrizaje", "Solo se presupuesta el propelente del regreso. No hay control ni navegación."], ["Seguridad en tierra", "Oxígeno, metano e hidrógeno líquidos exigen instalaciones y zonas de exclusión autorizadas."], ["Permisos", "Lanzamiento, espacio aéreo, seguro y registro del objeto espacial. Consulta a la Fuerza Aeroespacial, la Aerocivil y la Cancillería."], ["Presupuesto", "Sin precio. No hay cotizaciones y no se inventan."]];
+  const pendientes = [["Motores", "Serán propiedad de Toysco. Hoy solo están sus requisitos. Falta el equipo de propulsión, el banco de pruebas autorizado y los ensayos."], ["Escape de la tripulación", "Un cohete tripulado necesita sacar a la nave ante una falla en cualquier momento. No está diseñado."], ["Regreso de la nave", "Hay un primer cálculo de planeo, calor y tejas. Faltan estabilidad y control, túnel de viento, CFD, uniones entre tejas, daño por golpes y ensayos en chorro de plasma."], ["Estructura", "Las masas secas son hipótesis. Falta calcular paredes, pandeo, presión y uniones."], ["Hidrógeno", "Hierve a −253 °C, se escapa con facilidad y ocupa mucho espacio. Falta calcular el aislamiento y las pérdidas en espera."], ["Guiado y aterrizaje", "Solo se presupuesta el propelente del regreso. No hay control ni navegación."], ["Seguridad en tierra", "Oxígeno, metano e hidrógeno líquidos exigen instalaciones y zonas de exclusión autorizadas."], ["Permisos", "Lanzamiento, espacio aéreo, seguro y registro del objeto espacial. Consulta a la Fuerza Aeroespacial, la Aerocivil y la Cancillería."], ["Presupuesto", "Sin precio. No hay cotizaciones y no se inventan."]];
   const opciones = {
     mision: [["orbita", "Órbita baja"], ["espacio", "Salto al espacio, 100 km"], ["estratosfera", "Estratosfera, 40 km"]],
     regreso: [["barco", "Aterriza lejos, en barco o plataforma"], ["base", "Vuelve al punto de partida"], ["desechable", "No regresa"]],
-    motor: [["tq12", "Clase TQ-12A (metano)"], ["zenith", "Clase Zenith, 16 motores (metano)"], ["completo", "Ciclo completo (hipotético)"]],
+    motor: [["tq12", "Toysco TM-1, meta nivel TQ-12A"], ["zenith", "Toysco TM-1, meta nivel Zenith, 16 motores"], ["completo", "Toysco TM-1, meta de ciclo completo"]],
     comb2: [["hidrogeno", "Hidrógeno"], ["metano", "Metano"]],
     cabeza: [["nave", "Nave alada"], ["cofia", "Cofia de carga"]],
   };
   const base = { mision: "orbita", regreso: "barco", motor: "tq12", comb2: "hidrogeno", cabeza: "nave", ...Object.fromEntries(parametros.map((p) => [p[0], p[3]])) };
-  const api = { fuentes, falcon, motores, arriba, parametros, opciones, otros, competidores, ideas, pendientes, base, revision: "B", madurez: "M1" };
+  const api = { fuentes, falcon, motores, arriba, parametros, opciones, otros, competidores, ideas, pendientes, base, revision: "C", madurez: "M1" };
   if (typeof module === "object") module.exports = api; else root.RegistroJaguar = api;
 })(typeof window === "object" ? window : globalThis);

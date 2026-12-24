@@ -19,8 +19,8 @@
 
 ## Jaguar R1
 
-1. Reentrada y planeo de la nave alada.
-2. Espesores, presión y pandeo de los tanques, para sustituir las masas supuestas.
+1. Estructura de la nave y espesores, presión y pandeo de los tanques, para sustituir las masas supuestas.
+2. Estabilidad y control de la nave en el planeo.
 3. Concepto de escape de la tripulación, con especialistas.
 
 ## Cóndor S1
