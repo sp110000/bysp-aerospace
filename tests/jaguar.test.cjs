@@ -26,6 +26,15 @@ for (const q of R.competidores) { assert.ok(R.fuentes[q[8]] && q[5] > 0 && (q[4]
 // Segunda etapa: los valores de partida son los de su ficha y el hidrógeno ocupa más.
 for (const [k, c] of [["empuje2", R.arriba.hidrogeno.F / 1000], ["isp2", R.arriba.hidrogeno.isp], ["eps2", R.arriba.hidrogeno.eps]]) assert.equal(R.base[k], c); for (const a of Object.values(R.arriba)) assert.ok(a.fuentes.every((k) => R.fuentes[k]));
 assert.ok(C.medidas(R.base).comb > 3 * C.medidas({ ...R.base, comb2: "metano" }).comb); cerca(C.medidas({ ...R.base, prop2: 105.2, d: 6.6 }).comb * Math.PI * 3.3 ** 2, (105200 / 6.88 / 70.8) * 1.04, 1, "volumen de hidrógeno");
+// Regreso de la nave: contraste con el vuelo STS-3 y con cifras publicadas del transbordador.
+const N = require("../projects/jaguar/nave"), K = N.contraste(); for (const [x, med, cal] of K.flujo) assert.ok(Math.abs(cal / med - 1) < 0.25, `flujo ${x}: ${cal}`);
+cerca(K.punto.h, N.vuelo.h, 4000, "altura STS-3"); cerca(K.punto.v, N.vuelo.v, 150, "velocidad STS-3"); cerca(K.nariz.T, N.vuelo.nariz, 100, "nariz"); assert.ok(Math.min(...K.tejas) > 0.025 && Math.max(...K.tejas) < 0.127);
+const V = N.regreso(R.base), W = N.regreso({ ...R.base, nave: 15 }); assert.ok(V.tr.at(-1).h < 500 && V.gm < 3.5 && V.vientre[0].T < 1260 && V.nariz.T < 1593 && V.choque.T > V.borde.T); assert.ok(W.nariz.T > V.nariz.T && W.util > V.util);
+cerca(V.masas.reduce((a, b) => a + b[1], 0) + V.util, 10000, 0.01, "masas"); for (const v of V.vientre) { const f = (p, T) => N.calor.vientre(p, T, V.q, v.x); assert.ok(N.conduce(V.tr, f, v.e) <= 177 && N.conduce(V.tr, f, v.e * 0.9) > 177, "teja justa"); }
+assert.ok(N.regreso({ ...R.base, rn: 0.3 }).nariz.T > V.nariz.T); const pr = N.pared(() => 1e5); cerca(0.88 * 5.670374e-8 * pr ** 4, 1e5, 1, "pared radiante"); cerca(N.salida(300, 300).dv, 0, 1e-6, "sin frenar no baja");
+// Conducción: sin calor externo la estructura no se calienta.
+assert.ok(N.conduce(V.tr, () => 0, 0.05) < 21); cerca(V.F.envergadura, 7.224, 0.001, "envergadura");
+for (const m of N.motores(R.base, V)) { cerca(m.flujo * m.isp * 9.80665, m.F, 1e-6 * m.F, m.id); assert.match(m.id, /^T[MHP]-/); assert.ok(!m.ref || R.motores[m.ref] || R.fuentes[m.ref] || N.fuentes[m.ref]); } for (const m of N.materiales) assert.ok(N.fuentes[m.fuente]); for (const e of N.electronica) assert.ok(!e[4] || N.fuentes[e[4]]);
 // Procedencia y madurez.
 assert.equal(R.madurez, "M1"); for (const m of Object.values(R.motores)) assert.ok(R.fuentes[m.fuente] && m.conf); for (const o of R.otros) assert.ok(R.fuentes[o[3]]); for (const [, u] of Object.values(R.fuentes)) assert.match(u, /^https:\/\//);
 console.log("Jaguar R1: correcto");

@@ -10,9 +10,10 @@ Fecha: 2026-12-24. Punto de partida de la última sesión: `main` en `5700158`, 
 
 - Lee `docs/jaguar/MEMORIA.md`. Datos en `projects/jaguar/registro.js`, cálculo en `calculo.js`, forma en `geometria.js`, página en `jaguar.html` y `jaguar-ui.js`.
 - Tras editar: `node tests/jaguar.test.cjs` y `node tests/jaguar.e2e.cjs`. La primera comprueba el contraste con el Falcon 9.
-- Alcance: concepto y actuaciones. No se diseñan motores, propelentes ni guiado.
+- Alcance: concepto y actuaciones. No se hace diseño interno de motores, propelentes ni guiado. Los motores serán propiedad de Toysco y aquí solo están sus requisitos.
 - Revisión B: segunda etapa de hidrógeno. Faltan aislamiento y evaporación.
-- Siguiente: reentrada y planeo de la nave, espesores y pandeo de tanques, concepto de escape de la tripulación.
+- Revisión C: regreso de la nave en `nave.js`, contrastado con el STS-3. Lo más débil son las masas.
+- Siguiente: espesores y pandeo de tanques, concepto de escape de la tripulación.
 
 ## Cóndor S1 Solar
 
