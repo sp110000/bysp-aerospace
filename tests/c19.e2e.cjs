@@ -144,7 +144,7 @@ async function recorrer(navegador, nombre, opciones, base) {
   );
   // Descarga real, reabierta fuera del navegador.
   const [d] = await Promise.all([p.waitForEvent("download"), p.click("#zip")]);
-  assert.equal(d.suggestedFilename(), `BySP-C19-${R.revision}.zip`);
+  assert.equal(d.suggestedFilename(), `Toysco-C19-${R.revision}.zip`);
   const r = verificar(new Uint8Array(fs.readFileSync(await d.path())), {
     piezas: {
       "01": 1,

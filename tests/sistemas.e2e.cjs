@@ -113,13 +113,13 @@ servidor.listen(0, async () => {
       return [d.suggestedFilename(), fs.readFileSync(await d.path())];
     };
     const [csv, texto] = await baja("#csv");
-    assert.equal(csv, `BySP-${E.ids[0]}-equipos.csv`);
+    assert.equal(csv, `Toysco-${E.ids[0]}-equipos.csv`);
     assert.match(texto.toString(), /Por cotizar/);
     const [red, hilos] = await baja("#wires");
-    assert.equal(red, `BySP-${E.ids[0]}-conexiones.csv`);
+    assert.equal(red, `Toysco-${E.ids[0]}-conexiones.csv`);
     assert.equal(hilos.toString().split("\r\n").length, M.conexiones(E.ids[0]).length + 1);
     const [glb, g] = await baja("#glb");
-    assert.equal(glb, `BySP-${E.ids[0]}-sistemas.glb`);
+    assert.equal(glb, `Toysco-${E.ids[0]}-sistemas.glb`);
     assert.equal(g.toString("latin1", 0, 4), "glTF");
     assert.equal(g.readUInt32LE(8), g.length);
     JSON.parse(g.subarray(20, 20 + g.readUInt32LE(12)));
@@ -136,7 +136,7 @@ servidor.listen(0, async () => {
     await p.click("[data-modo=despiece]");
     assert.notEqual(await huella(p), unido);
     assert(await p.locator("#tests tr").count() > 10);
-    assert.equal((await baja("#stl"))[0], "BySP-AT2321-volumen.stl");
+    assert.equal((await baja("#stl"))[0], "Toysco-AT2321-volumen.stl");
     assert.equal((await baja("#glb"))[1].toString("latin1", 0, 4), "glTF");
     // Sensores: calibración con el archivo de ejemplo, errores y descargas.
     await p.goto(url + "sensores.html");
@@ -145,7 +145,7 @@ servidor.listen(0, async () => {
     await p.waitForSelector("#output:not([hidden])");
     assert.match(await p.textContent("#status"), /^banco\.csv · 3600 muestras/);
     const [, cal] = await baja("#saveCal");
-    assert.equal(JSON.parse(cal).formato, "bysp-imu-cal-1");
+    assert.equal(JSON.parse(cal).formato, "toysco-imu-cal-1");
     await p.setInputFiles("#file", { name: "mal.csv", mimeType: "text/csv", buffer: Buffer.from("a,b\n1,2") });
     await p.waitForFunction(() => /No se pudo calibrar/.test(document.querySelector("#status").textContent));
     assert(await p.locator("#output").isHidden());

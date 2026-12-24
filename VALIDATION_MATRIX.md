@@ -11,6 +11,8 @@ Clases: CONCEPTO, ESTIMACIÓN, SIMULACIÓN, MEDICIÓN, VALIDACIÓN FÍSICA. Una 
 | Cubierta publicada = registro | Diferencia simétrica | `build_c19.py --check` | Digital | Cumple |
 | STEP = STL publicado | Relectura, volumen, diferencia simétrica y distancia | `tools/cad_c19.py --check` | Digital | Cumple. Separación máxima 0,036 mm en el carenado, por faceteado del STL |
 | Paso de los cables de motor | Mazo de 5,4 × 1,8 mm contra 72 sólidos | `tools/interferencias_c19.py` | Digital, sección estimada | Cumple |
+| Jaguar: subida | Repetición del Falcon 9 publicado | `tests/jaguar.test.cjs` | ESTIMACIÓN | Tiempos a menos de 7 s. Carga 10 % alta, corregida |
+| Jaguar: página | Pestañas, misiones, edición y descargas | `tests/jaguar.e2e.cjs` | Digital | Cumple |
 | Cóndor: física contra casos conocidos | ISA, Glauert, suma solar, equilibrio y balance de energía | `tests/condor.test.cjs` | Digital | Cumple |
 | Cóndor: perfil | Repetición de XFOIL | `tools/condor_xfoil.py --check` | SIMULACIÓN | Repetible |
 | Cóndor: ala | CalculiX, cuatro mallas | `tools/condor_fem.py --check` | SIMULACIÓN | Flecha convergida. Pandeo sin converger, 1,54 |
@@ -22,7 +24,7 @@ Clases: CONCEPTO, ESTIMACIÓN, SIMULACIÓN, MEDICIÓN, VALIDACIÓN FÍSICA. Una 
 | Cálculo de equipos de la flota | Tablas, masas, salidas, sólidos cerrados | `tests/equipos.test.cjs` | Estimación | Cumple como software. Sin banco |
 | Armado y conexiones | Cada equipo se monta una vez, energía y hélices en orden, salidas sin repetir | `tests/montaje.test.cjs` | Digital | Cumple. Sin montaje real |
 | Calibración de IMU | Errores conocidos, Allan con solución exacta, trama bit a bit | `tests/sensores.test.cjs` | Digital, datos sintéticos | Cumple. Sin registros reales |
-| Placa BySP-IMU-1 | Esquema y placa iguales al registro, reglas de diseño de KiCad | `tools/placa_imu.py --check` | Digital | Cumple. Sin revisión humana ni placa fabricada |
+| Placa Toysco-IMU-1 | Esquema y placa iguales al registro, reglas de diseño de KiCad | `tools/placa_imu.py --check` | Digital | Cumple. Sin revisión humana ni placa fabricada |
 | Páginas de sistemas, equipos y sensores | Chromium, escritorio y Pixel 7 emulado | `tests/sistemas.e2e.cjs` | Digital | Cumple |
 | Propagación de parámetros | Variante de cuatro parámetros | `tools/cad_c19.py --variante` | Digital | Cumple |
 | El comparador CAD detecta errores | Siete sabotajes | `tools/test_cad_c19.py` | Digital | Cumple |

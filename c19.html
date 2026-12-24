@@ -3,11 +3,11 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><title>C19 · BySP Aerospace</title
-  ><link rel="icon" href="bysp-delta.svg" />
+  /><title>C19 · Toysco Aerospace</title
+  ><link rel="icon" href="toysco-delta.svg" />
   <link rel="stylesheet" href="ficha.css?v=2410" />
   <main>
-    <header><a href="./">◀ BySP Aerospace</a><b>Colombia</b></header>
+    <header><a href="./">◀ Toysco Aerospace</a><b>Colombia</b></header>
     <article>
       <section>
         <small id="rev"></small>
@@ -29,7 +29,7 @@
         </p>
       </section>
       <section>
-        <small>DISEÑO MECÁNICO / BYSP</small>
+        <small>DISEÑO MECÁNICO / TOYSCO</small>
         <h2 id="count"></h2>
         <p>
           <span id="span"></span> mm entre motores opuestos. Carenado
@@ -127,15 +127,15 @@
   </main>
   <script src="earcut.min.js?v=800"></script>
   <script src="model.js?v=2400"></script>
-  <script src="export.js?v=2200"></script>
+  <script src="export.js?v=2800"></script>
   <script src="view.js?v=2300"></script>
   <script src="core/paquete.js?v=2200"></script>
   <script src="core/madurez.js?v=2210"></script>
-  <script src="core/acabado.js?v=2500"></script>
-  <script src="projects/c19/registro.js?v=2400"></script>
+  <script src="core/acabado.js?v=2800"></script>
+  <script src="projects/c19/registro.js?v=2800"></script>
   <script src="c19-skin.js?v=2310"></script>
   <script src="projects/c19/sistemas.js?v=2400"></script>
-  <script src="c19.js?v=2400"></script>
+  <script src="c19.js?v=2800"></script>
   <script>
     const q = (id) => document.getElementById(id),
       R = RegistroC19,
@@ -275,7 +275,7 @@
         return li;
       }),
     );
-    // Acabado común de BySP. Solo afecta al visor.
+    // Acabado común de Toysco. Solo afecta al visor.
     const assembly = Acabado.vestir({
         ...d,
         semiancho: R.parametros.carenado.semiancho,
@@ -395,7 +395,7 @@
         if (!r.ok) throw Error(r.errores.join("\n"));
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = `BySP-${R.codigo}-${R.revision}.zip`;
+        a.download = `Toysco-${R.codigo}-${R.revision}.zip`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 30000);
         out.textContent =

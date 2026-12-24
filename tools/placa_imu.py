@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Placa IMU BySP: esquema, circuito impreso y archivos de fabricación.
+"""Placa IMU Toysco: esquema, circuito impreso y archivos de fabricación.
 
 Las conexiones salen de projects/sensores/registro.js. Necesita KiCad 7 y su
 módulo pcbnew:  apt-get install kicad kicad-footprints
@@ -13,7 +13,7 @@ from pcbnew import VECTOR2I, FromMM
 
 RAIZ = Path(__file__).resolve().parent.parent
 DESTINO = RAIZ / "projects/sensores/imu1"
-NOMBRE = "BySP-IMU-1"
+NOMBRE = "Toysco-IMU-1"
 HUELLAS = Path("/usr/share/kicad/footprints")
 R = json.loads(subprocess.check_output(["node", "-e", "const s=require('./projects/sensores/registro');console.log(JSON.stringify({red:s.red,materiales:s.materiales}))"], cwd=RAIZ))
 RED = {(a, b): n for a, b, _, n in R["red"]}
@@ -62,13 +62,13 @@ def esquema():
                 )
         tope = arriba + 2.54
         libs.append(
-            f'(symbol "BySP:{ref}" (in_bom yes) (on_board yes) (property "Reference" "{ref[0]}" (at 0 {tope + 1.27:g} 0) {fuente})'
+            f'(symbol "Toysco:{ref}" (in_bom yes) (on_board yes) (property "Reference" "{ref[0]}" (at 0 {tope + 1.27:g} 0) {fuente})'
             f'(property "Value" "{VALOR[ref]}" (at 0 {tope - alto - 2.54:g} 0) {fuente})'
             f'(symbol "{ref}_0_1" (rectangle (start {-ancho:g} {tope:g}) (end {ancho:g} {tope - alto - 1.27:g}) (stroke (width 0.254) (type default)) (fill (type background))))'
             f'(symbol "{ref}_1_1" {" ".join(pines)}))'
         )
         piezas.append(
-            f'(symbol (lib_id "BySP:{ref}") (at {x:g} {y:g} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {uid(ref)})'
+            f'(symbol (lib_id "Toysco:{ref}") (at {x:g} {y:g} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {uid(ref)})'
             f'(property "Reference" "{ref}" (at {x:g} {y - tope - 1.27:g} 0) {fuente})'
             f'(property "Value" "{VALOR[ref]}" (at {x:g} {y - tope + alto + 3.81:g} 0) {fuente})'
             f'(property "Footprint" "{FP[ref]}" (at {x:g} {y:g} 0) (effects (font (size 1.27 1.27)) hide))'
@@ -78,9 +78,9 @@ def esquema():
         )
     return (
         f'(kicad_sch (version 20230121) (generator eeschema) (uuid {raiz}) (paper "A4")\n'
-        f'(title_block (title "Placa IMU BySP") (date "2026-12-23") (rev "A") (company "BySP Aerospace") (comment 1 "Sin fabricar ni ensayar"))\n'
+        f'(title_block (title "Placa IMU Toysco") (date "2026-12-23") (rev "A") (company "Toysco Aerospace") (comment 1 "Sin fabricar ni ensayar"))\n'
         f'(lib_symbols {chr(10).join(libs)})\n{chr(10).join(piezas)}\n(sheet_instances (path "/" (page "1"))))\n',
-        "(kicad_symbol_lib (version 20220914) (generator kicad_symbol_editor)\n" + "\n".join(libs).replace('"BySP:', '"') + ")\n",
+        "(kicad_symbol_lib (version 20220914) (generator kicad_symbol_editor)\n" + "\n".join(libs).replace('"Toysco:', '"') + ")\n",
     )
 
 
@@ -147,7 +147,7 @@ def placa(ruta):
     clase.SetViaDiameter(FromMM(0.5))
     clase.SetViaDrill(FromMM(0.3))
     t = b.GetTitleBlock()
-    t.SetTitle("Placa IMU BySP")
+    t.SetTitle("Placa IMU Toysco")
     t.SetRevision("A")
     t.SetDate("2026-12-23")
     b.SetTitleBlock(t)
@@ -258,12 +258,12 @@ def placa(ruta):
         q.SetMirrored(capa == pcbnew.B_SilkS)
         b.Add(q)
 
-    texto("BySP IMU-1 A", 0, -8.9)
+    texto("Toysco IMU-1 A", 0, -8.9)
     # Flecha al morro: eje X del sensor.
     for a, c in (((-7.4, 1.8), (-7.4, -2.6)), ((-7.4, -2.6), (-8, -1.8)), ((-7.4, -2.6), (-6.8, -1.8))):
         linea(a, c, pcbnew.F_SilkS, 0.15)
     texto("X", -8.7, -2.4)
-    texto("BySP Aerospace", 0, -5, pcbnew.B_SilkS, 1.1)
+    texto("Toysco Aerospace", 0, -5, pcbnew.B_SilkS, 1.1)
     texto("Colombia", 0, -3, pcbnew.B_SilkS, 1.1)
     for i in range(8):
         texto(f"{i + 1} {RED['J1', str(i + 1)]}", -3.6 if i < 4 else 3.6, 0.2 + (i % 4) * 1.4, pcbnew.B_SilkS, 0.8)
@@ -314,8 +314,8 @@ def kicad(*a):
 def genera(carpeta):
     sch, sim = esquema()
     (carpeta / f"{NOMBRE}.kicad_sch").write_text(sch)
-    (carpeta / "BySP.kicad_sym").write_text(sim)
-    (carpeta / "sym-lib-table").write_text('(sym_lib_table\n  (lib (name "BySP") (type "KiCad") (uri "${KIPRJMOD}/BySP.kicad_sym") (options "") (descr "Placa IMU BySP"))\n)\n')
+    (carpeta / "Toysco.kicad_sym").write_text(sim)
+    (carpeta / "sym-lib-table").write_text('(sym_lib_table\n  (lib (name "Toysco") (type "KiCad") (uri "${KIPRJMOD}/Toysco.kicad_sym") (options "") (descr "Placa IMU Toysco"))\n)\n')
     b = placa(carpeta / f"{NOMBRE}.kicad_pcb")
     return b
 
@@ -329,7 +329,7 @@ def fabrica(carpeta):
         kicad("pcb", "export", "pos", "--format", "csv", "--units", "mm", "-o", t / "posiciones.csv", pcb)
         (t / "materiales.csv").write_text("\ufeff" + "\r\n".join(";".join(f'"{v}"' for v in f) for f in [["Pieza", "Descripción", "Cantidad"], *R["materiales"]]) + "\r\n")
         (t / "LEEME.txt").write_text(
-            "Placa IMU BySP, revisión A. Sin fabricar ni ensayar.\n"
+            "Placa IMU Toysco, revisión A. Sin fabricar ni ensayar.\n"
             "20 x 20 mm, 2 capas, FR-4 de 1,6 mm, cobre de 35 um.\n"
             "Pista minima 0,2 mm, separacion minima 0,15 mm, via 0,5 / 0,3 mm.\n"
             "Montaje por reflujo en una cara. U1 es un LGA sin patillas.\n"
@@ -365,7 +365,7 @@ def main():
         if errores:
             raise SystemExit(f"{len(errores)} avisos de reglas de diseño")
         if check:
-            for n in (f"{NOMBRE}.kicad_sch", f"{NOMBRE}.kicad_pcb", "BySP.kicad_sym"):
+            for n in (f"{NOMBRE}.kicad_sch", f"{NOMBRE}.kicad_pcb", "Toysco.kicad_sym"):
                 if sorted(limpia(l) for l in (t / n).read_text().splitlines()) != sorted(limpia(l) for l in (DESTINO / n).read_text().splitlines()):
                     raise SystemExit(f"{n} no está al día")
             with zipfile.ZipFile(DESTINO / f"{NOMBRE}-fabricacion.zip") as z:

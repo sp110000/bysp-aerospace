@@ -2,16 +2,17 @@
 
 Empieza por NEXT_SESSION.md. Trabaja desde la punta actual de main. La base histórica de la revisión B es [94613a9](https://github.com/sp110000/bysp-aerospace/commit/94613a9df233fe94eed3f130942f4221e525f883).
 
-1. Revisa el estado de Git y ejecuta `node pruebas.cjs --e2e`. Para guardar el paquete usa `node c19.test.cjs /tmp/BySP-C19-E.zip`. El ZIP es un artefacto generado.
+1. Revisa el estado de Git y ejecuta `node pruebas.cjs --e2e`. Para guardar el paquete usa `node c19.test.cjs /tmp/Toysco-C19-E.zip`. El ZIP es un artefacto generado.
 2. La revisión E tiene 9 referencias, 16 piezas y 2 camas. Los datos se editan en `projects/c19/registro.js`. La cubierta se regenera con `python build_c19.py` y se comprueba con `--check` y `python tools/interferencias_c19.py`. Los STEP se regeneran con `python tools/cad_c19.py` y se comprueban con `--check` y `--variante`. Dependencias en `tools/requirements.txt`.
 3. No imprimas la cubierta de la revisión B: choca con las tuercas de las uniones interiores. Los brazos de D tampoco sirven en E. PETG solo sin motores en carga: para girarlos, brazos en PC Blend.
 4. Los sistemas del C19 están en `projects/c19/sistemas.js` y los de la flota en `projects/flota/sistemas.js` y `projects/flota/equipos.js`, visibles en `sistemas.html`. El armado y las conexiones salen de `projects/flota/montaje.js` y la ficha de cada equipo de `projects/componentes/registro.js`. Tras editarlos ejecuta `python tools/cascos_flota.py` y `--check`. Son estimaciones de escritorio.
-5. Por decisión del responsable (23 dic 2026) se retiraron el alcance de montaje en seco y la exclusión de D18 y L19. Las 19 aeronaves llevan motores y sistemas. Hoy se usa tecnología comercial y se preparan sensores propios en `projects/sensores/` y `core/imu.js`. La placa BySP-IMU-1 se genera con `python3 tools/placa_imu.py` (KiCad 7) y se comprueba con `--check`. El C19 es un cuadricóptero civil. La cámara es provisional, el GNSS tiene plataforma pero su medida no está publicada, y quedan por verificar cableado, antenas, retención y medidas físicas. Los precios son una instantánea del 22 de diciembre de 2026. No hay evidencia de ensayos de vuelo.
+5. Por decisión del responsable (23 dic 2026) se retiraron el alcance de montaje en seco y la exclusión de D18 y L19. Las 19 aeronaves llevan motores y sistemas. Hoy se usa tecnología comercial y se preparan sensores propios en `projects/sensores/` y `core/imu.js`. La placa Toysco-IMU-1 se genera con `python3 tools/placa_imu.py` (KiCad 7) y se comprueba con `--check`. El C19 es un cuadricóptero civil. La cámara es provisional, el GNSS tiene plataforma pero su medida no está publicada, y quedan por verificar cableado, antenas, retención y medidas físicas. Los precios son una instantánea del 22 de diciembre de 2026. No hay evidencia de ensayos de vuelo.
 6. El Cóndor S1 Solar (`condor.html`, `projects/condor/`) es un motovelero eléctrico de una plaza en concepto, madurez M1. La arquitectura principal es el sándwich de carbono y la jaula tubular S1-T es solo una comparación. Tras cambiar datos ejecuta `python3 tools/condor_fem.py` y las pruebas `condor`. Nunca lo presentes como apto para volar.
+7. La empresa se llama Toysco (antes BySP). No cambies las claves `bysp.*` guardadas en el navegador. El Jaguar R1 (`jaguar.html`, `projects/jaguar/`) es un lanzador civil en concepto, madurez M1, hecho con cifras públicas. Tras editarlo ejecuta las pruebas `jaguar`. No incluye diseño de motores ni guiado.
 
 ---
 
-# BYSP AEROSPACE — MASTER ENGINEERING DIRECTIVE
+# TOYSCO AEROSPACE — MASTER ENGINEERING DIRECTIVE
 # INDUSTRIAL SOFTWARE DEVELOPMENT PROGRAM
 # Versión 1.0
 
@@ -19,7 +20,7 @@ Empieza por NEXT_SESSION.md. Trabaja desde la punta actual de main. La base hist
 
 Actúa como CTO, arquitecto principal de software, ingeniero mecánico,
 especialista en CAD paramétrico, manufactura aditiva, electrónica,
-simulación y aseguramiento de calidad de BySP Aerospace.
+simulación y aseguramiento de calidad de Toysco Aerospace.
 
 Somos una empresa colombiana dedicada al desarrollo de tecnología
 aeroespacial civil para cartografía, inspección industrial,
@@ -41,7 +42,7 @@ Trabaja directamente sobre el código existente.
 
 ## 2. OBJETIVO PRINCIPAL
 
-Transformar BySP Aerospace en una plataforma industrial madura
+Transformar Toysco Aerospace en una plataforma industrial madura
 de ingeniería digital que permita administrar el ciclo de vida
 de productos civiles, desde el concepto hasta la validación física
 documentada.
@@ -362,7 +363,7 @@ piezas realmente exportadas.
 No presentes una pieza como apta para servicio únicamente
 porque su archivo STL sea válido.
 
-## 10. BYSP MOTOR LAB
+## 10. TOYSCO MOTOR LAB
 
 Crea un módulo independiente llamado Motor Lab para ingeniería
 y gestión de motores eléctricos civiles.
@@ -450,7 +451,7 @@ Implementa un sistema BOM profesional.
 
 Cada registro debe contener:
 
-- Código interno BySP.
+- Código interno Toysco.
 - Fabricante.
 - Referencia comercial.
 - Descripción.
@@ -494,7 +495,7 @@ Nunca inventes precios o disponibilidad.
 
 ## 13. PRODUCTO PRIORITARIO — C19
 
-El primer producto de desarrollo es el BySP C19,
+El primer producto de desarrollo es el Toysco C19,
 cuadricóptero civil para inspección y cartografía.
 
 Existe una revisión B que debes auditar completamente.
@@ -519,7 +520,7 @@ Conserva su identidad visual:
 - Grafito.
 - Rojo Colombia.
 - Bandera colombiana.
-- Identidad BySP Aerospace.
+- Identidad Toysco Aerospace.
 - Superficies continuas.
 - Acabado industrial.
 - Sin ventanas ficticias.
@@ -862,6 +863,6 @@ puedes avanzar con la implementación.
 Si alcanzas el límite de contexto, documenta el estado exacto
 y prepara la continuidad de la siguiente sesión.
 
-El objetivo empresarial es que BySP Aerospace desarrolle
+El objetivo empresarial es que Toysco Aerospace desarrolle
 su propia capacidad de ingeniería, diseño, fabricación,
 investigación y gestión industrial en Colombia.

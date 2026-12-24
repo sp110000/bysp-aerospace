@@ -1,4 +1,4 @@
-// Acabado BySP Acero. Solo visual: parte triángulos en los límites de color y añade
+// Acabado Toysco Acero. Solo visual: parte triángulos en los límites de color y añade
 // calcas. No interviene en piezas, STL, STEP ni inventario.
 //
 // Composición inspirada en el acero a la vista del Zhuque-3: morro blanco con
@@ -216,6 +216,29 @@
       [4, 6, 2, 3],
       [2, 3, 2, 0],
     ],
+    G: [
+      [4, 6, 0.7, 6],
+      [0.7, 6, 0, 5.3],
+      [0, 5.3, 0, 0.7],
+      [0, 0.7, 0.7, 0],
+      [0.7, 0, 4, 0],
+      [4, 0, 4, 2.8],
+      [4, 2.8, 2.2, 2.8],
+    ],
+    U: [
+      [0, 6, 0, 0.7],
+      [0, 0.7, 0.7, 0],
+      [0.7, 0, 3.3, 0],
+      [3.3, 0, 4, 0.7],
+      [4, 0.7, 4, 6],
+    ],
+    J: [
+      [4, 6, 4, 0.7],
+      [4, 0.7, 3.3, 0],
+      [3.3, 0, 0.7, 0],
+      [0.7, 0, 0, 0.7],
+      [0, 0.7, 0, 1.8],
+    ],
     y: [
       [0, 4, 0, 1],
       [0, 1, 3.4, 1],
@@ -377,7 +400,7 @@
   ];
   const arte = {
     condor: condor.flatMap((p) => [p, p.map(([x, y]) => [-x, y])]),
-    rotulo: texto("BySP AEROSPACE", 0.2),
+    rotulo: texto("TOYSCO AEROSPACE", 0.2),
   };
 
   // Proyecta polígonos convexos del plano XY sobre las caras que miran hacia arriba.

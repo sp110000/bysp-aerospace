@@ -312,7 +312,7 @@
       );
     }
     files["LEEME.txt"] = [
-      "BySP Aerospace OS · " + d.title + " · Prototipo de banco",
+      "Toysco Aerospace OS · " + d.title + " · Prototipo de banco",
       "Unidades en milímetros. El STL no contiene unidades. Importar al 100 %.",
       "Elegir UNA opción para cada modelo: imprimir todas las camas una vez (3MF o STL, no ambos) o usar los STL individuales según sus cantidades. Repetir " +
         p.qty +

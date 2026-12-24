@@ -38,7 +38,7 @@ function abrir(r) {
   piezas = R.piezas(r);
   q("group").textContent = e.grupo.toUpperCase();
   q("title").textContent = q("sheet").textContent = e.nombre;
-  document.title = e.nombre + " · BySP Aerospace";
+  document.title = e.nombre + " · Toysco Aerospace";
   q("data").replaceChildren(
     `${e.medidas.map(num).join(" × ")} mm · ${e.gramos ? num(e.gramos) + " g" : "masa incluida en otra pieza"} · `,
     el("span", origen[e.origen], "tag " + e.origen),
@@ -114,8 +114,8 @@ function guardar(nombre, blob) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
-q("glb").onclick = () => guardar(`BySP-${ref}.glb`, FlightView.glb(FlightView.mesh(piezas.flatMap((p) => p.solidos.map((s) => ({ ...s, explode: 0 }))))));
-q("stl").onclick = () => guardar(`BySP-${ref}-volumen.stl`, new Blob([Output.stl(piezas.flatMap((p) => p.solidos.flatMap((s) => s.f)))], { type: "model/stl" }));
+q("glb").onclick = () => guardar(`Toysco-${ref}.glb`, FlightView.glb(FlightView.mesh(piezas.flatMap((p) => p.solidos.map((s) => ({ ...s, explode: 0 }))))));
+q("stl").onclick = () => guardar(`Toysco-${ref}-volumen.stl`, new Blob([Output.stl(piezas.flatMap((p) => p.solidos.flatMap((s) => s.f)))], { type: "model/stl" }));
 const inicial = () => {
   const r = location.hash.slice(1);
   abrir(R.refs.includes(r) ? r : R.refs[0]);

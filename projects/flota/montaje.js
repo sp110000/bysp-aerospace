@@ -47,7 +47,7 @@
       va("Controladora S" + libre, "Captador de revoluciones" + (i ? " 2" : ""), "Pulsos y alimentación", `SERVO${libre}_FUNCTION = -1, RPM${i + 1}_TYPE = 2, RPM${i + 1}_PIN = ${49 + libre}`, 1, "senal");
     });
     if (cuenta(r, (e) => e.ref === "ANG")) va("Controladora", r.lista.find((e) => e.ref === "ANG").nombre, "Analógica o I²C", "Depende del producto, sin elegir", 1, "senal");
-    va("Controladora SPI3 y CS2", "IMU BySP", "SCK, MISO, MOSI, CS, 3,3 V y GND", "Reservado. Sin conectar hoy", 1, "futuro");
+    va("Controladora SPI3 y CS2", "IMU Toysco", "SCK, MISO, MOSI, CS, 3,3 V y GND", "Reservado. Sin conectar hoy", 1, "futuro");
     return o;
   }
 
@@ -117,7 +117,7 @@
         `Fijar ${plural(r.esc[1], "variador", "variadores")} con el disipador descubierto.`,
         "Pegar el receptor con las antenas a 90°.",
         ...(L.some((e) => e.ref === "ASPD") ? ["Fijar el sensor de velocidad del aire."] : []),
-        "Dejar libre el espacio de la IMU BySP.",
+        "Dejar libre el espacio de la IMU Toysco.",
       ],
       "Nada metálico toca la parte inferior de las placas.",
       ["Desmontar cada placa soltando antes sus conectores.", "Guardarlas en bolsa antiestática."],

@@ -2,7 +2,7 @@
   "use strict";
   const catalog = {
     O1: [
-      "BySP Orbital O1 Concept",
+      "Toysco Orbital O1 Concept",
       "Monumento espacial con cápsula maciza y dos torres laterales.",
     ],
     TS: ["Tail-sitter", "Silueta en posición vertical de exposición."],

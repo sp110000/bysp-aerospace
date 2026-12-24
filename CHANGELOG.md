@@ -1,5 +1,16 @@
 # Cambios
 
+## Jaguar R1, revisión A · 2026-12-24
+- Proyecto nuevo: lanzador civil de dos etapas con nave alada y primera etapa recuperable. Página `jaguar.html`, con ocho pestañas y acceso desde la portada.
+- Trayectoria calculada a órbita, a 100 km y a 40 km. El mismo modelo se contrasta con el Falcon 9 publicado: tiempos a menos de 7 s sin ajustar y carga un 10 % alta, corregida con un factor de 0,9125.
+- Resultado inicial: 11,6 t a 300 km recuperando la primera etapa, 534 t al despegar. Es menos eficiente que el Falcon 9 que aterriza en barco.
+- Modelo 3D paramétrico con librea de carreras, bandera y rótulos propios. Letras G, J y U nuevas en `core/acabado.js`.
+
+## Cambio de nombre · 2026-12-24
+- BySP pasa a llamarse Toysco en páginas, rótulos pintados, documentos, códigos de pieza, placa IMU y archivos generados.
+- Se conservan la dirección del repositorio, las variables `BYSP_*` de las herramientas y las claves internas del navegador, para no romper enlaces ni perder proyectos guardados. Los archivos exportados del Cóndor con el nombre anterior se siguen abriendo.
+- El rótulo bajo el ala del Cóndor se ajusta al ancho del ala.
+
 ## Cóndor S1, revisión A2 · 2026-12-23
 - Contrapeso de los alerones al 50 % del equilibrio, editable. Suma 3,0 kg al S1 y 0,9 kg al S1-T en masa, centro de gravedad, flameo y modelo 3D. El S1 supera 1,2 VD (285 frente a 238 km/h).
 - El S1 queda en 302 kg, 2,5 sobre la meta, y en 361 km de alcance.
@@ -26,7 +37,7 @@
 - En H1, CX, X4 y X6 la controladora va montada sobre la placa, por falta de largo. Bandejas y masas recalculadas, sin choques. Los cascos no cambian.
 - Dos fichas nuevas en `componentes.html`. El catálogo suma 33.
 
-## Placa BySP-IMU-1, revisión A · 2026-12-23
+## Placa Toysco-IMU-1, revisión A · 2026-12-23
 - Esquema y circuito impreso de 20 × 20 mm en KiCad 7, generados por `tools/placa_imu.py` desde `projects/sensores/registro.js`. Archivos de fabricación, materiales y posiciones en un ZIP.
 - Corregida la orientación para ArduPilot: `ROTATION_ROLL_180`. La propuesta anterior decía `ROTATION_NONE` y habría invertido los ejes Y y Z.
 - El conector pasa de JST-GH a JST-SH: el GH no cabe entre los tornillos de una placa de 20 mm. Nuevo orden de pines.
@@ -36,7 +47,7 @@
 - Retiradas a petición del responsable la exclusión de D18 y L19 y el alcance de montaje en seco. Ambas aeronaves reciben motores, energía, electrónica y mandos.
 - `sistemas.html`: armado y desarmado paso a paso en 3D, esquema de conexiones y tabla de cables por aeronave, con CSV.
 - `componentes.html`: 31 equipos por separado, con despiece, armado, desarmado, conexiones, ensayo del fabricante y descarga.
-- `sensores.html`: programa de giroscopio, acelerómetro e IMU BySP. Calibración con registros CSV, ruido de Allan, placa con chip comercial, cubo de calibración, trama de datos y primer cálculo MEMS.
+- `sensores.html`: programa de giroscopio, acelerómetro e IMU Toysco. Calibración con registros CSV, ruido de Allan, placa con chip comercial, cubo de calibración, trama de datos y primer cálculo MEMS.
 - Cada bandeja reserva 20 × 20 mm y el puerto SPI3 para la IMU propia.
 - Las salidas respetan los grupos de frecuencia de la H743-WING. Antes VTOL, TW e Y3 mezclaban motores de sustentación y servos.
 - Hallazgo nuevo: con más de 90 A o más de dos variadores hace falta una placa de distribución aparte.
@@ -63,7 +74,7 @@
 
 ## C19 D y acabado común · 2026-12-23
 - La malla 05 se construye con vértices sobre las superficies exactas del sólido. Separación máxima 0,036 mm, antes 0,127 mm.
-- `core/acabado.js`: acero a la vista, morro blanco con bandera de Colombia, matrícula, cóndor rojo y rótulo BySP en las 19 aeronaves y el C19. Inspirado en la composición del Zhuque-3, sin su emblema ni su rótulo. Solo afecta al visor y al GLB.
+- `core/acabado.js`: acero a la vista, morro blanco con bandera de Colombia, matrícula, cóndor rojo y rótulo Toysco en las 19 aeronaves y el C19. Inspirado en la composición del Zhuque-3, sin su emblema ni su rótulo. Solo afecta al visor y al GLB.
 - Guía de pintura con medidas en el paquete del C19.
 - Sección 14 retirada de `CLAUDE.md` a petición del responsable del proyecto.
 

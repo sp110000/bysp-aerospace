@@ -138,7 +138,7 @@ function operationsUI(getProject, getModel, save, download) {
   };
   q("opsExport").onclick = () =>
     download(
-      "BySP-operaciones.zip",
+      "Toysco-operaciones.zip",
       Output.zip(Ops.files(getProject(), getModel())),
     );
   let active,

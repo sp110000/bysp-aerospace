@@ -33,7 +33,7 @@ const fs = require("node:fs");
       assert.equal(doc.buffers[0].byteLength, buf.length - len - 28);
       assert.equal(doc.accessors[3].count, model.idx.length);
       if (process.env.BYSP_OUT)
-        fs.writeFileSync(process.env.BYSP_OUT + "/BySP-" + code + ".glb", buf);
+        fs.writeFileSync(process.env.BYSP_OUT + "/Toysco-" + code + ".glb", buf);
     }
   }
   console.log("19 conceptos · 4 acabados · 19 GLB verificados");

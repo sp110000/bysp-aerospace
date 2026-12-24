@@ -164,7 +164,7 @@
       nota: "Incluido con el sensor. Medida y masa sin publicar.",
     }),
     SERVO: c("Controles", "Servo EMAX ES08MA II", "servo", [11.5, 23, 24], 12, ven, F.servo),
-    IMU1: c("Sensores", "Espacio para IMU BySP", "imu", [20, 20, 6], 4, est, null, {
+    IMU1: c("Sensores", "Espacio para IMU Toysco", "imu", [20, 20, 6], 4, est, null, {
       nota: "Reservado para la placa propia. Hasta tenerla se usan las dos unidades inerciales de la controladora.",
     }),
     RPM: c("Sensores", "Captador de revoluciones", "captador", [12, 16, 8], 4, est),

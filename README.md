@@ -1,8 +1,10 @@
-# BySP Aerospace OS V21
+# Toysco Aerospace OS V21
 
-[C19 · Cuadricóptero civil BySP](https://aerospace.historiasclinicas.net/c19.html) · Revisión E, madurez M1. Corrige el carenado de la revisión B, que chocaba con la tornillería interior. Sin validación de vuelo.
+[C19 · Cuadricóptero civil Toysco](https://aerospace.historiasclinicas.net/c19.html) · Revisión E, madurez M1. Corrige el carenado de la revisión B, que chocaba con la tornillería interior. Sin validación de vuelo.
 
-[Motores, baterías y electrónica de la flota](https://aerospace.historiasclinicas.net/sistemas.html) · 19 aeronaves con equipos en 3D, armado, conexiones y cálculo preliminar. [Equipos por separado](https://aerospace.historiasclinicas.net/componentes.html) · [Sensores BySP](https://aerospace.historiasclinicas.net/sensores.html). Sin banco ni vuelo.
+[Motores, baterías y electrónica de la flota](https://aerospace.historiasclinicas.net/sistemas.html) · 19 aeronaves con equipos en 3D, armado, conexiones y cálculo preliminar. [Equipos por separado](https://aerospace.historiasclinicas.net/componentes.html) · [Sensores Toysco](https://aerospace.historiasclinicas.net/sensores.html). Sin banco ni vuelo.
+
+[Jaguar R1](https://aerospace.historiasclinicas.net/jaguar.html) · Cohete civil de dos etapas con primera etapa recuperable. Concepto digital, madurez M1, no apto para volar. [Memoria](docs/jaguar/MEMORIA.md)
 
 [Cóndor S1 Solar](https://aerospace.historiasclinicas.net/condor.html) · Motovelero eléctrico solar de una plaza. Concepto digital, madurez M1, no apto para volar. [Memoria](docs/condor/MEMORIA.md)
 
@@ -135,7 +137,7 @@ La estimación de gastos por unidad combina filamento, merma, energía, mantenim
 El taller en maquetas.html#LAB ofrece un muestrario decorativo de 12 piezas macizas. Las partes eléctricas son representaciones sin función. El taller paramétrico anterior continúa en taller.html.
 
 ## V8 · Colección Colombia
-La vista Concepto aplica gráficos de BySP Aerospace y la bandera colombiana a las siete familias del estudio y las diez maquetas de exposición. El botón PNG guarda la imagen actual del visor con la firma. Los acabados gráficos son virtuales y no cambian los modelos de fabricación. La galería se abre desde el panel de diseño y conserva Orbital O1 en su selector.
+La vista Concepto aplica gráficos de Toysco Aerospace y la bandera colombiana a las siete familias del estudio y las diez maquetas de exposición. El botón PNG guarda la imagen actual del visor con la firma. Los acabados gráficos son virtuales y no cambian los modelos de fabricación. La galería se abre desde el panel de diseño y conserva Orbital O1 en su selector.
 
 ## V9 · Integración de banco
 

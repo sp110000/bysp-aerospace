@@ -90,7 +90,7 @@ $('#projects').onchange=e=>select(+e.target.value)
 $('#title').oninput=persist
 $('#price').oninput=e=>{if(e.target.value&&e.target.validity.valid)update()}
 $('#price').onchange=e=>e.target.value=current.price
-$('#save').onclick=()=>{let el=document.createElement('a');el.href=URL.createObjectURL(new Blob([JSON.stringify(current)],{type:'application/json'}));el.download=(current.name||'BySP')+'.json';el.click();setTimeout(()=>URL.revokeObjectURL(el.href),5000)}
+$('#save').onclick=()=>{let el=document.createElement('a');el.href=URL.createObjectURL(new Blob([JSON.stringify(current)],{type:'application/json'}));el.download=(current.name||'Toysco')+'.json';el.click();setTimeout(()=>URL.revokeObjectURL(el.href),5000)}
 $('#open').onclick=()=>$('#file').click()
 $('#file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>2000000)throw Error();let p=JSON.parse(await f.text());if(!valid(p))throw Error();db.items.push(p);select(db.items.length-1)}catch{alert('Proyecto inválido o mayor de 2 MB')}e.target.value=''}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('#install').hidden=false;$('#install').onclick=()=>{e.prompt();$('#install').hidden=true}})

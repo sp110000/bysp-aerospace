@@ -32,7 +32,7 @@ function displayAssembly() {
     draw();
   };
   $("kitZip").onclick = () =>
-    download("BySP-" + kit.code + "-exposicion.zip", DisplayKit.bundle(kit));
+    download("Toysco-" + kit.code + "-exposicion.zip", DisplayKit.bundle(kit));
   $("kitReturn").onclick = () => (location.hash = kit.code);
   $("openFrame").onclick = () => $("work11").click();
   function progress() {
@@ -48,7 +48,7 @@ function displayAssembly() {
   }
   $("kitRecord").onclick = () =>
     download(
-      "BySP-" + kit.code + "-banco.csv",
+      "Toysco-" + kit.code + "-banco.csv",
       new Blob(
         [
           "\ufeff" +

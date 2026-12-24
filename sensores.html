@@ -2,19 +2,19 @@
 <html lang="es">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Sensores BySP · Giroscopio, acelerómetro e IMU</title>
-  <link rel="icon" href="bysp-delta.svg" />
+  <title>Sensores Toysco · Giroscopio, acelerómetro e IMU</title>
+  <link rel="icon" href="toysco-delta.svg" />
   <link rel="stylesheet" href="ficha.css?v=2410" />
   <main>
-    <header><a href="./">◀ BySP Aerospace</a><b>Colombia</b></header>
+    <header><a href="./">◀ Toysco Aerospace</a><b>Colombia</b></header>
     <p class="enlaces"><a href="sistemas.html">Aeronaves equipadas</a><a href="componentes.html#IMU1">Equipos por separado</a></p>
     <section>
-      <small>SENSORES BYSP</small>
+      <small>SENSORES TOYSCO</small>
       <h1>Giroscopio, acelerómetro e IMU propios</h1>
       <p>
         Hoy se usa un chip comercial. El puerto, el espacio, la trama de datos y la
         calibración ya están preparados para uno propio. Todavía no hay ninguna
-        placa ni sensor BySP fabricado.
+        placa ni sensor Toysco fabricado.
       </p>
       <div class="table"><table id="stages"></table></div>
     </section>
@@ -45,9 +45,9 @@
     </section>
     <section id="board">
       <small>S1 · PLACA</small>
-      <h2>Placa IMU BySP con chip comercial</h2>
+      <h2>Placa IMU Toysco con chip comercial</h2>
       <p>
-        Placa BySP-IMU-1, revisión A, de 20 × 20 mm y dos caras. Usa el puerto
+        Placa Toysco-IMU-1, revisión A, de 20 × 20 mm y dos caras. Usa el puerto
         SPI3 con CS2, libre en la controladora elegida. La flecha X va hacia el
         morro. Todavía no se ha fabricado ni ensayado.
       </p>
@@ -56,9 +56,9 @@
         <figure><img src="projects/sensores/imu1/cara_inferior.svg" alt="Cara inferior, plano de tierra con los nombres del conector" loading="lazy" width="400" height="400" /><figcaption>Cara inferior</figcaption></figure>
       </div>
       <div class="acciones">
-        <a class="boton" href="projects/sensores/imu1/BySP-IMU-1-fabricacion.zip" download>↓ Archivos de fabricación</a
-        ><a class="boton" href="projects/sensores/imu1/BySP-IMU-1.kicad_sch" download>↓ Esquema KiCad</a
-        ><a class="boton" href="projects/sensores/imu1/BySP-IMU-1.kicad_pcb" download>↓ Placa KiCad</a
+        <a class="boton" href="projects/sensores/imu1/Toysco-IMU-1-fabricacion.zip" download>↓ Archivos de fabricación</a
+        ><a class="boton" href="projects/sensores/imu1/Toysco-IMU-1.kicad_sch" download>↓ Esquema KiCad</a
+        ><a class="boton" href="projects/sensores/imu1/Toysco-IMU-1.kicad_pcb" download>↓ Placa KiCad</a
         ><a class="boton" href="projects/sensores/imu1/esquema.svg" target="_blank">Ver esquema ↗</a>
       </div>
       <details open><summary>Cómo se arma y se conecta</summary><ol id="boardSteps"></ol></details>
@@ -96,16 +96,16 @@
     </section>
     <section>
       <small>INTERFAZ</small>
-      <h2>Trama de datos BySP, 40 bytes</h2>
+      <h2>Trama de datos Toysco, 40 bytes</h2>
       <div class="table"><table id="frame"></table></div>
       <p id="sources"></p>
     </section>
   </main>
   <script src="earcut.min.js?v=800"></script>
   <script src="model.js?v=2400"></script>
-  <script src="export.js?v=2200"></script>
-  <script src="core/imu.js?v=2400"></script>
+  <script src="export.js?v=2800"></script>
+  <script src="core/imu.js?v=2800"></script>
   <script src="core/mems.js?v=2400"></script>
-  <script src="projects/sensores/registro.js?v=2410"></script>
-  <script src="sensores-ui.js?v=2410"></script>
+  <script src="projects/sensores/registro.js?v=2800"></script>
+  <script src="sensores-ui.js?v=2800"></script>
 </html>

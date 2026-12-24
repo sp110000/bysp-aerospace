@@ -250,7 +250,7 @@ const Aero = (() => {
           return white;
         },
       );
-      // Wrap a swept BySP mark around each side of the silver section.
+      // Wrap a swept Toysco mark around each side of the silver section.
       for (const side of [-1, 1]) {
         const mark = (t, a, lift) => skin(t, side === 1 ? a : PI - a, lift);
         grid(

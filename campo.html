@@ -4,8 +4,8 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   />
-  <title>Equipo terrestre · BySP Aerospace</title
-  ><link rel="icon" href="bysp-delta.svg" />
+  <title>Equipo terrestre · Toysco Aerospace</title
+  ><link rel="icon" href="toysco-delta.svg" />
   <style>
     * {
       box-sizing: border-box;
@@ -136,12 +136,12 @@
       }
     }
   </style>
-  <header><a href="./#coleccion">◀ BySP Aerospace</a><b>Colombia</b></header>
+  <header><a href="./#coleccion">◀ Toysco Aerospace</a><b>Colombia</b></header>
   <main>
     <section class="hero">
       <small>EQUIPO TERRESTRE</small>
       <h1>Cartografía e inspección</h1>
-      <p>Herramientas auxiliares de campo.</p><a href="./c19.html">Abrir el cuadricóptero BySP C19 ↗</a>
+      <p>Herramientas auxiliares de campo.</p><a href="./c19.html">Abrir el cuadricóptero Toysco C19 ↗</a>
     </section>
     <article>
       <section>
@@ -200,7 +200,7 @@
   </main>
   <script src="earcut.min.js?v=800"></script>
   <script src="model.js?v=2400"></script>
-  <script src="export.js?v=2200"></script>
+  <script src="export.js?v=2800"></script>
   <script src="campo.js"></script>
   <script>
     const q = (id) => document.getElementById(id),
@@ -225,7 +225,7 @@
     };
     side.oninput();
     q("zip").onclick = () =>
-      save("BySP-Tierra.zip", Output.zip(groundKit(+side.value)));
+      save("Toysco-Tierra.zip", Output.zip(groundKit(+side.value)));
     let img,
       point,
       name,
@@ -315,7 +315,7 @@
     };
     q("save").onclick = () =>
       save(
-        "BySP-inspeccion.json",
+        "Toysco-inspeccion.json",
         new Blob([JSON.stringify(rows, null, 2)], { type: "application/json" }),
       );
   </script>
