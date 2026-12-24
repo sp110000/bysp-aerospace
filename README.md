@@ -4,6 +4,8 @@
 
 [Motores, baterías y electrónica de la flota](https://aerospace.historiasclinicas.net/sistemas.html) · 19 aeronaves con equipos en 3D, armado, conexiones y cálculo preliminar. [Equipos por separado](https://aerospace.historiasclinicas.net/componentes.html) · [Sensores Toysco](https://aerospace.historiasclinicas.net/sensores.html). Sin banco ni vuelo.
 
+[Toysco Hidrógeno](https://aerospace.historiasclinicas.net/hidrogeno.html) · Sistema para manejar una planta que licúa hidrógeno. No controla equipos. [Memoria](docs/hidrogeno/MEMORIA.md)
+
 [Jaguar R1](https://aerospace.historiasclinicas.net/jaguar.html) · Cohete civil de dos etapas con primera etapa recuperable. Concepto digital, madurez M1, no apto para volar. [Memoria](docs/jaguar/MEMORIA.md)
 
 [Cóndor S1 Solar](https://aerospace.historiasclinicas.net/condor.html) · Motovelero eléctrico solar de una plaza. Concepto digital, madurez M1, no apto para volar. [Memoria](docs/condor/MEMORIA.md)

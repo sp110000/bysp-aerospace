@@ -5,3 +5,4 @@ scipy==1.18.1
 networkx
 build123d==0.15.0
 rtree
+CoolProp==8.1.0

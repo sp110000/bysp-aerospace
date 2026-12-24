@@ -1,5 +1,22 @@
 # Cambios
 
+## Toysco Hidrógeno, revisión B · 2026-12-24
+- Secciones nuevas: Proceso, con 10 pasos y su balance; Máquinas, con 32 equipos dimensionados; y Construir la planta, con recomendación, etapas, expertos y normas.
+- Balance térmico con ecuaciones de estado (`tools/hidrogeno_termo.py`, CoolProp), contrastado con el mínimo del DOE y con plantas publicadas.
+- Paquete técnico en PDF y listas en CSV para expertos y proveedores.
+
+## Plan de probetas de soldadura del Jaguar, revisión A · 2026-12-24
+- Página nueva `soldadura.html`, imprimible: tres fases, 12 placas, cortes en DXF, instrucciones, hoja de resultados y lista para cotizar.
+- La exigencia sale de los anillos del diseño. Los resultados se evalúan con margen estadístico y muestran su efecto en la carga del Jaguar.
+- Una gráfica de la NASA para 301 más duro da 75 a 80 % de eficiencia TIG a temperatura ambiente. El 90 % del diseño queda señalado como dudoso, sin cambiarlo hasta medir.
+
+## Toysco Hidrógeno, revisión A · 2026-12-24
+- Página nueva `hidrogeno.html`: sistema para llevar una planta que licúa hidrógeno. Producción por lotes, tanques, evaporación, calidad, pedidos, despachos, mantenimiento, seguridad, personas y dinero.
+- Libro numerado que no se borra. Los errores se anulan con motivo.
+- No deja despachar sin análisis aprobado, revisión de carga completa, capacitación vigente ni con un incidente grave abierto.
+- Cálculo de energía, agua, enfriamiento, almacenamiento y días para reunir la carga de un Jaguar.
+- Guarda en el navegador, con copias en JSON y CSV. No controla equipos.
+
 ## Jaguar R1, revisión D · 2026-12-24
 - Estructura calculada: pared de 35 anillos, 6 cúpulas, partes secas y nave. Paredes de 1,3 a 3,4 mm de acero 301.
 - Las masas vacías ya no son supuestas: 8,8 % y 10,9 %. La primera etapa pesa 11 t más y la carga baja de 15,9 a 12,6 t aterrizando lejos. La nave de 10 t sigue cabiendo.

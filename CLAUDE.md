@@ -10,6 +10,8 @@ Empieza por NEXT_SESSION.md. Trabaja desde la punta actual de main. La base hist
 6. El Cóndor S1 Solar (`condor.html`, `projects/condor/`) es un motovelero eléctrico de una plaza en concepto, madurez M1. La arquitectura principal es el sándwich de carbono y la jaula tubular S1-T es solo una comparación. Tras cambiar datos ejecuta `python3 tools/condor_fem.py` y las pruebas `condor`. Nunca lo presentes como apto para volar.
 7. La empresa se llama Toysco (antes BySP). No cambies las claves `bysp.*` guardadas en el navegador. El Jaguar R1 (`jaguar.html`, `projects/jaguar/`) es un lanzador civil en concepto, madurez M1, hecho con cifras públicas. Tras editarlo ejecuta las pruebas `jaguar`. El regreso de su nave está en `projects/jaguar/nave.js`, la estructura en `estructura.js` y las piezas en `partes.js`, que se arman con `core/ensamble.js`. Los motores serán propiedad de Toysco: el repositorio solo guarda sus requisitos, no diseño interno ni guiado.
 
+8. Toysco Hidrógeno (`hidrogeno.html`, `projects/hidrogeno/`) administra una planta que licúa hidrógeno y trae su paquete técnico, madurez M1. Tras editar datos térmicos ejecuta `python tools/hidrogeno_termo.py`. Las probetas de soldadura del Jaguar están en `soldadura.html`; nada se ha ensayado.
+
 ---
 
 # TOYSCO AEROSPACE — MASTER ENGINEERING DIRECTIVE

@@ -1,5 +1,8 @@
 # Limitaciones conocidas
 
+- Probetas: plan sin ejecutar. Los valores publicados se leyeron de una gráfica con otra dureza y espesor. No hay laboratorio confirmado para −196 °C en Colombia. No cubre fatiga, hidrógeno ni −253 °C.
+- Paquete técnico del hidrógeno: estimación para iniciar ingeniería. El ciclo es ideal y no incluye caídas de presión, pérdidas de calor ni dimensionado de intercambiadores. No sustituye P&ID, HAZOP ni cálculo de alivio. EIGA leído en la edición de 2002; existe la de 2019.
+- Toysco Hidrógeno: un solo navegador, sin usuarios ni contraseñas; quien lo abra puede registrar a nombre de otro. La planta es un balance, no un diseño del ciclo. Límites de calidad de la edición 2019 de ISO 14687. No es contabilidad oficial ni sistema de seguridad.
 - Estructura del Jaguar: fórmulas, sin elementos finitos, vibración, fatiga ni golpe de aterrizaje. Soldadura al 90 % supuesta. Las plantillas DXF son medidas netas de estudio. La lista de talleres es información pública, sin acuerdos.
 - Nave del Jaguar: calor con fórmulas de ingeniería, sin CFD ni túnel de viento. Sin lomo, uniones entre tejas, compuertas, daños, estabilidad ni control. Masas en gran parte supuestas. No calcula el regreso de los saltos a 100 y 40 km. Los motores Toysco no existen.
 - Jaguar R1: masa puntual en un plano, masas vacías estimadas y factor de carga ajustado con un solo cohete. El regreso es un presupuesto de propelente, no una trayectoria. Aislamiento y evaporación del hidrógeno solo a primer orden. Sin estabilidad ni control. Las cifras publicadas llegan en parte por Wikipedia.

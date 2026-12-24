@@ -16,6 +16,20 @@ Fecha: 2026-12-24. Punto de partida de la última sesión: `main` en `5700158`, 
 - Revisión D: `estructura.js` (paredes y masas), `partes.js` (98 piezas) y `core/ensamble.js` (armado). Si cambias `hip` o los parámetros, compara `eps1` y `eps2` de `registro.js` con el cálculo; la prueba exige 0,1 de diferencia como máximo.
 - Siguiente: probetas de soldadura de acero 301, visitas a talleres, elementos finitos de una cúpula, concepto de escape de la tripulación.
 
+## Probetas de soldadura
+
+- `soldadura.html`, `soldadura-ui.js` y `projects/jaguar/soldadura.js`. Pruebas `tests/soldadura.*`. Clave guardada: `toysco-soldadura-1`.
+- Nada se ha ensayado. Al llegar resultados reales, revisar `hip.soldadura` en `estructura.js`, hoy 0,9.
+- El plan necesita aprobación de un ingeniero de soldadura y ASTM E8 vigente.
+
+## Toysco Hidrógeno
+
+- Lee `docs/hidrogeno/MEMORIA.md`. Reglas en `projects/hidrogeno/operacion.js`, cálculo en `calculo.js`, página en `hidrogeno.html` y `hidrogeno-ui.js`.
+- Paquete técnico en `ingenieria.js`; propiedades en `termo.js`, generado con `python tools/hidrogeno_termo.py` y comprobado con `--check`.
+- Tras editar: `node tests/hidrogeno.test.cjs` y `node tests/hidrogeno.e2e.cjs`.
+- No cambies la clave `toysco-hidrogeno-1` ni quites tipos de registro: los libros guardados dejarían de abrir.
+- Siguiente, si el responsable lo aprueba: servidor con usuarios y permisos para que varias personas usen el mismo libro.
+
 ## Cóndor S1 Solar
 
 - Datos en `projects/condor/registro.js`, física en `calculo.js`, forma en `geometria.js`, página en `condor.html` y `condor-ui.js`. Lee `docs/condor/MEMORIA.md` y `docs/condor/DECISIONES.md`.

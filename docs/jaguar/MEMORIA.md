@@ -98,3 +98,11 @@ Decisión del responsable, 24 de diciembre de 2026: los motores deben ser propie
 ## Fuera de alcance
 
 Diseño interno de motores, propelentes, guiado y aterrizaje automático. Requieren programas autorizados y especialistas.
+
+## Probetas de soldadura
+
+- Plan en `projects/jaguar/soldadura.js`. Exige 931 MPa de rotura y 665 MPa de fluencia, la tensión de aro máxima de los anillos con factores 1,4 y 1,0.
+- PUBLICADO: 301 laminado 60 %, 0,635 mm, TIG a tope. Eficiencia 75 a 80 % a 27 °C, 91 a 95 % a −196 °C y 57 a 62 % a −253 °C. Lectura propia de la figura 12.2 del manual NASA 19720022812.
+- Probeta de lámina de 12,5 mm con mínimos leídos en ASTM E8M-99. Confirmar con la edición vigente.
+- Valor seguro: media menos k por desviación, 90 % de las piezas con 95 % de confianza. Los factores se contrastaron con SciPy.
+- Estado: CONCEPTO. No hay ninguna MEDICIÓN.

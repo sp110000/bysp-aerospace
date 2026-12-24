@@ -33,6 +33,10 @@ Reglas:
 
 Decisiones en [docs/adr](docs/adr).
 
+## Toysco Hidrógeno
+
+`projects/hidrogeno/operacion.js` define los registros, valida cada uno y calcula el estado repitiendo el libro completo. `registro.js` guarda datos con fuente y `calculo.js` el balance de la planta. `hidrogeno-ui.js` genera los formularios desde esas definiciones.
+
 ## Jaguar R1
 
 `projects/jaguar/registro.js` guarda datos públicos con fuente e hipótesis. `calculo.js` deriva masas, subida y largos; `geometria.js` usa esos largos. `nave.js` calcula el regreso de la nave, sus sistemas y los requisitos de los motores propios. `estructura.js` calcula paredes y masas; `partes.js` deriva de ahí la lista de piezas y `core/ensamble.js` controla el armado. `jaguar-ui.js` solo muestra y edita. El visor es `estudio3d.js`, a 200 unidades por metro.

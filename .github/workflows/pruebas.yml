@@ -26,6 +26,7 @@ jobs:
           - tools/cad_c19.py --variante
           - tools/test_cad_c19.py
           - tools/cascos_flota.py --check
+          - tools/hidrogeno_termo.py --check
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -52,6 +53,8 @@ jobs:
       - run: node tests/sistemas.e2e.cjs
       - run: node tests/condor.e2e.cjs
       - run: node tests/jaguar.e2e.cjs
+      - run: node tests/hidrogeno.e2e.cjs
+      - run: node tests/soldadura.e2e.cjs
   condor:
     runs-on: ubuntu-24.04
     steps:
