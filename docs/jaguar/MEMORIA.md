@@ -35,6 +35,19 @@ Los tiempos no se ajustaron. Las cargas se multiplican por 0,9125. Ese factor sa
 
 Despega con 534 t y mide 65 m. La carga es el 2,2 % de la masa al despegar; el Falcon 9 con barco está en 3,2 %. Con un motor de ciclo completo a este tamaño, que no existe, daría 17,5 t y 3,2 %.
 
+## Competidores
+
+Consulta del 24 de diciembre de 2026, casi toda por Wikipedia: Falcon 9, Starship, New Glenn, Neutron, Terran R, Nova, Zhuque-3E, Long March 12A, Tianlong-3, Vulcan y Ariane 64. New Glenn, Neutron y Terran R quedan sin porcentaje de carga porque no se encontró su masa al despegue.
+
+| Idea probada, aterrizando lejos | Carga a 300 km |
+|---|---:|
+| Datos actuales | 11,6 t |
+| 16 motores de la clase Zenith (Stoke Space) | 14,2 t |
+| Segunda etapa de hidrógeno (New Glenn, Vulcan, Ariane) | 16,9 t |
+| Las dos | 20,1 t |
+
+Con hidrógeno se supone una masa vacía del 10 %. Falta rehacer el volumen del tanque y elegir un motor. No se adoptaron como diseño base.
+
 ## Decisiones
 
 - Nueve motores iguales: permiten aterrizar con uno. El empuje mínimo de un motor grande sería excesivo para la etapa vacía.

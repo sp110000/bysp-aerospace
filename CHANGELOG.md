@@ -1,9 +1,10 @@
 # Cambios
 
 ## Jaguar R1, revisión A · 2026-12-24
-- Proyecto nuevo: lanzador civil de dos etapas con nave alada y primera etapa recuperable. Página `jaguar.html`, con ocho pestañas y acceso desde la portada.
+- Proyecto nuevo: lanzador civil de dos etapas con nave alada y primera etapa recuperable. Página `jaguar.html`, con nueve pestañas y acceso desde la portada.
 - Trayectoria calculada a órbita, a 100 km y a 40 km. El mismo modelo se contrasta con el Falcon 9 publicado: tiempos a menos de 7 s sin ajustar y carga un 10 % alta, corregida con un factor de 0,9125.
 - Resultado inicial: 11,6 t a 300 km recuperando la primera etapa, 534 t al despegar. Es menos eficiente que el Falcon 9 que aterriza en barco.
+- Once cohetes de nueve empresas en la pestaña Competidores, con fuente y estado. Sus ideas se prueban en el Jaguar: motores de la clase Zenith, 14,2 t; segunda etapa de hidrógeno, 16,9 t; ambas, 20,1 t.
 - Modelo 3D paramétrico con librea de carreras, bandera y rótulos propios. Letras G, J y U nuevas en `core/acabado.js`.
 
 ## Cambio de nombre · 2026-12-24

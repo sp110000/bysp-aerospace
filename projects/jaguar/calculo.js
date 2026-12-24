@@ -128,10 +128,12 @@
   // Cuánto cambia la carga al mejorar cada cosa.
   const palancas = [["Impulso de las dos etapas +10 s", (P) => ({ ispSL: P.ispSL + 10, ispV: P.ispV + 10, isp2: P.isp2 + 10 })], ["Primera etapa 10 % más liviana", (P) => ({ eps1: P.eps1 * 0.9 })], ["Segunda etapa 10 % más liviana", (P) => ({ eps2: P.eps2 * 0.9 })], ["Empuje total +10 %", (P) => ({ empuje: P.empuje * 1.1, empuje2: P.empuje2 * 1.1 })], ["Diámetro 10 % menor", (P) => ({ d: P.d * 0.9 })]];
   const sensibilidad = (P, base) => palancas.map(([t, f]) => [t, cargaMaxima(vehiculo({ ...P, ...f(P) }), P.regreso, P) * ajuste - base]);
+  // Carga del Jaguar al adoptar cada idea de un competidor.
+  const ideas = (P) => R.ideas.map(([t, d, nota, k]) => [t, cargaMaxima(vehiculo({ ...P, ...d }), P.regreso, P) * ajuste, nota, k]);
   // Contraste con el Falcon 9 publicado.
   function contraste() {
     const F = R.falcon, o = { orbita: 200, lat: 28.5, gMax: 4 }, m = Object.fromEntries(["desechable", "barco"].map((r) => [r, cargaMaxima(F, r, o)])), r = sube(F, F.publicado.barco, "barco", o); return { ...m, corte1: r.p.t, corte2: r.q.t, tQ: r.p.tQ };
   }
-  const api = { ajuste, salto, rho, medidas, todo, reparto, sensibilidad, contraste,  aire, cd, vehiculo, freno, reserva, primera, segunda, sube, cargaMaxima, g0, Re, mu };
+  const api = { ajuste, salto, rho, medidas, todo, reparto, sensibilidad, ideas, contraste,  aire, cd, vehiculo, freno, reserva, primera, segunda, sube, cargaMaxima, g0, Re, mu };
   if (typeof module === "object") module.exports = api; else root.CalculoJaguar = api;
 })(typeof window === "object" ? window : globalThis);
