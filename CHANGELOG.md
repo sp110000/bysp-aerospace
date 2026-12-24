@@ -1,5 +1,10 @@
 # Cambios
 
+## Toysco Hidrógeno, revisión B · 2026-12-24
+- Secciones nuevas: Proceso, con 10 pasos y su balance; Máquinas, con 32 equipos dimensionados; y Construir la planta, con recomendación, etapas, expertos y normas.
+- Balance térmico con ecuaciones de estado (`tools/hidrogeno_termo.py`, CoolProp), contrastado con el mínimo del DOE y con plantas publicadas.
+- Paquete técnico en PDF y listas en CSV para expertos y proveedores.
+
 ## Plan de probetas de soldadura del Jaguar, revisión A · 2026-12-24
 - Página nueva `soldadura.html`, imprimible: tres fases, 12 placas, cortes en DXF, instrucciones, hoja de resultados y lista para cotizar.
 - La exigencia sale de los anillos del diseño. Los resultados se evalúan con margen estadístico y muestran su efecto en la carga del Jaguar.

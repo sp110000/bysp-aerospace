@@ -26,6 +26,7 @@ jobs:
           - tools/cad_c19.py --variante
           - tools/test_cad_c19.py
           - tools/cascos_flota.py --check
+          - tools/hidrogeno_termo.py --check
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

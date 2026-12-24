@@ -1,6 +1,6 @@
 # Toysco Hidrógeno · Memoria
 
-Sistema de gestión de una planta que licúa hidrógeno, revisión A. Registra y calcula; no controla equipos.
+Sistema de gestión de una planta que licúa hidrógeno, revisión B. Registra y calcula; no controla equipos.
 
 ## Libro
 
@@ -22,6 +22,14 @@ Sistema de gestión de una planta que licúa hidrógeno, revisión A. Registra y
 | Distancias | Tabla H-4 | OSHA 1910.103 |
 
 Producción, tanques, llenado y disponibilidad son HIPÓTESIS editables. No hay precios ni tarifas propuestos.
+
+## Paquete técnico
+
+- Ciclo de referencia: nitrógeno líquido hasta 80 K y Claude de hidrógeno a 21, 3,9 y 1,4 bar, turbinas y compresores al 80 % (Energies 2026, 19, 5000).
+- HIPÓTESIS propias: turbinas a 75 y 47 K de entrada, 3 K de aproximación, 3 % de pérdidas en frío y 0,4 kWh por kilo de nitrógeno.
+- Resultado ideal: 5,2 kWh/kg en compresores y 8,2 kg de nitrógeno por kilo. Recircula 6,0 veces el producto; el estudio, 7,4.
+- Las máquinas usan el consumo de planta real, 12 kWh/kg, no el ideal. HYLIAL 600 publica 550 kW para 1 t al día.
+- Decisión recomendada: comprar el primer licuador; hacer en Colombia los servicios, estructuras, recipientes y control; desarrollar primero tubería al vacío.
 
 ## Fuera de alcance
 

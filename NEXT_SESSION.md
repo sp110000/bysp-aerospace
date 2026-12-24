@@ -25,6 +25,7 @@ Fecha: 2026-12-24. Punto de partida de la última sesión: `main` en `5700158`, 
 ## Toysco Hidrógeno
 
 - Lee `docs/hidrogeno/MEMORIA.md`. Reglas en `projects/hidrogeno/operacion.js`, cálculo en `calculo.js`, página en `hidrogeno.html` y `hidrogeno-ui.js`.
+- Paquete técnico en `ingenieria.js`; propiedades en `termo.js`, generado con `python tools/hidrogeno_termo.py` y comprobado con `--check`.
 - Tras editar: `node tests/hidrogeno.test.cjs` y `node tests/hidrogeno.e2e.cjs`.
 - No cambies la clave `toysco-hidrogeno-1` ni quites tipos de registro: los libros guardados dejarían de abrir.
 - Siguiente, si el responsable lo aprueba: servidor con usuarios y permisos para que varias personas usen el mismo libro.
